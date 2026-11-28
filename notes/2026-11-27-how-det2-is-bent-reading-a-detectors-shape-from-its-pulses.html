@@ -134,7 +134,7 @@
   <div class="kpis">
     <div class="kpi"><div class="big c-drift">3.3 → 7.2 mm</div><div class="lbl">drift gap across the chamber (design 4.0 mm): thin centre, thick ridge along the left side; on the dry-gas scale, probably about 10 % more (see section 8)</div></div>
     <div class="kpi"><div class="big">±1.5 mm</div><div class="lbl">in the ridge both faces move apart: window up, board down, by about the same amount</div></div>
-    <div class="kpi"><div class="big c-ion">≈ 10 µm rms</div><div class="lbl">amplification-gap variation that would explain the gain map (on 150 µm)</div></div>
+    <div class="kpi"><div class="big c-ion">≈ 6 µm rms</div><div class="lbl">amplification-gap variation (on 150 µm); it explains about half of the gain map (revised 28 Nov, section 13)</div></div>
     <div class="kpi"><div class="big">3.4 % → 0.9 %</div><div class="lbl">muons lost where the gap is 4.0 mm versus 6.3 mm; the price is 32 ns instead of 21 ns time spread</div></div>
   </div>
   <ol class="toc">
@@ -150,6 +150,7 @@
     <li><a href="#amp">The second ingredient: the amplification gap</a></li>
     <li><a href="#effects">What it does to the muons</a></li>
     <li><a href="#choose">Choosing the drift gap: time spread against lost muons</a></li>
+    <li><a href="#followups">Loose ends, followed up (28 Nov)</a></li>
     <li><a href="#others">Other chambers, and what is still open</a></li>
   </ol>
 </section>
@@ -553,18 +554,18 @@
             <text x="100" y="140" text-anchor="middle" class="m">long way back: long ion tail</text>
           </g>
         </svg>
-        <figcaption>At fixed voltage a thicker amplification gap lowers the gain (about 2.9 % per micron here) and lengthens the ion drift. A dirty mesh or a weaker electronics channel would lower the gain without touching the tail.</figcaption>
+        <figcaption>At fixed voltage a thicker amplification gap lowers the gain (about 3.3–4 % per micron here) and lengthens the ion drift. A dirty mesh or a weaker electronics channel would lower the gain without touching the tail.</figcaption>
       </figure>
     </div>
     <div>
       <figure><div class="chart" id="c-ser"></div>
         <figcaption>48 regions of det2. Horizontal: gain after removing the drift-gap effects. Vertical: the part of the average pulse length that is not drift time (average-pulse result minus scatter result). Lower gain goes with a longer tail.</figcaption></figure>
       <p>Is that gain map really the amplification gap? The test is the ion tail. From tricks 1 and 2 we have two drift times per zone: one from the scatter (blind to the ions) and one from the average pulse
-      (which also grows when the ion tail grows). Their difference is the ion part. It is longer where the gain is lower: <b>−16 ± 5 ns for every factor e (2.7) of gain</b>, of the size expected if
-      most of the gain map is the gap.</p>
+      (which also grows when the ion tail grows). Their difference is the ion part. It is longer where the gain is lower: <b>−16 ± 5 ns for every factor e (2.7) of gain</b>. With the ion crossing time measured from the pulse shape (section 13),
+      a gain map made only of gap thickness would give about −35 ns, so <b>about half of the gain map is the gap</b> and half is something else.</p>
     <p>One could object that bigger pulses might simply look shorter. The mesh-voltage scan answers that: raising the gain by the same factor e with the voltage, on the same pads, changes the pulse width by only 1 ns.
-    So the 16 ns seen across the board belongs to the board, not to the gain as such. A gap change is expected to act about seven times more strongly on the ions than a voltage change of the same gain.</p>
-      <p>If so, the amplification gap varies by about <b>10 µm rms</b> around 150 µm (−21 to +16 µm). The X-ray (Fe55) data of July, taken on other electronics channels, show the same gain map
+    So the 16 ns seen across the board belongs to the board, not to the gain as such: a gap change acts on the ions much more strongly than a voltage change of the same gain (about −35 against −2 ns per factor e).</p>
+      <p>That puts the amplification-gap variation at about <b>6 µm rms</b> around 150 µm (5–8 µm; 10 µm if the whole gain map were gap). The X-ray (Fe55) data of July, taken on other electronics channels, show the same gain map
       (correlation 0.81) and the same link between gain and rise time.</p>
     </div>
   </div>
@@ -633,15 +634,56 @@
       Each further millimetre does roughly the same again. For tracks that lean more than 15° the losses are already near 1 % at 4 mm, so a thicker gap buys little there and still costs the full 25 % in time.</p>
       <p>At 4 mm and vertical incidence, 4.9 of the 5.3 % are the pillar shadow and 0.4 % the threshold. More gain shrinks both; the pillar pattern only touches the first.</p>
     </div>
-    <div class="take"><b>What these numbers assume.</b> They are for det2 as it is: 0.8 mm pillars on a 3 mm lattice, its threshold, its median gain, its gas. The time spread is the single leading pad and includes the trigger scintillators.
+    <div class="take"><b>What these numbers assume.</b> They are for det2 as it is: 0.8 mm pillars on a 3 mm lattice, its threshold, its median gain, its gas. The time spread is the single leading pad and includes the trigger scintillators (their light path adds less than 0.5 ns, section 13).
     The rule that the time spread follows the drift time is checked at 20 drift fields. Between the two days the same voltages gave different losses (the scan day had 25 % less shadow), so absolute losses carry that much uncertainty; the dependence on gap and angle is what transfers.
     Gaps are on the same scale as the map above (see the box in section 8).</div>
   </div>
 </section>
 
+<!-- ============================================================ 13 follow-ups -->
+<section class="sec" id="followups">
+  <p class="kicker">13 · 28 November</p>
+  <h2>Loose ends, followed up</h2>
+  <p>The first version of this note left six questions open. Each was taken up with the data already on disk and, where needed, new Garfield++ simulations. Two of them changed a number above, and the changes are marked there.</p>
+  <div class="two">
+    <div>
+      <p><b>Why the pulse height drops at low drift field: the pillars swallow the charge.</b> Below about 250 V/cm the muon pulses get smaller. The total charge of the pulse drops too, not just its peak. Sorting the tracks by how close they pass to a support pillar of the 3 mm lattice shows where the charge goes:</p>
+      <div style="overflow-x:auto"><table class="t num">
+        <tr><th>drift field</th><th>62 V/cm</th><th>125</th><th>188</th><th>250</th><th>750</th></tr>
+        <tr><td>charge, track within 0.6 mm of a pillar</td><td>0.21</td><td>0.24</td><td>0.39</td><td>0.52</td><td>0.64</td></tr>
+        <tr><td>charge, track more than 1.2 mm away</td><td>0.50</td><td>0.89</td><td>0.87</td><td>0.89</td><td>1.00</td></tr>
+      </table></div>
+      <p class="small muted">Charge relative to far-away tracks at 750 V/cm, nominal zone, 24 November drift scan.</p>
+      <p>Far from the pillars nothing is lost down to 125 V/cm. The area around each pillar from which the electrons never arrive grows as one over the drift field, and stops growing above about 500 V/cm.
+      A gain drift after the mesh scan, electrons captured by the gas, and the mesh letting fewer electrons through are all ruled out. Why the pillars pull in the field lines this way is not known yet; a charged-up pillar top is one possibility.</p>
+      <p><b>How long the ions take: about 130 ns, not 300.</b> The pulse shape fixes the time the ions need to cross the 150 µm gap at about 130 ns. A Garfield++ simulation with textbook ion mobilities gives 296 ns. No shaper model can hide a 300 ns ion signal in the measured pulses.
+      The data also exclude the 228 ns reading of the electronics peaking time: 150–180 ns fits. The two numbers still disagree. Either the ions are faster in this gas than the mobility tables say, or their arrival times are spread out much more than expected.
+      With the measured 130 ns, the ion-tail test of section 10 says only about half of the gain map is gap thickness.</p>
+      <p><b>The smooth timing map: one third is the trigger.</b> The ±6 ns start-time map comes partly from the trigger. A muon that crosses the bottom scintillator far from its light sensor triggers about 8 ns per metre later.
+      Most of the rest grows with the length of the copper trace from the pad to its connector. It adds almost nothing to the time spread (21.6 → 21.5 ns when removed), so the time resolution numbers above stand.</p>
+    </div>
+    <div>
+      <p><b>The gain contrast.</b> The November gain map has 1.56 times the contrast of the July X-ray map. A factor 1.11 of that is the steeper gain-versus-voltage curve of November, as expected.
+      A factor 1.30 between muons and X-rays in the same July week remains unexplained; July's drift gap may not be the November one.</p>
+      <p><b>The X-ray "second pad" is not physics.</b> In July a neighbouring pad fired in a quarter of the X-ray events, but only when both pads were read by the same 64-channel readout chip. It is an artefact of how those runs were recorded, and it does not bias the gain map.</p>
+      <p><b>Water is everywhere.</b> The slow drift at low field was fitted on the other chambers' scans with the same gas model:</p>
+      <div style="overflow-x:auto"><table class="t">
+        <tr><th>scan</th><th>water</th></tr>
+        <tr><td>det1, cosmic bench, July</td><td class="num">0.55–0.75 %</td></tr>
+        <tr><td>det1, SPS beam, July (another gas)</td><td class="num">0.85 → 1.5 % over four days</td></tr>
+        <tr><td>det5, cosmic bench, September</td><td class="num">about 1.5 %</td></tr>
+        <tr><td>det2, cosmic bench, November</td><td class="num">0.6 %</td></tr>
+      </table></div>
+      <p>Two gas systems, three chambers, July to November: a bad bottle is unlikely. Something in the chambers or the lines lets water in, and at the SPS it built up over days. A hygrometer on the exhaust would confirm it.</p>
+      <p><b>The thin centre.</b> Sixteen estimates of its drift time give 0.93 of the main zone (0.87–0.98). Converting to millimetres needs the local drift speed, which is lower at the higher field there. The result: <b>0.4 ± 0.2 mm thinner</b> than the main zone.</p>
+      <div class="take" id="fu-det5"><b>det5.</b> Its pulses arrive 1.5 times later than det2's. That is not the gas: in its own drift scan of September, no Ar/isobutane mixture, wet or dry, with less quencher or with air or CO₂ in it, gives both the shape of the curve and the 170 ns drift time with a 4 mm gap.
+        Its drift gap is <b>6.0–6.75 mm</b>, about 1.6 times the design, with about 1.5 % water on top. Every drawing says 4 mm, so a measurement of the frame would settle it.</div>
+    </div>
+  </div>
+</section>
 <!-- ============================================================ 13 others -->
 <section class="sec" id="others">
-  <p class="kicker">13 · Context</p>
+  <p class="kicker">14 · Context</p>
   <h2>Other chambers, and what is still open</h2>
   <div class="two">
     <div>
@@ -650,20 +692,21 @@
         <tr><th>chamber</th><th>what the pulses say</th></tr>
         <tr><td><b>det2</b></td><td>Dominated by the <span class="c-drift">drift gap</span>: scatter and average pulse agree, 113 to 182 ns.</td></tr>
         <tr><td><b>det1</b></td><td>The opposite. The scatter is nearly flat (107–125 ns) while the average pulse length varies by a factor two and follows the gain. Its timing map is the <span class="c-ion">amplification gap</span>.</td></tr>
-        <tr><td><b>det5</b></td><td>Needs its own study (low gain). Its pad pairs differ by 80–86 ns where det2's differ by 55–59 ns: either its drift gap is 5 to 6.5 mm, or its gas was different.</td></tr>
+        <tr><td><b>det5</b></td><td>Its pad pairs differ by 80–86 ns where det2's differ by 55–59 ns. Its own drift scan says why: a <span class="c-drift">drift gap</span> of 6.0–6.75 mm instead of 4 mm, with a wetter gas (about 1.5 % water). Drift time 170 ns at its operating point (section 13).</td></tr>
       </table></div>
     </div>
     <div>
       <p><b>Still open</b></p>
       <ul>
         <li>What holds the two faces 3 mm apart along the left side. The run log calls this chamber "bulked with misaligned wall"; the data cannot say whether that is the cause.</li>
-        <li>How thin the centre really is, and whether the window or the board moved there. The rulers put its drift time between 102 and 115 ns (main zone 118 ns), so 0.85 to 0.97 of the main zone, best about 0.92. The main zone and the ridge agree between rulers to a few per cent; the thin centre is the least certain part of the map. A two-hour run at a low drift field would settle it.</li>
-        <li>The water content of the gas (about 0.6 % from the fits, with two independent timing methods now agreeing on the drift time; not yet measured directly). It fixes the common millimetre scale of the map.</li>
-        <li>How long the ions take to cross the amplification gap. The pulse shape hardly changes over the mesh-voltage scan, which points to less than about 100 ns; textbook ion mobilities give 240–350 ns.</li>
-        <li>Why the pulse height drops at very low drift field. It is not electrons lost on the way: the timing rules that out.</li>
-        <li>Why the gain contrast is 1.5 times larger now than in the July X-ray map.</li>
+        <li>How thin the centre really is: 0.4 ± 0.2 mm thinner than the main zone (section 13). It is still the least certain part of the map; a two-hour run at a low drift field would settle it.</li>
+        <li>The water content of the gas: 0.6 % in det2 from the fits, and water in every chamber's scan since July (section 13). Not yet measured directly; a hygrometer on the exhaust would. It fixes the common millimetre scale of the map.</li>
+        <li>Why the ions cross the amplification gap in 130 ns when the textbook mobilities say 300 ns. An X-ray pulse recorded with a fast amplifier would show the bare ion signal.</li>
+        <li>What the other half of the gain map is, if not gap thickness (mesh tension, pillar density, electronics). An X-ray map with the November settings would separate them.</li>
+        <li>Why the pillars swallow more charge at low drift field (area growing as one over the field). A field simulation with a charged pillar top, and a low-field point repeated late in a run, would test the charging idea.</li>
+        <li>The part of the start-time map that is not the trigger: turning the board by 90° on the bench, or a pulser on pads with different trace lengths, would separate trace length from position.</li>
       </ul>
-      <p class="muted small">Numbers and code: <code>P2_basket_analysis/cosmic_bench_analysis/AUDIT_det2_deformation_20261127.md</code>, stages 43–52. Earlier chapter of this story:
+      <p class="muted small">Numbers and code: <code>P2_basket_analysis/cosmic_bench_analysis/AUDIT_det2_deformation_20261127.md</code>, stages 43–58 (sections 12–20 for the 28 November follow-ups). Earlier chapter of this story:
       <a href="2026-11-26-chasing-det2s-lost-muons-a-cosmic-bench-efficiency-investigation.html">Chasing det2's lost muons</a>.</p>
     </div>
   </div>
