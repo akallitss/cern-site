@@ -136,6 +136,7 @@
 
   .kpi .bar { height: 4px; border-radius: 2px; margin-bottom: .45rem; }
   .note-body ol li { margin-bottom: .45rem; }
+  .f-na { fill: var(--na); }
   details { margin: .6rem 0; } details summary { cursor: pointer; font-weight: 600; }
 </style>
 </head>
@@ -162,8 +163,11 @@
 <div class="status"><b>Status 29 Nov 2026.</b> Built on the det2 audits of 27–29 Nov (VMM stand against DREAM bench, pillar lattice,
 deformation). Every number is either measured (marked <i>data</i>) or comes from a charge model fitted to det2's bench data and
 checked on det5 (marked <i>model</i>; method and checks in the folded sections). Efficiency = share of tagged muons with a VMM hit
-in the chamber (the stand's definition). "P2 angles" = 10–20° incidence, the range a kinematics model of the P2 backward
-electrons gives for the wheels (a model; the real field map is still missing).</div>
+in the chamber (the stand's definition). "P2 angles" = the incidence of the P2 signal electrons on the wheels: weighted
+sample of the kinematics study of 29 Nov (collaboration field map P2_calc_V2_07T at B_85, wheels at −2.7 / −3.0 / −3.3 m):
+median 13°, 5–95 % 8–18°, radial. Small pillars: 0.5 mm is the smallest the shop makes,
+and on the V3B_final test board the mesh detached on the 4.91 and 5.93 mm patterns: only patterns up to 4.11 mm are
+counted as feasible.</div>
 
 <section class="sec" id="answer"><p class="kicker">The short answer</p>
 <h2>Today 86 %; about 90 % with what we have; 94–96 % needs a new board</h2>
@@ -171,7 +175,7 @@ electrons gives for the wheels (a model; the real field map is still missing).</
   <div class="kpi"><div class="bar f-vmm" style="background:var(--vmm)"></div><div class="big">86.2<small> %</small></div><div class="lbl">det2 on the VMM stand today (<i>data</i>, 49,482 muons)</div></div>
   <div class="kpi"><div class="bar" style="background:var(--dream)"></div><div class="big">87.4<small> %</small></div><div class="lbl">same board, six bad VMM channels fixed and a wider time window</div></div>
   <div class="kpi"><div class="bar" style="background:var(--dream)"></div><div class="big">89.5–89.6<small> %</small></div><div class="lbl">+ 10 V on the mesh, if the board holds it without sparking</div></div>
-  <div class="kpi"><div class="bar" style="background:var(--thr)"></div><div class="big">95.4–95.7<small> %</small></div><div class="lbl">new board (pillars 0.5 mm on 4 mm) + 6 mm drift gap, with the steps above, at P2 angles; time spread 22 → 31 ns</div></div>
+  <div class="kpi"><div class="bar" style="background:var(--thr)"></div><div class="big">95.5–95.6<small> %</small></div><div class="lbl">new board (0.5 mm pillars on the 4.11 mm pattern that held) + 6 mm drift gap, with the steps above, at P2 angles; time spread 22 → 30 ns</div></div>
   <div class="kpi"><div class="bar" style="background:var(--na)"></div><div class="big">≈ 96<small> %</small></div><div class="lbl">ceiling with what we know: a 2 % "no signal at all" floor of unknown origin + 1.3 points on the VMM side</div></div>
 </div>
 <div class="take"><b>Main point.</b> The VMM is not the main limit. Of the 13.8 points det2 loses on the stand, about 11 are
@@ -179,15 +183,16 @@ det2's own pulse-height spectrum read at the VMM threshold (17 % of the median s
 pillars and its low charge tail. Make the chamber's spectrum cleaner (sparser pillars, a thicker drift gap, more gain) and the
 VMM threshold stops mattering: on a good board, lowering it by 25 % is worth less than 0.4 point.</div>
 <ol>
-<li><b>Drift gap</b> — the biggest single knob on today's board: 89.1 % at 4.4 mm, 93.4–93.5 % at 6 mm,
-95.2 % at 8 mm (P2 angles), for about +5 ns of time spread per mm (σt ≈ 0.17 × drift time). On a board
-with better pillars the gain flattens out beyond 5–6 mm (93.7–93.9 → 95.2 → 95.6–95.7 %).
+<li><b>Drift gap</b> — the biggest single knob on today's board: 88.8 % at 4.4 mm, 93.2 % at 6 mm,
+95.2–95.3 % at 8 mm (P2 angles), for about +5 ns of time spread per mm (σt ≈ 0.17 × drift time). On a board
+with better pillars the gain flattens out beyond 5–6 mm (93.7–93.9 → 95.1–95.2 → 95.6–95.7 %).
 det2 shows the trend itself (<i>data</i>): its own 3.7 / 4.4 / 5.3 / 7.1 mm zones lose 12.0 / 10.3 / 7.9 / 4.2 % at the VMM-like threshold.</li>
-<li><b>Small pillars</b> — pitch matters more than diameter. Today's 0.8 mm on 3 mm: 89.1 %. 0.8 mm on 4 mm:
-91.7–91.9 %; 0.5 mm on 4 mm: 93.7–94.8 %; 0.4 mm on 5 mm: 94.4–95.2 % (4.4 mm gap, P2 angles).
-Dense small pillars are a trap: 0.5 mm on 2 mm is 89.6–93.0 %, no better than today. Each pillar kills the charge
-within ~0.7 mm of its centre and weakens it out to ~1 mm, whatever its drawn size.</li>
-<li><b>Mesh voltage and planarity</b> — +10 V on today's board is worth 2.0–2.3 points; a perfectly uniform gain
+<li><b>Small pillars</b> — within what can be built (≥ 0.5 mm, mesh held up to a 4.11 mm pitch), the sparsest pattern that held
+is the best: 0.5 mm on 4.11 mm gives 93.7–94.6 % against 88.7 % for today's 0.8 mm on 3 mm and
+93.1–94.3 % for 0.5 mm on 3.47 mm (4.4 mm gap, P2 angles). The dense CERN grid (0.5 mm on 2 mm square) is
+90.0–92.7 %. The patterns that detached would have added only 0.3–0.7 points more,
+so the mechanical limit costs little. Each pillar kills the charge within ~0.6–0.7 mm of its centre and weakens it out to ~1 mm.</li>
+<li><b>Mesh voltage and planarity</b> — +10 V on today's board is worth 1.9–2.4 points; a perfectly uniform gain
 at the same average only 0.3 (<i>data</i>: 0.5). Planarity matters because it
 decides how far the voltage can go (sparks start where the amplification gap is thinnest) and because thin drift-gap spots lose
 more (det2's 3.7 mm centre: 12.0 % against 10.3 %). On a good board +10 V is worth only 0.2–0.4.</li>
@@ -198,7 +203,7 @@ setting does not help (threshold at 0.15–0.17 of the signal at gain 3, 4.5 and
 longest (200 ns), and neighbour triggering finds nothing on 12 mm pads.</li>
 <li><b>Other</b> — drift field: 830 V instead of 730 V on the drift electrode cuts the loss by 0.8–1.8 points
 on the bench (<i>data</i>: smooth fit – single points at 805–830 V). The chamber itself moved by 2 points between two days at identical voltages — larger than several of
-the levers above. P2's 155 MeV electrons ionise ~15 % more than cosmic muons: +1.2–1.5 points on today's board,
+the levers above. P2's 155 MeV electrons ionise ~15 % more than cosmic muons: +1.2–1.7 points on today's board,
 +0.2 on a good one.</li>
 </ol>
 </section>
@@ -219,28 +224,35 @@ control. Details: <a href="unlisted/2026-11-29-det2-with-vmm-and-with-dream-wher
 
 <section class="sec" id="roadmap"><p class="kicker">2 · The roadmap</p>
 <h2>From 86 % to about 95 %, step by step</h2>
-<figure><div class="chart"><svg viewBox="0 0 820 344" role="img" aria-label="Roadmap: efficiency after each step, cumulative. det2 today (measured): stand 86.2 %, P2 angles 87.8 %; fix 6 bad VMM channels, wider time window: stand 87.4 %, P2 angles 89.0 %; mesh +10 V (gain × 1.45), if sparks allow: stand 89.6 %, P2 angles 91.2 %; new board: small pillars 0.5 mm on a 4 mm pitch: stand 94.1 %, P2 angles 94.6 %; drift gap 4.4 → 6 mm (same field): stand 95.4 %, P2 angles 95.6 %; VMM thresholds 25 % lower: stand 95.6 %, P2 angles 95.8 %"><text class="ttl" x="10" y="18">Efficiency after each step (cumulative) — bar: cosmic-stand angles · diamond: P2 angles 10–20°</text><text class="m" x="634" y="30">stand · P2 angles · σt</text><line class="s-grid" x1="300.0" x2="300.0" y1="34" y2="304"/><text x="300.0" y="320" text-anchor="middle">84</text><line class="s-grid" x1="345.7" x2="345.7" y1="34" y2="304"/><text x="345.7" y="320" text-anchor="middle">86</text><line class="s-grid" x1="391.4" x2="391.4" y1="34" y2="304"/><text x="391.4" y="320" text-anchor="middle">88</text><line class="s-grid" x1="437.1" x2="437.1" y1="34" y2="304"/><text x="437.1" y="320" text-anchor="middle">90</text><line class="s-grid" x1="482.9" x2="482.9" y1="34" y2="304"/><text x="482.9" y="320" text-anchor="middle">92</text><line class="s-grid" x1="528.6" x2="528.6" y1="34" y2="304"/><text x="528.6" y="320" text-anchor="middle">94</text><line class="s-grid" x1="574.3" x2="574.3" y1="34" y2="304"/><text x="574.3" y="320" text-anchor="middle">96</text><line class="s-grid" x1="620.0" x2="620.0" y1="34" y2="304"/><text x="620.0" y="320" text-anchor="middle">98</text><text class="lab" x="482.9" y="340" text-anchor="middle">efficiency with the VMM [%] (1 − silent share, stand definition)</text><text class="lab" x="290" y="59" text-anchor="end">det2 today (measured)</text><rect class="f-vmm" x="300.0" y="46" width="50.3" height="20" rx="4"><title>det2 today (measured)
+<figure><div class="chart"><svg viewBox="0 0 820 344" role="img" aria-label="Roadmap: efficiency after each step, cumulative. det2 today (measured): stand 86.2 %, P2 angles 87.3 %; fix 6 bad VMM channels, wider time window: stand 87.4 %, P2 angles 88.5 %; mesh +10 V (gain × 1.45), if sparks allow: stand 89.6 %, P2 angles 90.7 %; new board: 0.5 mm pillars, 4.11 mm hex (V3B c9-10): stand 94.2 %, P2 angles 94.5 %; drift gap 4.4 → 6 mm (same field): stand 95.4 %, P2 angles 95.5 %; VMM thresholds 25 % lower: stand 95.6 %, P2 angles 95.7 %"><text class="ttl" x="10" y="18">Efficiency after each step (cumulative) — bar: cosmic-stand angles · diamond: P2 signal electrons (median 13°)</text><text class="m" x="634" y="30">stand · P2 angles · σt</text><line class="s-grid" x1="300.0" x2="300.0" y1="34" y2="304"/><text x="300.0" y="320" text-anchor="middle">84</text><line class="s-grid" x1="345.7" x2="345.7" y1="34" y2="304"/><text x="345.7" y="320" text-anchor="middle">86</text><line class="s-grid" x1="391.4" x2="391.4" y1="34" y2="304"/><text x="391.4" y="320" text-anchor="middle">88</text><line class="s-grid" x1="437.1" x2="437.1" y1="34" y2="304"/><text x="437.1" y="320" text-anchor="middle">90</text><line class="s-grid" x1="482.9" x2="482.9" y1="34" y2="304"/><text x="482.9" y="320" text-anchor="middle">92</text><line class="s-grid" x1="528.6" x2="528.6" y1="34" y2="304"/><text x="528.6" y="320" text-anchor="middle">94</text><line class="s-grid" x1="574.3" x2="574.3" y1="34" y2="304"/><text x="574.3" y="320" text-anchor="middle">96</text><line class="s-grid" x1="620.0" x2="620.0" y1="34" y2="304"/><text x="620.0" y="320" text-anchor="middle">98</text><text class="lab" x="482.9" y="340" text-anchor="middle">efficiency with the VMM [%] (1 − silent share, stand definition)</text><text class="lab" x="290" y="59" text-anchor="end">det2 today (measured)</text><rect class="f-vmm" x="300.0" y="46" width="50.3" height="20" rx="4"><title>det2 today (measured)
 cosmic-stand angle mix: 86.2 % (model range 86.2)
-P2 angles 10–20°: 87.8 % (87.8)
-time spread at 10–20°: 22 ns</title></rect><polygon class="f-fg" points="387.2,48 393.2,56 387.2,64 381.2,56" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="60"><tspan class="b">86.2 %</tspan> · 87.8 %<tspan class="m"> · 22 ns</tspan></text><text class="lab" x="290" y="103" text-anchor="end">fix 6 bad VMM channels, wider time window</text><rect class="f-dream" x="300.0" y="90" width="77.0" height="20" rx="4"><title>fix 6 bad VMM channels, wider time window
+P2 angles: 87.3 % (87.3–87.5)
+time spread at P2 angles: 22 ns</title></rect><polygon class="f-fg" points="376.0,48 382.0,56 376.0,64 370.0,56" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="60"><tspan class="b">86.2 %</tspan> · 87.3 %<tspan class="m"> · 22 ns</tspan></text><text class="lab" x="290" y="103" text-anchor="end">fix 6 bad VMM channels, wider time window</text><rect class="f-dream" x="300.0" y="90" width="77.0" height="20" rx="4"><title>fix 6 bad VMM channels, wider time window
 cosmic-stand angle mix: 87.4 % (model range 87.4)
-P2 angles 10–20°: 89.0 % (89.0)
-time spread at 10–20°: 22 ns</title></rect><polygon class="f-fg" points="414.6,92 420.6,100 414.6,108 408.6,100" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="104"><tspan class="b">87.4 %</tspan> · 89.0 %<tspan class="m"> · 22 ns</tspan></text><text class="lab" x="290" y="147" text-anchor="end">mesh +10 V (gain × 1.45), if sparks allow</text><rect class="f-dream" x="300.0" y="134" width="128.4" height="20" rx="4"><title>mesh +10 V (gain × 1.45), if sparks allow
+P2 angles: 88.5 % (88.5–88.7)
+time spread at P2 angles: 22 ns</title></rect><polygon class="f-fg" points="403.5,92 409.5,100 403.5,108 397.5,100" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="104"><tspan class="b">87.4 %</tspan> · 88.5 %<tspan class="m"> · 22 ns</tspan></text><text class="lab" x="290" y="147" text-anchor="end">mesh +10 V (gain × 1.45), if sparks allow</text><rect class="f-dream" x="300.0" y="134" width="128.4" height="20" rx="4"><title>mesh +10 V (gain × 1.45), if sparks allow
 cosmic-stand angle mix: 89.6 % (model range 89.5–89.6)
-P2 angles 10–20°: 91.2 % (91.1)
-time spread at 10–20°: 22 ns</title></rect><polygon class="f-fg" points="463.7,136 469.7,144 463.7,152 457.7,144" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="148"><tspan class="b">89.6 %</tspan> · 91.2 %<tspan class="m"> · 22 ns</tspan></text><text class="lab" x="290" y="191" text-anchor="end">new board: small pillars 0.5 mm on a 4 mm pitch</text><rect class="f-dream" x="300.0" y="178" width="230.9" height="20" rx="4"><title>new board: small pillars 0.5 mm on a 4 mm pitch
-cosmic-stand angle mix: 94.1 % (model range 94.1–95.0)
-P2 angles 10–20°: 94.6 % (94.6–95.2)
-time spread at 10–20°: 22 ns</title></rect><line class="s-fg" stroke-width="1.5" x1="530.9" x2="552.1" y1="188" y2="188" opacity=".55"/><polygon class="f-fg" points="542.0,180 548.0,188 542.0,196 536.0,188" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="192"><tspan class="b">94.1 %</tspan> · 94.6 %<tspan class="m"> · 22 ns</tspan></text><text class="lab" x="290" y="235" text-anchor="end">drift gap 4.4 → 6 mm (same field)</text><rect class="f-dream" x="300.0" y="222" width="259.5" height="20" rx="4"><title>drift gap 4.4 → 6 mm (same field)
+P2 angles: 90.7 % (90.7–90.8)
+time spread at P2 angles: 22 ns</title></rect><polygon class="f-fg" points="453.5,136 459.5,144 453.5,152 447.5,144" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="148"><tspan class="b">89.6 %</tspan> · 90.7 %<tspan class="m"> · 22 ns</tspan></text><text class="lab" x="290" y="191" text-anchor="end">new board: 0.5 mm pillars, 4.11 mm hex (V3B c9-10)</text><rect class="f-dream" x="300.0" y="178" width="233.0" height="20" rx="4"><title>new board: 0.5 mm pillars, 4.11 mm hex (V3B c9-10)
+cosmic-stand angle mix: 94.2 % (model range 94.2–95.0)
+P2 angles: 94.5 % (94.5–95.0)
+time spread at P2 angles: 22 ns</title></rect><line class="s-fg" stroke-width="1.5" x1="533.0" x2="550.7" y1="188" y2="188" opacity=".55"/><polygon class="f-fg" points="539.8,180 545.8,188 539.8,196 533.8,188" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="192"><tspan class="b">94.2 %</tspan> · 94.5 %<tspan class="m"> · 22 ns</tspan></text><text class="lab" x="290" y="235" text-anchor="end">drift gap 4.4 → 6 mm (same field)</text><rect class="f-dream" x="300.0" y="222" width="260.2" height="20" rx="4"><title>drift gap 4.4 → 6 mm (same field)
 cosmic-stand angle mix: 95.4 % (model range 95.2–95.6)
-P2 angles 10–20°: 95.6 % (95.4–95.7)
-time spread at 10–20°: 31 ns</title></rect><line class="s-fg" stroke-width="1.5" x1="554.9" x2="565.7" y1="232" y2="232" opacity=".55"/><polygon class="f-fg" points="565.0,224 571.0,232 565.0,240 559.0,232" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="236"><tspan class="b">95.4 %</tspan> · 95.6 %<tspan class="m"> · 31 ns</tspan></text><text class="lab" x="290" y="279" text-anchor="end">VMM thresholds 25 % lower</text><rect class="f-dream" x="300.0" y="266" width="265.1" height="20" rx="4"><title>VMM thresholds 25 % lower
+P2 angles: 95.5 % (95.5–95.6)
+time spread at P2 angles: 30 ns</title></rect><line class="s-fg" stroke-width="1.5" x1="555.8" x2="565.6" y1="232" y2="232" opacity=".55"/><polygon class="f-fg" points="563.3,224 569.3,232 563.3,240 557.3,232" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="236"><tspan class="b">95.4 %</tspan> · 95.5 %<tspan class="m"> · 30 ns</tspan></text><text class="lab" x="290" y="279" text-anchor="end">VMM thresholds 25 % lower</text><rect class="f-dream" x="300.0" y="266" width="265.7" height="20" rx="4"><title>VMM thresholds 25 % lower
 cosmic-stand angle mix: 95.6 % (model range 95.3–95.8)
-P2 angles 10–20°: 95.8 % (95.5–95.8)
-time spread at 10–20°: 31 ns</title></rect><line class="s-fg" stroke-width="1.5" x1="558.6" x2="569.3" y1="276" y2="276" opacity=".55"/><polygon class="f-fg" points="569.1,268 575.1,276 569.1,284 563.1,276" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="280"><tspan class="b">95.6 %</tspan> · 95.8 %<tspan class="m"> · 31 ns</tspan></text></svg></div><figcaption>Each row keeps the steps above it. Bars: the cosmic-stand angle mix (what the stand will measure). Diamonds: P2 angles, 10–20°. Thin line: range over the two model variants and the two pillar-scaling rules. Grey numbers: time spread at 10–20° (σt ≈ 0.17 × drift time, measured on det2). The first row is measured; the others are the model, read out with the stand's own per-channel thresholds.</figcaption></figure>
+P2 angles: 95.7 % (95.5–95.8)
+time spread at P2 angles: 30 ns</title></rect><line class="s-fg" stroke-width="1.5" x1="559.0" x2="569.3" y1="276" y2="276" opacity=".55"/><polygon class="f-fg" points="567.2,268 573.2,276 567.2,284 561.2,276" style="stroke:var(--plot)" stroke-width="1.5"/><text class="lab" x="634" y="280"><tspan class="b">95.6 %</tspan> · 95.7 %<tspan class="m"> · 30 ns</tspan></text></svg></div><figcaption>Each row keeps the steps above it. Bars: the cosmic-stand angle mix (what the stand will measure). Diamonds: P2 signal electrons (median 13°). Thin line: range over the two model variants and the two pillar-scaling rules. Grey numbers: time spread at P2 angles (σt ≈ 0.17 × drift time, measured on det2). The first row is measured; the others are the model, read out with the stand's own per-channel thresholds.</figcaption></figure>
 <p>Two things the roadmap makes plain. First, the steps that need no new hardware (bad channels, time window, a few more volts)
 bring the stand to about 90 %. Second, the board is what moves the needle: the pillar layout and the drift gap
 together are worth 5–6 points, more than everything on the VMM side combined.</p>
+<div class="two"><div><figure><div class="chart"><svg viewBox="0 0 460 230" role="img" aria-label="P2 signal-electron incidence angle on the wheels, weighted, median 13 degrees"><line class="s-grid" x1="52" x2="446" y1="184.0" y2="184.0"/><text x="45" y="188.0" text-anchor="end">0</text><line class="s-grid" x1="52" x2="446" y1="159.6" y2="159.6"/><text x="45" y="163.6" text-anchor="end">2</text><line class="s-grid" x1="52" x2="446" y1="135.3" y2="135.3"/><text x="45" y="139.3" text-anchor="end">4</text><line class="s-grid" x1="52" x2="446" y1="110.9" y2="110.9"/><text x="45" y="114.9" text-anchor="end">6</text><line class="s-grid" x1="52" x2="446" y1="86.6" y2="86.6"/><text x="45" y="90.6" text-anchor="end">8</text><line class="s-grid" x1="52" x2="446" y1="62.2" y2="62.2"/><text x="45" y="66.2" text-anchor="end">10</text><line class="s-grid" x1="52" x2="446" y1="37.9" y2="37.9"/><text x="45" y="41.9" text-anchor="end">12</text><text x="52.0" y="200" text-anchor="middle">0</text><text x="117.7" y="200" text-anchor="middle">5</text><text x="183.3" y="200" text-anchor="middle">10</text><text x="249.0" y="200" text-anchor="middle">15</text><text x="314.7" y="200" text-anchor="middle">20</text><text x="380.3" y="200" text-anchor="middle">25</text><text x="446.0" y="200" text-anchor="middle">30</text><line class="s-axis" x1="52" x2="446" y1="184" y2="184"/><text class="lab" x="249.0" y="222" text-anchor="middle">angle to the wheel normal [deg]</text><text class="lab" transform="rotate(-90 14 99.0)" x="14" y="99.0" text-anchor="middle">share [%]</text><rect class="f-dream" x="105.5" y="183.8" width="11.1" height="0.2" rx="2"><title>4–5°: 0.0 %</title></rect><rect class="f-dream" x="118.7" y="176.0" width="11.1" height="8.0" rx="2"><title>5–6°: 0.7 %</title></rect><rect class="f-dream" x="131.8" y="159.7" width="11.1" height="24.3" rx="2"><title>6–7°: 2.0 %</title></rect><rect class="f-dream" x="144.9" y="138.9" width="11.1" height="45.1" rx="2"><title>7–8°: 3.7 %</title></rect><rect class="f-dream" x="158.1" y="116.8" width="11.1" height="67.2" rx="2"><title>8–9°: 5.5 %</title></rect><rect class="f-dream" x="171.2" y="98.9" width="11.1" height="85.1" rx="2"><title>9–10°: 7.0 %</title></rect><rect class="f-dream" x="184.3" y="75.0" width="11.1" height="109.0" rx="2"><title>10–11°: 9.0 %</title></rect><rect class="f-dream" x="197.5" y="55.5" width="11.1" height="128.5" rx="2"><title>11–12°: 10.6 %</title></rect><rect class="f-dream" x="210.6" y="36.2" width="11.1" height="147.8" rx="2"><title>12–13°: 12.1 %</title></rect><rect class="f-dream" x="223.7" y="54.8" width="11.1" height="129.2" rx="2"><title>13–14°: 10.6 %</title></rect><rect class="f-dream" x="236.9" y="68.0" width="11.1" height="116.0" rx="2"><title>14–15°: 9.5 %</title></rect><rect class="f-dream" x="250.0" y="72.6" width="11.1" height="111.4" rx="2"><title>15–16°: 9.1 %</title></rect><rect class="f-dream" x="263.1" y="89.6" width="11.1" height="94.4" rx="2"><title>16–17°: 7.8 %</title></rect><rect class="f-dream" x="276.3" y="98.4" width="11.1" height="85.6" rx="2"><title>17–18°: 7.0 %</title></rect><rect class="f-dream" x="289.4" y="133.6" width="11.1" height="50.4" rx="2"><title>18–19°: 4.1 %</title></rect><rect class="f-dream" x="302.5" y="168.8" width="11.1" height="15.2" rx="2"><title>19–20°: 1.3 %</title></rect><line class="s-fg" stroke-width="1.2" stroke-dasharray="4 3" x1="222.1" x2="222.1" y1="184.0" y2="14.0"/><text class="lab" x="226.1" y="24.3" text-anchor="start">median 13°</text></svg></div><figcaption>Incidence angle of the P2 signal electrons on the BASKET wheels (elastic e-p, 140–150°, weighted; p2_kinematics reference sample, map P2_calc_V2_07T at B_85). Median 12.9°, 5–95 % 7.7–18.1°. Almost purely radial: ~17° on the inner occupied radii, 6–10° at the outer edge.</figcaption></figure></div>
+<div><p><b>Which angles.</b> The stand measures cosmic muons from 0 to ~25° (a quarter of them below 6°). The P2 signal electrons
+come in at 8–18°, almost never at normal incidence, so their track footprint on the mesh is
+gap × tan α ≈ 0.7–1.4 mm: they rarely lose all their charge on one pillar. Every "P2" number on this page simulates tracks with that
+weighted distribution, radial at a random orientation to the pillar lattice (taking the radial direction along a lattice row
+instead changes the loss by 0.04 point at most). That is why the P2 numbers are 1–2 points better
+than the stand's on today's board and nearly the same on a good one.</p></div></div>
 <p>The model has a floor of about 3 % lost even with no small pillars and a thick gap: 2 % of the bench tracks give no signal
 at all, far from any pillar and at every angle, and nothing in the physics of a 4 mm argon gap explains that (the chance of a
 track with no ionisation cluster is 10⁻⁵). Whether this is the chamber or the bench's reference tracking is the most useful open
@@ -251,87 +263,107 @@ question for the ceiling (test list, section 7).</p>
 <section class="sec" id="gap"><p class="kicker">3 · Lever: the drift gap</p>
 <h2>+1 mm of gap removes about a third of the lost muons and costs ~5 ns</h2>
 <div class="two wide-left">
-<div><figure><div class="chart"><svg viewBox="0 0 640 380" role="img" aria-label="Efficiency against drift gap for four small-pillar layouts at P2 angles"><line class="s-grid" x1="52" x2="510" y1="316.0" y2="316.0"/><text x="45" y="320.0" text-anchor="end">80</text><line class="s-grid" x1="52" x2="510" y1="227.2" y2="227.2"/><text x="45" y="231.2" text-anchor="end">85</text><line class="s-grid" x1="52" x2="510" y1="138.4" y2="138.4"/><text x="45" y="142.4" text-anchor="end">90</text><line class="s-grid" x1="52" x2="510" y1="49.5" y2="49.5"/><text x="45" y="53.5" text-anchor="end">95</text><text x="52.0" y="332" text-anchor="middle">3</text><text x="143.6" y="332" text-anchor="middle">4</text><text x="235.2" y="332" text-anchor="middle">5</text><text x="326.8" y="332" text-anchor="middle">6</text><text x="418.4" y="332" text-anchor="middle">7</text><text x="510.0" y="332" text-anchor="middle">8</text><line class="s-axis" x1="52" x2="510" y1="316" y2="316"/><text class="lab" x="281.0" y="372" text-anchor="middle">drift gap [mm] (field kept at the det2 operating point)</text><text class="lab" transform="rotate(-90 14 165.0)" x="14" y="165.0" text-anchor="middle">efficiency with the VMM [%]</text><text x="143.6" y="347" text-anchor="middle" class="m">σt 20 ns</text><text x="235.2" y="347" text-anchor="middle" class="m">σt 26 ns</text><text x="326.8" y="347" text-anchor="middle" class="m">σt 31 ns</text><text x="418.4" y="347" text-anchor="middle" class="m">σt 36 ns</text><text x="510.0" y="347" text-anchor="middle" class="m">σt 41 ns</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="175.7" x2="175.7" y1="316.0" y2="14.0"/><text class="m" x="179.7" y="298.2" text-anchor="start">det2 now</text><polygon class="f-vmm" opacity="0.18" points="52.0,290.1 97.8,231.4 143.6,184.9 180.2,154.2 235.2,114.9 281.0,92.0 326.8,75.3 372.6,62.4 418.4,55.2 510.0,45.0 510.0,45.1 418.4,56.6 372.6,63.0 326.8,77.3 281.0,94.5 235.2,120.8 180.2,155.0 143.6,187.7 97.8,235.2 52.0,296.6"/><path class="s-vmm f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M52.0,290.1L97.8,235.2L143.6,187.7L180.2,154.2L235.2,120.8L281.0,94.5L326.8,75.3L372.6,63.0L418.4,56.6L510.0,45.0"/><circle cx="52.0" cy="290.1" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="290.1" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 3.0 mm
-efficiency 81.5 % at 10–20°
-time spread 15 ns</title></circle><circle cx="97.8" cy="235.2" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="97.8" cy="235.2" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 3.5 mm
-efficiency 84.6 % at 10–20°
-time spread 18 ns</title></circle><circle cx="143.6" cy="187.7" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.6" cy="187.7" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 4.0 mm
-efficiency 87.2 % at 10–20°
-time spread 20 ns</title></circle><circle cx="180.2" cy="154.2" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="180.2" cy="154.2" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 4.4 mm
-efficiency 89.1 % at 10–20°
-time spread 22 ns</title></circle><circle cx="235.2" cy="120.8" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="235.2" cy="120.8" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 5.0 mm
-efficiency 91.0 % at 10–20°
-time spread 26 ns</title></circle><circle cx="281.0" cy="94.5" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="281.0" cy="94.5" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 5.5 mm
-efficiency 92.5 % at 10–20°
-time spread 28 ns</title></circle><circle cx="326.8" cy="75.3" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="326.8" cy="75.3" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 6.0 mm
-efficiency 93.5 % at 10–20°
-time spread 31 ns</title></circle><circle cx="372.6" cy="63.0" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="372.6" cy="63.0" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 6.5 mm
-efficiency 94.2 % at 10–20°
-time spread 33 ns</title></circle><circle cx="418.4" cy="56.6" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="418.4" cy="56.6" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 7.0 mm
-efficiency 94.6 % at 10–20°
-time spread 36 ns</title></circle><circle cx="510.0" cy="45.0" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="510.0" cy="45.0" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 8.0 mm
-efficiency 95.3 % at 10–20°
-time spread 41 ns</title></circle><text class="lab halo" x="243.2" y="134.8" text-anchor="start">today’s pillars</text><polygon class="f-dream" opacity="0.18" points="52.0,146.6 97.8,104.9 143.6,83.6 180.2,68.9 235.2,54.1 281.0,47.6 326.8,45.6 372.6,41.6 418.4,40.5 510.0,37.9 510.0,39.7 418.4,41.8 372.6,42.7 326.8,45.9 281.0,52.2 235.2,60.1 180.2,72.6 143.6,87.0 97.8,111.8 52.0,147.1"/><path class="s-dream f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M52.0,146.6L97.8,111.8L143.6,87.0L180.2,72.6L235.2,60.1L281.0,52.2L326.8,45.6L372.6,41.6L418.4,41.8L510.0,37.9"/><circle cx="52.0" cy="146.6" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="146.6" r="12"><title>0.5 mm on 4 mm, gap 3.0 mm
-efficiency 89.5 % at 10–20°
-time spread 15 ns</title></circle><circle cx="97.8" cy="111.8" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="97.8" cy="111.8" r="12"><title>0.5 mm on 4 mm, gap 3.5 mm
-efficiency 91.5 % at 10–20°
-time spread 18 ns</title></circle><circle cx="143.6" cy="87.0" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.6" cy="87.0" r="12"><title>0.5 mm on 4 mm, gap 4.0 mm
-efficiency 92.9 % at 10–20°
-time spread 20 ns</title></circle><circle cx="180.2" cy="72.6" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="180.2" cy="72.6" r="12"><title>0.5 mm on 4 mm, gap 4.4 mm
-efficiency 93.7 % at 10–20°
-time spread 22 ns</title></circle><circle cx="235.2" cy="60.1" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="235.2" cy="60.1" r="12"><title>0.5 mm on 4 mm, gap 5.0 mm
-efficiency 94.4 % at 10–20°
-time spread 26 ns</title></circle><circle cx="281.0" cy="52.2" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="281.0" cy="52.2" r="12"><title>0.5 mm on 4 mm, gap 5.5 mm
-efficiency 94.9 % at 10–20°
-time spread 28 ns</title></circle><circle cx="326.8" cy="45.6" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="326.8" cy="45.6" r="12"><title>0.5 mm on 4 mm, gap 6.0 mm
-efficiency 95.2 % at 10–20°
-time spread 31 ns</title></circle><circle cx="372.6" cy="41.6" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="372.6" cy="41.6" r="12"><title>0.5 mm on 4 mm, gap 6.5 mm
-efficiency 95.4 % at 10–20°
-time spread 33 ns</title></circle><circle cx="418.4" cy="41.8" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="418.4" cy="41.8" r="12"><title>0.5 mm on 4 mm, gap 7.0 mm
-efficiency 95.4 % at 10–20°
-time spread 36 ns</title></circle><circle cx="510.0" cy="37.9" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="510.0" cy="37.9" r="12"><title>0.5 mm on 4 mm, gap 8.0 mm
-efficiency 95.7 % at 10–20°
-time spread 41 ns</title></circle><polygon class="f-thr" opacity="0.18" points="52.0,115.9 97.8,78.7 143.6,64.0 180.2,54.2 235.2,45.3 281.0,43.1 326.8,41.8 372.6,39.5 418.4,39.5 510.0,37.1 510.0,39.4 418.4,40.4 372.6,40.8 326.8,42.6 281.0,46.4 235.2,51.1 180.2,61.0 143.6,68.8 97.8,87.6 52.0,116.1"/><path class="s-thr f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M52.0,116.1L97.8,87.6L143.6,68.8L180.2,61.0L235.2,51.1L281.0,46.4L326.8,41.8L372.6,39.5L418.4,40.4L510.0,37.1"/><circle cx="52.0" cy="116.1" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="116.1" r="12"><title>0.4 mm on 5 mm, gap 3.0 mm
-efficiency 91.3 % at 10–20°
-time spread 15 ns</title></circle><circle cx="97.8" cy="87.6" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="97.8" cy="87.6" r="12"><title>0.4 mm on 5 mm, gap 3.5 mm
-efficiency 92.9 % at 10–20°
-time spread 18 ns</title></circle><circle cx="143.6" cy="68.8" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.6" cy="68.8" r="12"><title>0.4 mm on 5 mm, gap 4.0 mm
-efficiency 93.9 % at 10–20°
-time spread 20 ns</title></circle><circle cx="180.2" cy="61.0" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="180.2" cy="61.0" r="12"><title>0.4 mm on 5 mm, gap 4.4 mm
-efficiency 94.4 % at 10–20°
-time spread 22 ns</title></circle><circle cx="235.2" cy="51.1" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="235.2" cy="51.1" r="12"><title>0.4 mm on 5 mm, gap 5.0 mm
-efficiency 94.9 % at 10–20°
-time spread 26 ns</title></circle><circle cx="281.0" cy="46.4" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="281.0" cy="46.4" r="12"><title>0.4 mm on 5 mm, gap 5.5 mm
-efficiency 95.2 % at 10–20°
-time spread 28 ns</title></circle><circle cx="326.8" cy="41.8" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="326.8" cy="41.8" r="12"><title>0.4 mm on 5 mm, gap 6.0 mm
-efficiency 95.4 % at 10–20°
-time spread 31 ns</title></circle><circle cx="372.6" cy="39.5" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="372.6" cy="39.5" r="12"><title>0.4 mm on 5 mm, gap 6.5 mm
-efficiency 95.6 % at 10–20°
-time spread 33 ns</title></circle><circle cx="418.4" cy="40.4" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="418.4" cy="40.4" r="12"><title>0.4 mm on 5 mm, gap 7.0 mm
-efficiency 95.5 % at 10–20°
-time spread 36 ns</title></circle><circle cx="510.0" cy="37.1" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="510.0" cy="37.1" r="12"><title>0.4 mm on 5 mm, gap 8.0 mm
-efficiency 95.7 % at 10–20°
-time spread 41 ns</title></circle><polygon class="f-cham" opacity="0.18" points="52.0,81.2 97.8,58.1 143.6,49.4 180.2,43.7 235.2,40.8 281.0,40.8 326.8,37.5 372.6,37.5 418.4,37.3 510.0,36.6 510.0,38.6 418.4,38.8 372.6,42.7 326.8,38.4 281.0,41.0 235.2,44.5 180.2,48.3 143.6,50.7 97.8,64.7 52.0,86.7"/><path class="s-cham f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" d="M52.0,86.7L97.8,64.7L143.6,50.7L180.2,48.3L235.2,44.5L281.0,41.0L326.8,38.4L372.6,42.7L418.4,37.3L510.0,36.6"/><circle cx="52.0" cy="86.7" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="86.7" r="12"><title>no small pillars (limit), gap 3.0 mm
-efficiency 92.9 % at 10–20°
-time spread 15 ns</title></circle><circle cx="97.8" cy="64.7" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="97.8" cy="64.7" r="12"><title>no small pillars (limit), gap 3.5 mm
-efficiency 94.1 % at 10–20°
-time spread 18 ns</title></circle><circle cx="143.6" cy="50.7" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.6" cy="50.7" r="12"><title>no small pillars (limit), gap 4.0 mm
-efficiency 94.9 % at 10–20°
-time spread 20 ns</title></circle><circle cx="180.2" cy="48.3" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="180.2" cy="48.3" r="12"><title>no small pillars (limit), gap 4.4 mm
-efficiency 95.1 % at 10–20°
-time spread 22 ns</title></circle><circle cx="235.2" cy="44.5" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="235.2" cy="44.5" r="12"><title>no small pillars (limit), gap 5.0 mm
-efficiency 95.3 % at 10–20°
-time spread 26 ns</title></circle><circle cx="281.0" cy="41.0" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="281.0" cy="41.0" r="12"><title>no small pillars (limit), gap 5.5 mm
-efficiency 95.5 % at 10–20°
-time spread 28 ns</title></circle><circle cx="326.8" cy="38.4" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="326.8" cy="38.4" r="12"><title>no small pillars (limit), gap 6.0 mm
-efficiency 95.6 % at 10–20°
-time spread 31 ns</title></circle><circle cx="372.6" cy="42.7" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="372.6" cy="42.7" r="12"><title>no small pillars (limit), gap 6.5 mm
-efficiency 95.4 % at 10–20°
-time spread 33 ns</title></circle><circle cx="418.4" cy="37.3" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="418.4" cy="37.3" r="12"><title>no small pillars (limit), gap 7.0 mm
-efficiency 95.7 % at 10–20°
-time spread 36 ns</title></circle><circle cx="510.0" cy="36.6" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="510.0" cy="36.6" r="12"><title>no small pillars (limit), gap 8.0 mm
-efficiency 95.7 % at 10–20°
-time spread 41 ns</title></circle></svg><div class="legend"><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-vmm" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>today’s pillars: 0.8 mm on 3 mm</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-dream" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>0.5 mm on 4 mm</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-thr" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>0.4 mm on 5 mm</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-cham" stroke-width="2.4" stroke-dasharray="5 4" x1="1" x2="21" y1="6" y2="6"/></svg>no small pillars (limit)</span><span class="m">shaded: model variants</span></div></div><figcaption>Model, P2 angles (10–20°), VMM thresholds of the stand, bad channels fixed. Grey numbers under the axis: time spread σt at 10–20° for that gap. The drift field is held at det2's operating point (the drift voltage grows with the gap). Shaded: the two model variants.</figcaption></figure></div>
+<div><figure><div class="chart"><svg viewBox="0 0 640 380" role="img" aria-label="Efficiency against drift gap for four small-pillar layouts at P2 angles"><line class="s-grid" x1="52" x2="510" y1="316.0" y2="316.0"/><text x="45" y="320.0" text-anchor="end">80</text><line class="s-grid" x1="52" x2="510" y1="227.2" y2="227.2"/><text x="45" y="231.2" text-anchor="end">85</text><line class="s-grid" x1="52" x2="510" y1="138.4" y2="138.4"/><text x="45" y="142.4" text-anchor="end">90</text><line class="s-grid" x1="52" x2="510" y1="49.5" y2="49.5"/><text x="45" y="53.5" text-anchor="end">95</text><text x="52.0" y="332" text-anchor="middle">3</text><text x="143.6" y="332" text-anchor="middle">4</text><text x="235.2" y="332" text-anchor="middle">5</text><text x="326.8" y="332" text-anchor="middle">6</text><text x="418.4" y="332" text-anchor="middle">7</text><text x="510.0" y="332" text-anchor="middle">8</text><line class="s-axis" x1="52" x2="510" y1="316" y2="316"/><text class="lab" x="281.0" y="372" text-anchor="middle">drift gap [mm] (field kept at the det2 operating point)</text><text class="lab" transform="rotate(-90 14 165.0)" x="14" y="165.0" text-anchor="middle">efficiency with the VMM [%]</text><text x="143.6" y="347" text-anchor="middle" class="m">σt 20 ns</text><text x="235.2" y="347" text-anchor="middle" class="m">σt 25 ns</text><text x="326.8" y="347" text-anchor="middle" class="m">σt 30 ns</text><text x="418.4" y="347" text-anchor="middle" class="m">σt 35 ns</text><text x="510.0" y="347" text-anchor="middle" class="m">σt 40 ns</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="175.7" x2="175.7" y1="316.0" y2="14.0"/><text class="m" x="179.7" y="298.2" text-anchor="start">det2 now</text><polygon class="f-vmm" opacity="0.18" points="52.0,300.3 97.8,237.9 143.6,191.6 180.2,160.2 235.2,122.5 281.0,99.9 326.8,81.2 372.6,66.2 418.4,57.8 510.0,45.0 510.0,46.3 418.4,61.9 372.6,69.9 326.8,82.2 281.0,101.0 235.2,124.6 180.2,160.4 143.6,194.9 97.8,237.9 52.0,300.5"/><path class="s-vmm f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M52.0,300.5L97.8,237.9L143.6,194.9L180.2,160.4L235.2,122.5L281.0,101.0L326.8,82.2L372.6,69.9L418.4,61.9L510.0,45.0"/><circle cx="52.0" cy="300.5" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="300.5" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 3.0 mm
+efficiency 80.9 % at P2 angles
+time spread 15 ns</title></circle><circle cx="97.8" cy="237.9" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="97.8" cy="237.9" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 3.5 mm
+efficiency 84.4 % at P2 angles
+time spread 18 ns</title></circle><circle cx="143.6" cy="194.9" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.6" cy="194.9" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 4.0 mm
+efficiency 86.8 % at P2 angles
+time spread 20 ns</title></circle><circle cx="180.2" cy="160.4" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="180.2" cy="160.4" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 4.4 mm
+efficiency 88.8 % at P2 angles
+time spread 22 ns</title></circle><circle cx="235.2" cy="122.5" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="235.2" cy="122.5" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 5.0 mm
+efficiency 90.9 % at P2 angles
+time spread 25 ns</title></circle><circle cx="281.0" cy="101.0" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="281.0" cy="101.0" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 5.5 mm
+efficiency 92.1 % at P2 angles
+time spread 28 ns</title></circle><circle cx="326.8" cy="82.2" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="326.8" cy="82.2" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 6.0 mm
+efficiency 93.2 % at P2 angles
+time spread 30 ns</title></circle><circle cx="372.6" cy="69.9" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="372.6" cy="69.9" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 6.5 mm
+efficiency 93.9 % at P2 angles
+time spread 33 ns</title></circle><circle cx="418.4" cy="61.9" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="418.4" cy="61.9" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 7.0 mm
+efficiency 94.3 % at P2 angles
+time spread 35 ns</title></circle><circle cx="510.0" cy="45.0" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="510.0" cy="45.0" r="12"><title>today’s pillars: 0.8 mm on 3 mm, gap 8.0 mm
+efficiency 95.3 % at P2 angles
+time spread 40 ns</title></circle><text class="lab halo" x="243.2" y="136.5" text-anchor="start">today’s pillars</text><polygon class="f-dream" opacity="0.18" points="52.0,144.2 97.8,105.0 143.6,81.5 180.2,69.5 235.2,57.3 281.0,49.3 326.8,45.2 372.6,41.8 418.4,41.1 510.0,36.7 510.0,39.6 418.4,43.2 372.6,44.0 326.8,47.0 281.0,52.3 235.2,58.1 180.2,72.7 143.6,87.5 97.8,108.2 52.0,150.7"/><path class="s-dream f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M52.0,150.7L97.8,108.2L143.6,87.5L180.2,72.7L235.2,57.3L281.0,52.3L326.8,47.0L372.6,44.0L418.4,43.2L510.0,36.7"/><circle cx="52.0" cy="150.7" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="150.7" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 3.0 mm
+efficiency 89.3 % at P2 angles
+time spread 15 ns</title></circle><circle cx="97.8" cy="108.2" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="97.8" cy="108.2" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 3.5 mm
+efficiency 91.7 % at P2 angles
+time spread 18 ns</title></circle><circle cx="143.6" cy="87.5" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.6" cy="87.5" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 4.0 mm
+efficiency 92.9 % at P2 angles
+time spread 20 ns</title></circle><circle cx="180.2" cy="72.7" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="180.2" cy="72.7" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 4.4 mm
+efficiency 93.7 % at P2 angles
+time spread 22 ns</title></circle><circle cx="235.2" cy="57.3" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="235.2" cy="57.3" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 5.0 mm
+efficiency 94.6 % at P2 angles
+time spread 25 ns</title></circle><circle cx="281.0" cy="52.3" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="281.0" cy="52.3" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 5.5 mm
+efficiency 94.8 % at P2 angles
+time spread 28 ns</title></circle><circle cx="326.8" cy="47.0" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="326.8" cy="47.0" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 6.0 mm
+efficiency 95.1 % at P2 angles
+time spread 30 ns</title></circle><circle cx="372.6" cy="44.0" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="372.6" cy="44.0" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 6.5 mm
+efficiency 95.3 % at P2 angles
+time spread 33 ns</title></circle><circle cx="418.4" cy="43.2" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="418.4" cy="43.2" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 7.0 mm
+efficiency 95.4 % at P2 angles
+time spread 35 ns</title></circle><circle cx="510.0" cy="36.7" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="510.0" cy="36.7" r="12"><title>0.5 mm, 4.11 mm hex (V3B c9-10), gap 8.0 mm
+efficiency 95.7 % at P2 angles
+time spread 40 ns</title></circle><polygon class="f-thr" opacity="0.18" points="52.0,170.7 97.8,125.2 143.6,96.2 180.2,80.8 235.2,63.7 281.0,53.0 326.8,48.5 372.6,43.0 418.4,42.1 510.0,37.3 510.0,40.0 418.4,44.7 372.6,45.7 326.8,50.1 281.0,57.1 235.2,64.4 180.2,82.7 143.6,101.1 97.8,126.0 52.0,173.7"/><path class="s-thr f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M52.0,173.7L97.8,125.2L143.6,101.1L180.2,82.7L235.2,63.7L281.0,57.1L326.8,50.1L372.6,45.7L418.4,44.7L510.0,37.3"/><circle cx="52.0" cy="173.7" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="173.7" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 3.0 mm
+efficiency 88.0 % at P2 angles
+time spread 15 ns</title></circle><circle cx="97.8" cy="125.2" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="97.8" cy="125.2" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 3.5 mm
+efficiency 90.7 % at P2 angles
+time spread 18 ns</title></circle><circle cx="143.6" cy="101.1" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.6" cy="101.1" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 4.0 mm
+efficiency 92.1 % at P2 angles
+time spread 20 ns</title></circle><circle cx="180.2" cy="82.7" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="180.2" cy="82.7" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 4.4 mm
+efficiency 93.1 % at P2 angles
+time spread 22 ns</title></circle><circle cx="235.2" cy="63.7" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="235.2" cy="63.7" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 5.0 mm
+efficiency 94.2 % at P2 angles
+time spread 25 ns</title></circle><circle cx="281.0" cy="57.1" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="281.0" cy="57.1" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 5.5 mm
+efficiency 94.6 % at P2 angles
+time spread 28 ns</title></circle><circle cx="326.8" cy="50.1" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="326.8" cy="50.1" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 6.0 mm
+efficiency 95.0 % at P2 angles
+time spread 30 ns</title></circle><circle cx="372.6" cy="45.7" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="372.6" cy="45.7" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 6.5 mm
+efficiency 95.2 % at P2 angles
+time spread 33 ns</title></circle><circle cx="418.4" cy="44.7" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="418.4" cy="44.7" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 7.0 mm
+efficiency 95.3 % at P2 angles
+time spread 35 ns</title></circle><circle cx="510.0" cy="37.3" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="510.0" cy="37.3" r="12"><title>0.5 mm, 3.47 mm hex (V3B c3-4), gap 8.0 mm
+efficiency 95.7 % at P2 angles
+time spread 40 ns</title></circle><polygon class="f-cham" opacity="0.18" points="52.0,304.5 97.8,226.3 143.6,174.4 180.2,138.1 235.2,98.2 281.0,75.8 326.8,62.5 372.6,52.5 418.4,47.9 510.0,41.7 510.0,42.1 418.4,52.1 372.6,57.0 326.8,66.3 281.0,80.8 235.2,99.5 180.2,138.5 143.6,175.3 97.8,230.3 52.0,307.9"/><path class="s-cham f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M52.0,304.5L97.8,226.3L143.6,175.3L180.2,138.5L235.2,98.2L281.0,80.8L326.8,66.3L372.6,57.0L418.4,52.1L510.0,41.7"/><circle cx="52.0" cy="304.5" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="304.5" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 3.0 mm
+efficiency 80.6 % at P2 angles
+time spread 15 ns</title></circle><circle cx="97.8" cy="226.3" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="97.8" cy="226.3" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 3.5 mm
+efficiency 85.0 % at P2 angles
+time spread 18 ns</title></circle><circle cx="143.6" cy="175.3" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.6" cy="175.3" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 4.0 mm
+efficiency 87.9 % at P2 angles
+time spread 20 ns</title></circle><circle cx="180.2" cy="138.5" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="180.2" cy="138.5" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 4.4 mm
+efficiency 90.0 % at P2 angles
+time spread 22 ns</title></circle><circle cx="235.2" cy="98.2" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="235.2" cy="98.2" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 5.0 mm
+efficiency 92.3 % at P2 angles
+time spread 25 ns</title></circle><circle cx="281.0" cy="80.8" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="281.0" cy="80.8" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 5.5 mm
+efficiency 93.2 % at P2 angles
+time spread 28 ns</title></circle><circle cx="326.8" cy="66.3" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="326.8" cy="66.3" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 6.0 mm
+efficiency 94.1 % at P2 angles
+time spread 30 ns</title></circle><circle cx="372.6" cy="57.0" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="372.6" cy="57.0" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 6.5 mm
+efficiency 94.6 % at P2 angles
+time spread 33 ns</title></circle><circle cx="418.4" cy="52.1" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="418.4" cy="52.1" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 7.0 mm
+efficiency 94.9 % at P2 angles
+time spread 35 ns</title></circle><circle cx="510.0" cy="41.7" r="3.2" class="f-cham" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="510.0" cy="41.7" r="12"><title>0.5 mm, 2 mm square (CERN, V3B c1-2), gap 8.0 mm
+efficiency 95.4 % at P2 angles
+time spread 40 ns</title></circle><polygon class="f-na" opacity="0.18" points="52.0,83.4 97.8,60.6 143.6,48.1 180.2,44.5 235.2,41.7 281.0,39.4 326.8,39.5 372.6,37.7 418.4,38.6 510.0,37.5 510.0,39.4 418.4,38.8 372.6,39.9 326.8,39.9 281.0,41.9 235.2,45.5 180.2,49.8 143.6,54.6 97.8,65.2 52.0,90.5"/><path class="s-na f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" d="M52.0,90.5L97.8,65.2L143.6,54.6L180.2,49.8L235.2,45.5L281.0,41.9L326.8,39.9L372.6,37.7L418.4,38.8L510.0,37.5"/><circle cx="52.0" cy="90.5" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="90.5" r="12"><title>no small pillars (limit), gap 3.0 mm
+efficiency 92.7 % at P2 angles
+time spread 15 ns</title></circle><circle cx="97.8" cy="65.2" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="97.8" cy="65.2" r="12"><title>no small pillars (limit), gap 3.5 mm
+efficiency 94.1 % at P2 angles
+time spread 18 ns</title></circle><circle cx="143.6" cy="54.6" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.6" cy="54.6" r="12"><title>no small pillars (limit), gap 4.0 mm
+efficiency 94.7 % at P2 angles
+time spread 20 ns</title></circle><circle cx="180.2" cy="49.8" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="180.2" cy="49.8" r="12"><title>no small pillars (limit), gap 4.4 mm
+efficiency 95.0 % at P2 angles
+time spread 22 ns</title></circle><circle cx="235.2" cy="45.5" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="235.2" cy="45.5" r="12"><title>no small pillars (limit), gap 5.0 mm
+efficiency 95.2 % at P2 angles
+time spread 25 ns</title></circle><circle cx="281.0" cy="41.9" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="281.0" cy="41.9" r="12"><title>no small pillars (limit), gap 5.5 mm
+efficiency 95.4 % at P2 angles
+time spread 28 ns</title></circle><circle cx="326.8" cy="39.9" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="326.8" cy="39.9" r="12"><title>no small pillars (limit), gap 6.0 mm
+efficiency 95.5 % at P2 angles
+time spread 30 ns</title></circle><circle cx="372.6" cy="37.7" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="372.6" cy="37.7" r="12"><title>no small pillars (limit), gap 6.5 mm
+efficiency 95.7 % at P2 angles
+time spread 33 ns</title></circle><circle cx="418.4" cy="38.8" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="418.4" cy="38.8" r="12"><title>no small pillars (limit), gap 7.0 mm
+efficiency 95.6 % at P2 angles
+time spread 35 ns</title></circle><circle cx="510.0" cy="37.5" r="3.2" class="f-na" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="510.0" cy="37.5" r="12"><title>no small pillars (limit), gap 8.0 mm
+efficiency 95.7 % at P2 angles
+time spread 40 ns</title></circle></svg><div class="legend"><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-vmm" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>today’s pillars: 0.8 mm on 3 mm</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-dream" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>0.5 mm, 4.11 mm hex (V3B c9-10)</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-thr" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>0.5 mm, 3.47 mm hex (V3B c3-4)</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-cham" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>0.5 mm, 2 mm square (CERN, V3B c1-2)</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-na" stroke-width="2.4" stroke-dasharray="5 4" x1="1" x2="21" y1="6" y2="6"/></svg>no small pillars (limit)</span><span class="m">shaded: model variants</span></div></div><figcaption>Model, P2 angles (median 13°), VMM thresholds of the stand, bad channels fixed. Grey numbers under the axis: time spread σt at P2 angles for that gap. The drift field is held at det2's operating point (the drift voltage grows with the gap). Shaded: the two model variants.</figcaption></figure></div>
 <div>
 <p>A thicker drift gap does three things: more primary electrons (the signal grows ~in proportion), a longer track footprint
 on the mesh (an inclined track spreads over gap × tan θ, so fewer tracks lose all their charge on one pillar), and more diffusion
@@ -341,241 +373,201 @@ on the mesh (an inclined track spreads over gap × tan θ, so fewer tracks lose 
 (<i>data</i>, bench, 25 Nov, 40,625 tracks):</p>
 <div class="tw"><table class="t num"><tr><th>drift gap</th><th>field</th><th>DREAM lost %</th><th>VMM-like lost %</th></tr><tr><td>3.7 mm</td><td>803 V/cm</td><td>4.6</td><td>12.0 (10.9–13.2)</td></tr><tr><td>4.4 mm</td><td>689 V/cm</td><td>4.1</td><td>10.3 (9.4–11.4)</td></tr><tr><td>5.3 mm</td><td>562 V/cm</td><td>3.3</td><td>7.9 (7.1–8.6)</td></tr><tr><td>7.1 mm</td><td>424 V/cm</td><td>1.8</td><td>4.2 (3.8–4.3)</td></tr></table></div><p class="muted small">40,608 tracks (9,213, 23,883, 4,223, 3,289). VMM-like = no pad above 0.166 of the chamber median (range 0.143–0.189). The thick zone also runs at a lower field (480 V/cm), which costs: the pure gap effect is larger than this.</p>
 <p>With today's pillars the gain keeps coming up to 8 mm. With a sparse pillar layout most of it is already in hand by 5–6 mm,
-so a 5.5–6 mm gap (σt ≈ 28–31 ns) is the natural choice if 30 ns is acceptable. det5, the CERN
+so a 5.5–6 mm gap (σt ≈ 28–30 ns) is the natural choice if 30 ns is acceptable. det5, the CERN
 bulk, has a 6.0–6.75 mm gap by accident (all drawings say 4 mm) and is the chamber to test this on the stand.</p>
 </div></div>
 </section>
 
 
 <section class="sec" id="pillars"><p class="kicker">4 · Lever: the small pillars</p>
-<h2>Go sparser before going thinner</h2>
-<div class="grid3">
-<figure><div class="chart"><svg viewBox="0 0 564 328" role="img" aria-label="Efficiency for small-pillar diameter and pitch at 4.4 mm drift gap"><text class="ttl" x="8" y="18">drift gap 4.4 mm (σt ≈ 22 ns)</text><text class="lab" x="138.0" y="38" text-anchor="middle">2 mm</text><text class="lab" x="230.0" y="38" text-anchor="middle">3 mm</text><text class="lab" x="322.0" y="38" text-anchor="middle">4 mm</text><text class="lab" x="414.0" y="38" text-anchor="middle">5 mm</text><text class="lab" x="506.0" y="38" text-anchor="middle">6 mm</text><text class="m" x="322.0" y="320" text-anchor="middle">pitch of the triangular lattice →  (pillars per cm²: 28.9 / 12.8 / 7.2 / 4.6 / 3.2)</text><text class="lab" x="82" y="73.0" text-anchor="end">Ø 0.3 mm</text><rect class="q2" x="93" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 2 mm, gap 4.4 mm
-efficiency at 10–20°: 92.6 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 94.9 %
-range over model variants: 92.6–94.9 %
-pillar area 2.0 %</title></rect><text class="on-thr b" x="138.0" y="74.0" text-anchor="middle" style="font-size:14px">92.6</text><rect class="q2" x="185" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 3 mm, gap 4.4 mm
-efficiency at 10–20°: 93.9 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.2 %
-range over model variants: 93.9–95.2 %
-pillar area 0.9 %</title></rect><text class="on-thr b" x="230.0" y="74.0" text-anchor="middle" style="font-size:14px">93.9</text><rect class="q1" x="277" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 4 mm, gap 4.4 mm
-efficiency at 10–20°: 94.4 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.3 %
-range over model variants: 94.4–95.3 %
-pillar area 0.5 %</title></rect><text class="on-thr b" x="322.0" y="74.0" text-anchor="middle" style="font-size:14px">94.4</text><rect class="q1" x="369" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 5 mm, gap 4.4 mm
-efficiency at 10–20°: 94.6 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.3 %
-range over model variants: 94.6–95.3 %
-pillar area 0.3 %</title></rect><text class="on-thr b" x="414.0" y="74.0" text-anchor="middle" style="font-size:14px">94.6</text><rect class="q1" x="461" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 6 mm, gap 4.4 mm
-efficiency at 10–20°: 94.7 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.3 %
-range over model variants: 94.7–95.3 %
-pillar area 0.2 %</title></rect><text class="on-thr b" x="506.0" y="74.0" text-anchor="middle" style="font-size:14px">94.7</text><text class="lab" x="82" y="119.0" text-anchor="end">Ø 0.4 mm</text><rect class="q3" x="93" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 2 mm, gap 4.4 mm
-efficiency at 10–20°: 91.3 % (dead radius D/2 + 0.27 mm)
+<h2>Within what holds the mesh: the sparsest pattern that held, 0.5 mm on 4.11 mm</h2>
+<div class="grid3" style="grid-template-columns:1fr; max-width:900px">
+<figure><div class="chart"><svg viewBox="0 0 676 260" role="img" aria-label="Efficiency for small-pillar diameter and pattern at 4.4 mm drift gap"><defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--plot)" stroke-width="2.2" opacity=".55"/></pattern></defs><text class="ttl" x="8" y="18">drift gap 4.4 mm (σt ≈ 22 ns at P2 angles)</text><text class="lab b" x="120.0" y="40" text-anchor="middle">□ 2.0 mm</text><text class="m" x="120.0" y="56" text-anchor="middle" style="font-size:11px">✓ CERN · c1-2</text><text class="lab b" x="204.0" y="40" text-anchor="middle">3.0 mm</text><text class="m" x="204.0" y="56" text-anchor="middle" style="font-size:11px">det2 lattice</text><text class="lab b" x="288.0" y="40" text-anchor="middle">3.47 mm</text><text class="m" x="288.0" y="56" text-anchor="middle" style="font-size:11px">✓ c3-4</text><text class="lab b" x="372.0" y="40" text-anchor="middle">4.11 mm</text><text class="m" x="372.0" y="56" text-anchor="middle" style="font-size:11px">✓ c9-10</text><text class="lab b" x="456.0" y="40" text-anchor="middle">4.5 mm</text><text class="m" x="456.0" y="56" text-anchor="middle" style="font-size:11px">not tested</text><text class="lab b" x="540.0" y="40" text-anchor="middle">4.91 mm</text><text class="m" x="540.0" y="56" text-anchor="middle" style="font-size:11px">✗ c7-8</text><text class="lab b" x="624.0" y="40" text-anchor="middle">5.93 mm</text><text class="m" x="624.0" y="56" text-anchor="middle" style="font-size:11px">✗ c5-6</text><text class="m" x="372.0" y="252" text-anchor="middle">pitch [mm] (hexagonal unless □ = square) · ✓ / ✗ = mesh held / detached on the V3B_final test board</text><text class="lab" x="68" y="99.0" text-anchor="end">Ø 0.5 mm</text><rect class="q4" x="79" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), square 2.00 mm, gap 4.4 mm
+efficiency at P2 angles: 90.0 % (dead ring of fixed width)
+with the dead radius ∝ D: 92.7 %
+pillar area 5.9 %
+test board: held (CERN · c1-2)</title></rect><text class="on-cham b" x="120.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">90.0</text><rect class="q2" x="163" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 3.00 mm, gap 4.4 mm
+efficiency at P2 angles: 92.5 % (dead ring of fixed width)
+with the dead radius ∝ D: 93.9 %
+pillar area 3.0 %</title></rect><text class="on-thr b" x="204.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">92.5</text><rect class="q2" x="247" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 3.47 mm, gap 4.4 mm
+efficiency at P2 angles: 93.1 % (dead ring of fixed width)
 with the dead radius ∝ D: 94.3 %
-range over model variants: 91.3–94.3 %
-pillar area 3.6 %</title></rect><text class="on-thr b" x="138.0" y="120.0" text-anchor="middle" style="font-size:14px">91.3</text><rect class="q2" x="185" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 3 mm, gap 4.4 mm
-efficiency at 10–20°: 93.4 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 94.9 %
-range over model variants: 93.4–94.9 %
-pillar area 1.6 %</title></rect><text class="on-thr b" x="230.0" y="120.0" text-anchor="middle" style="font-size:14px">93.4</text><rect class="q2" x="277" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 4 mm, gap 4.4 mm
-efficiency at 10–20°: 94.1 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.1 %
-range over model variants: 94.1–95.1 %
-pillar area 0.9 %</title></rect><text class="on-thr b" x="322.0" y="120.0" text-anchor="middle" style="font-size:14px">94.1</text><rect class="q1" x="369" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 5 mm, gap 4.4 mm
-efficiency at 10–20°: 94.4 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.2 %
-range over model variants: 94.4–95.2 %
-pillar area 0.6 %</title></rect><text class="on-thr b" x="414.0" y="120.0" text-anchor="middle" style="font-size:14px">94.4</text><rect class="q1" x="461" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 6 mm, gap 4.4 mm
-efficiency at 10–20°: 94.6 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.2 %
-range over model variants: 94.6–95.2 %
-pillar area 0.4 %</title></rect><text class="on-thr b" x="506.0" y="120.0" text-anchor="middle" style="font-size:14px">94.6</text><text class="lab" x="82" y="165.0" text-anchor="end">Ø 0.5 mm</text><rect class="q4" x="93" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 2 mm, gap 4.4 mm
-efficiency at 10–20°: 89.6 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 93.0 %
-range over model variants: 89.6–93.0 %
-pillar area 5.7 %</title></rect><text class="on-cham b" x="138.0" y="161.0" text-anchor="middle" style="font-size:14px">89.6</text><text class="on-cham" x="138.0" y="176.0" text-anchor="middle" style="font-size:10.5px">CERN det5</text><rect class="q2" x="185" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 3 mm, gap 4.4 mm
-efficiency at 10–20°: 92.7 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 94.3 %
-range over model variants: 92.7–94.3 %
-pillar area 2.5 %</title></rect><text class="on-thr b" x="230.0" y="166.0" text-anchor="middle" style="font-size:14px">92.7</text><rect class="q2" x="277" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 4 mm, gap 4.4 mm
-efficiency at 10–20°: 93.7 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 94.8 %
-range over model variants: 93.7–94.8 %
-pillar area 1.4 %</title></rect><text class="on-thr b" x="322.0" y="166.0" text-anchor="middle" style="font-size:14px">93.7</text><rect class="q2" x="369" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 5 mm, gap 4.4 mm
-efficiency at 10–20°: 94.1 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.0 %
-range over model variants: 94.1–95.0 %
-pillar area 0.9 %</title></rect><text class="on-thr b" x="414.0" y="166.0" text-anchor="middle" style="font-size:14px">94.1</text><rect class="q1" x="461" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 6 mm, gap 4.4 mm
-efficiency at 10–20°: 94.5 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.1 %
-range over model variants: 94.5–95.1 %
-pillar area 0.6 %</title></rect><text class="on-thr b" x="506.0" y="166.0" text-anchor="middle" style="font-size:14px">94.5</text><text class="lab" x="82" y="211.0" text-anchor="end">Ø 0.6 mm</text><rect class="q5" x="93" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 2 mm, gap 4.4 mm
-efficiency at 10–20°: 87.3 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 90.5 %
-range over model variants: 87.3–90.5 %
-pillar area 8.2 %</title></rect><text class="on-cham b" x="138.0" y="212.0" text-anchor="middle" style="font-size:14px">87.3</text><rect class="q3" x="185" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 3 mm, gap 4.4 mm
-efficiency at 10–20°: 91.7 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 93.2 %
-range over model variants: 91.7–93.2 %
-pillar area 3.6 %</title></rect><text class="on-thr b" x="230.0" y="212.0" text-anchor="middle" style="font-size:14px">91.7</text><rect class="q2" x="277" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 4 mm, gap 4.4 mm
-efficiency at 10–20°: 93.2 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 94.1 %
-range over model variants: 93.2–94.1 %
-pillar area 2.0 %</title></rect><text class="on-thr b" x="322.0" y="212.0" text-anchor="middle" style="font-size:14px">93.2</text><rect class="q2" x="369" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 5 mm, gap 4.4 mm
-efficiency at 10–20°: 93.7 % (dead radius D/2 + 0.27 mm)
+pillar area 2.3 %
+test board: held (c3-4)</title></rect><text class="on-thr b" x="288.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.1</text><rect class="q2" x="331" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 4.11 mm, gap 4.4 mm
+efficiency at P2 angles: 93.7 % (dead ring of fixed width)
 with the dead radius ∝ D: 94.6 %
-range over model variants: 93.7–94.6 %
-pillar area 1.3 %</title></rect><text class="on-thr b" x="414.0" y="212.0" text-anchor="middle" style="font-size:14px">93.7</text><rect class="q1" x="461" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 6 mm, gap 4.4 mm
-efficiency at 10–20°: 94.2 % (dead radius D/2 + 0.27 mm)
+pillar area 1.6 %
+test board: held (c9-10)</title></rect><text class="on-thr b" x="372.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.7</text><rect class="q2" x="415" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 4.50 mm, gap 4.4 mm
+efficiency at P2 angles: 93.9 % (dead ring of fixed width)
+with the dead radius ∝ D: 94.7 %
+pillar area 1.4 %</title></rect><text class="on-thr b" x="456.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.9</text><rect class="q2" x="499" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 4.91 mm, gap 4.4 mm
+efficiency at P2 angles: 94.0 % (dead ring of fixed width)
 with the dead radius ∝ D: 94.8 %
-range over model variants: 94.2–94.8 %
-pillar area 0.9 %</title></rect><text class="on-thr b" x="506.0" y="212.0" text-anchor="middle" style="font-size:14px">94.2</text><text class="lab" x="82" y="257.0" text-anchor="end">Ø 0.8 mm</text><rect class="q7" x="93" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 2 mm, gap 4.4 mm
-efficiency at 10–20°: 81.2 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 81.2 %
-range over model variants: 81.0–81.2 %
-pillar area 14.5 %</title></rect><text class="on-cham b" x="138.0" y="258.0" text-anchor="middle" style="font-size:14px">81.2</text><rect class="q4" x="185" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 3 mm, gap 4.4 mm
-efficiency at 10–20°: 89.1 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 89.1 %
-range over model variants: 89.1 %
-pillar area 6.4 %</title></rect><text class="on-cham b" x="230.0" y="253.0" text-anchor="middle" style="font-size:14px">89.1</text><text class="on-cham" x="230.0" y="268.0" text-anchor="middle" style="font-size:10.5px">det2</text><rect class="q3" x="277" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 4 mm, gap 4.4 mm
-efficiency at 10–20°: 91.7 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 91.9 %
-range over model variants: 91.7–91.9 %
-pillar area 3.6 %</title></rect><text class="on-thr b" x="322.0" y="258.0" text-anchor="middle" style="font-size:14px">91.7</text><rect class="q2" x="369" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 5 mm, gap 4.4 mm
-efficiency at 10–20°: 92.8 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 93.2 %
-range over model variants: 92.8–93.2 %
-pillar area 2.3 %</title></rect><text class="on-thr b" x="414.0" y="258.0" text-anchor="middle" style="font-size:14px">92.8</text><rect class="q2" x="461" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 6 mm, gap 4.4 mm
-efficiency at 10–20°: 93.6 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 93.8 %
-range over model variants: 93.6–93.8 %
-pillar area 1.6 %</title></rect><text class="on-thr b" x="506.0" y="258.0" text-anchor="middle" style="font-size:14px">93.6</text></svg></div></figure>
-<figure><div class="chart"><svg viewBox="0 0 564 328" role="img" aria-label="Efficiency for small-pillar diameter and pitch at 6.0 mm drift gap"><text class="ttl" x="8" y="18">drift gap 6.0 mm (σt ≈ 31 ns)</text><text class="lab" x="138.0" y="38" text-anchor="middle">2 mm</text><text class="lab" x="230.0" y="38" text-anchor="middle">3 mm</text><text class="lab" x="322.0" y="38" text-anchor="middle">4 mm</text><text class="lab" x="414.0" y="38" text-anchor="middle">5 mm</text><text class="lab" x="506.0" y="38" text-anchor="middle">6 mm</text><text class="m" x="322.0" y="320" text-anchor="middle">pitch of the triangular lattice →  (pillars per cm²: 28.9 / 12.8 / 7.2 / 4.6 / 3.2)</text><text class="lab" x="82" y="73.0" text-anchor="end">Ø 0.3 mm</text><rect class="q1" x="93" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 2 mm, gap 6.0 mm
-efficiency at 10–20°: 95.0 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.5 %
-range over model variants: 95.0–95.5 %
-pillar area 2.0 %</title></rect><text class="on-thr b" x="138.0" y="74.0" text-anchor="middle" style="font-size:14px">95.0</text><rect class="q1" x="185" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 3 mm, gap 6.0 mm
-efficiency at 10–20°: 95.3 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.5 %
-range over model variants: 95.3–95.5 %
-pillar area 0.9 %</title></rect><text class="on-thr b" x="230.0" y="74.0" text-anchor="middle" style="font-size:14px">95.3</text><rect class="q1" x="277" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 4 mm, gap 6.0 mm
-efficiency at 10–20°: 95.4 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.5 %
-range over model variants: 95.4–95.5 %
-pillar area 0.5 %</title></rect><text class="on-thr b" x="322.0" y="74.0" text-anchor="middle" style="font-size:14px">95.4</text><rect class="q1" x="369" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 5 mm, gap 6.0 mm
-efficiency at 10–20°: 95.5 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.6 %
-range over model variants: 95.4–95.6 %
-pillar area 0.3 %</title></rect><text class="on-thr b" x="414.0" y="74.0" text-anchor="middle" style="font-size:14px">95.5</text><rect class="q1" x="461" y="47" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.3 mm on 6 mm, gap 6.0 mm
-efficiency at 10–20°: 95.5 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.6 %
-range over model variants: 95.5–95.6 %
-pillar area 0.2 %</title></rect><text class="on-thr b" x="506.0" y="74.0" text-anchor="middle" style="font-size:14px">95.5</text><text class="lab" x="82" y="119.0" text-anchor="end">Ø 0.4 mm</text><rect class="q1" x="93" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 2 mm, gap 6.0 mm
-efficiency at 10–20°: 94.6 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.4 %
-range over model variants: 94.6–95.4 %
-pillar area 3.6 %</title></rect><text class="on-thr b" x="138.0" y="120.0" text-anchor="middle" style="font-size:14px">94.6</text><rect class="q1" x="185" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 3 mm, gap 6.0 mm
-efficiency at 10–20°: 95.2 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.5 %
-range over model variants: 95.2–95.5 %
-pillar area 1.6 %</title></rect><text class="on-thr b" x="230.0" y="120.0" text-anchor="middle" style="font-size:14px">95.2</text><rect class="q1" x="277" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 4 mm, gap 6.0 mm
-efficiency at 10–20°: 95.3 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.5 %
-range over model variants: 95.3–95.5 %
-pillar area 0.9 %</title></rect><text class="on-thr b" x="322.0" y="120.0" text-anchor="middle" style="font-size:14px">95.3</text><rect class="q1" x="369" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 5 mm, gap 6.0 mm
-efficiency at 10–20°: 95.4 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.5 %
-range over model variants: 95.4–95.5 %
-pillar area 0.6 %</title></rect><text class="on-thr b" x="414.0" y="120.0" text-anchor="middle" style="font-size:14px">95.4</text><rect class="q1" x="461" y="93" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.4 mm on 6 mm, gap 6.0 mm
-efficiency at 10–20°: 95.5 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.5 %
-range over model variants: 95.4–95.5 %
-pillar area 0.4 %</title></rect><text class="on-thr b" x="506.0" y="120.0" text-anchor="middle" style="font-size:14px">95.5</text><text class="lab" x="82" y="165.0" text-anchor="end">Ø 0.5 mm</text><rect class="q2" x="93" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 2 mm, gap 6.0 mm
-efficiency at 10–20°: 94.1 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.1 %
-range over model variants: 94.1–95.1 %
-pillar area 5.7 %</title></rect><text class="on-thr b" x="138.0" y="161.0" text-anchor="middle" style="font-size:14px">94.1</text><text class="on-thr" x="138.0" y="176.0" text-anchor="middle" style="font-size:10.5px">CERN det5</text><rect class="q1" x="185" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 3 mm, gap 6.0 mm
-efficiency at 10–20°: 95.0 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.3 %
-range over model variants: 95.0–95.3 %
-pillar area 2.5 %</title></rect><text class="on-thr b" x="230.0" y="166.0" text-anchor="middle" style="font-size:14px">95.0</text><rect class="q1" x="277" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 4 mm, gap 6.0 mm
-efficiency at 10–20°: 95.2 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.4 %
-range over model variants: 95.2–95.4 %
-pillar area 1.4 %</title></rect><text class="on-thr b" x="322.0" y="166.0" text-anchor="middle" style="font-size:14px">95.2</text><rect class="q1" x="369" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 5 mm, gap 6.0 mm
-efficiency at 10–20°: 95.4 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.5 %
-range over model variants: 95.3–95.5 %
-pillar area 0.9 %</title></rect><text class="on-thr b" x="414.0" y="166.0" text-anchor="middle" style="font-size:14px">95.4</text><rect class="q1" x="461" y="139" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm on 6 mm, gap 6.0 mm
-efficiency at 10–20°: 95.4 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.5 %
-range over model variants: 95.4–95.5 %
-pillar area 0.6 %</title></rect><text class="on-thr b" x="506.0" y="166.0" text-anchor="middle" style="font-size:14px">95.4</text><text class="lab" x="82" y="211.0" text-anchor="end">Ø 0.6 mm</text><rect class="q2" x="93" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 2 mm, gap 6.0 mm
-efficiency at 10–20°: 93.3 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 94.5 %
-range over model variants: 93.3–94.5 %
-pillar area 8.2 %</title></rect><text class="on-thr b" x="138.0" y="212.0" text-anchor="middle" style="font-size:14px">93.3</text><rect class="q1" x="185" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 3 mm, gap 6.0 mm
-efficiency at 10–20°: 94.6 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.1 %
-range over model variants: 94.6–95.1 %
-pillar area 3.6 %</title></rect><text class="on-thr b" x="230.0" y="212.0" text-anchor="middle" style="font-size:14px">94.6</text><rect class="q1" x="277" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 4 mm, gap 6.0 mm
-efficiency at 10–20°: 95.0 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.3 %
-range over model variants: 95.0–95.3 %
-pillar area 2.0 %</title></rect><text class="on-thr b" x="322.0" y="212.0" text-anchor="middle" style="font-size:14px">95.0</text><rect class="q1" x="369" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 5 mm, gap 6.0 mm
-efficiency at 10–20°: 95.3 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.4 %
-range over model variants: 95.2–95.4 %
-pillar area 1.3 %</title></rect><text class="on-thr b" x="414.0" y="212.0" text-anchor="middle" style="font-size:14px">95.3</text><rect class="q1" x="461" y="185" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm on 6 mm, gap 6.0 mm
-efficiency at 10–20°: 95.4 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 95.4 %
-range over model variants: 95.3–95.4 %
-pillar area 0.9 %</title></rect><text class="on-thr b" x="506.0" y="212.0" text-anchor="middle" style="font-size:14px">95.4</text><text class="lab" x="82" y="257.0" text-anchor="end">Ø 0.8 mm</text><rect class="q4" x="93" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 2 mm, gap 6.0 mm
-efficiency at 10–20°: 90.4 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 90.4 %
-range over model variants: 90.2–90.4 %
-pillar area 14.5 %</title></rect><text class="on-cham b" x="138.0" y="258.0" text-anchor="middle" style="font-size:14px">90.4</text><rect class="q2" x="185" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 3 mm, gap 6.0 mm
-efficiency at 10–20°: 93.5 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 93.5 %
-range over model variants: 93.4–93.5 %
-pillar area 6.4 %</title></rect><text class="on-thr b" x="230.0" y="253.0" text-anchor="middle" style="font-size:14px">93.5</text><text class="on-thr" x="230.0" y="268.0" text-anchor="middle" style="font-size:10.5px">det2</text><rect class="q1" x="277" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 4 mm, gap 6.0 mm
-efficiency at 10–20°: 94.5 % (dead radius D/2 + 0.27 mm)
-with the dead radius ∝ D: 94.5 %
-range over model variants: 94.4–94.5 %
-pillar area 3.6 %</title></rect><text class="on-thr b" x="322.0" y="258.0" text-anchor="middle" style="font-size:14px">94.5</text><rect class="q1" x="369" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 5 mm, gap 6.0 mm
-efficiency at 10–20°: 94.9 % (dead radius D/2 + 0.27 mm)
+pillar area 1.1 %
+test board: detached (c7-8)</title></rect><rect fill="url(#hx)" x="499" y="71" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="540.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.0</text><rect class="q1" x="583" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 5.93 mm, gap 4.4 mm
+efficiency at P2 angles: 94.4 % (dead ring of fixed width)
 with the dead radius ∝ D: 94.9 %
-range over model variants: 94.8–94.9 %
-pillar area 2.3 %</title></rect><text class="on-thr b" x="414.0" y="258.0" text-anchor="middle" style="font-size:14px">94.9</text><rect class="q1" x="461" y="231" width="90" height="44" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm on 6 mm, gap 6.0 mm
-efficiency at 10–20°: 95.1 % (dead radius D/2 + 0.27 mm)
+pillar area 0.8 %
+test board: detached (c5-6)</title></rect><rect fill="url(#hx)" x="583" y="71" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="624.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.4</text><text class="lab" x="68" y="149.0" text-anchor="end">Ø 0.6 mm</text><rect class="q5" x="79" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), square 2.00 mm, gap 4.4 mm
+efficiency at P2 angles: 88.0 % (dead ring of fixed width)
+with the dead radius ∝ D: 90.4 %
+pillar area 8.3 %
+test board: held (CERN · c1-2)</title></rect><text class="on-cham b" x="120.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">88.0</text><rect class="q3" x="163" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 3.00 mm, gap 4.4 mm
+efficiency at P2 angles: 91.5 % (dead ring of fixed width)
+with the dead radius ∝ D: 92.8 %
+pillar area 4.3 %</title></rect><text class="on-thr b" x="204.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">91.5</text><rect class="q3" x="247" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 3.47 mm, gap 4.4 mm
+efficiency at P2 angles: 92.3 % (dead ring of fixed width)
+with the dead radius ∝ D: 93.4 %
+pillar area 3.2 %
+test board: held (c3-4)</title></rect><text class="on-thr b" x="288.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">92.3</text><rect class="q2" x="331" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 4.11 mm, gap 4.4 mm
+efficiency at P2 angles: 93.1 % (dead ring of fixed width)
+with the dead radius ∝ D: 94.0 %
+pillar area 2.3 %
+test board: held (c9-10)</title></rect><text class="on-thr b" x="372.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.1</text><rect class="q2" x="415" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 4.50 mm, gap 4.4 mm
+efficiency at P2 angles: 93.4 % (dead ring of fixed width)
+with the dead radius ∝ D: 94.2 %
+pillar area 1.9 %</title></rect><text class="on-thr b" x="456.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.4</text><rect class="q2" x="499" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 4.91 mm, gap 4.4 mm
+efficiency at P2 angles: 93.6 % (dead ring of fixed width)
+with the dead radius ∝ D: 94.3 %
+pillar area 1.6 %
+test board: detached (c7-8)</title></rect><rect fill="url(#hx)" x="499" y="121" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="540.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.6</text><rect class="q2" x="583" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 5.93 mm, gap 4.4 mm
+efficiency at P2 angles: 94.1 % (dead ring of fixed width)
+with the dead radius ∝ D: 94.6 %
+pillar area 1.1 %
+test board: detached (c5-6)</title></rect><rect fill="url(#hx)" x="583" y="121" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="624.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.1</text><text class="lab" x="68" y="199.0" text-anchor="end">Ø 0.8 mm</text><rect class="q7" x="79" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), square 2.00 mm, gap 4.4 mm
+efficiency at P2 angles: 82.5 % (dead ring of fixed width)
+with the dead radius ∝ D: 82.5 %
+pillar area 14.2 %
+test board: held (CERN · c1-2)</title></rect><text class="on-cham b" x="120.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">82.5</text><rect class="q4" x="163" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 3.00 mm, gap 4.4 mm
+efficiency at P2 angles: 88.7 % (dead ring of fixed width)
+with the dead radius ∝ D: 88.7 %
+pillar area 7.3 %</title></rect><text class="on-cham b" x="204.0" y="195.0" text-anchor="middle" style="font-size:14px" pointer-events="none">88.7</text><text class="on-cham" x="204.0" y="210.0" text-anchor="middle" style="font-size:10.5px" pointer-events="none">det2</text><rect class="q4" x="247" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 3.47 mm, gap 4.4 mm
+efficiency at P2 angles: 90.3 % (dead ring of fixed width)
+with the dead radius ∝ D: 90.3 %
+pillar area 5.4 %
+test board: held (c3-4)</title></rect><text class="on-cham b" x="288.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">90.3</text><rect class="q3" x="331" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 4.11 mm, gap 4.4 mm
+efficiency at P2 angles: 91.7 % (dead ring of fixed width)
+with the dead radius ∝ D: 91.8 %
+pillar area 3.9 %
+test board: held (c9-10)</title></rect><text class="on-thr b" x="372.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">91.7</text><rect class="q3" x="415" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 4.50 mm, gap 4.4 mm
+efficiency at P2 angles: 92.3 % (dead ring of fixed width)
+with the dead radius ∝ D: 92.4 %
+pillar area 3.2 %</title></rect><text class="on-thr b" x="456.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">92.3</text><rect class="q2" x="499" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 4.91 mm, gap 4.4 mm
+efficiency at P2 angles: 92.6 % (dead ring of fixed width)
+with the dead radius ∝ D: 92.7 %
+pillar area 2.7 %
+test board: detached (c7-8)</title></rect><rect fill="url(#hx)" x="499" y="171" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="540.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">92.6</text><rect class="q2" x="583" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 5.93 mm, gap 4.4 mm
+efficiency at P2 angles: 93.5 % (dead ring of fixed width)
+with the dead radius ∝ D: 93.6 %
+pillar area 1.9 %
+test board: detached (c5-6)</title></rect><rect fill="url(#hx)" x="583" y="171" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="624.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.5</text></svg></div></figure>
+<figure><div class="chart"><svg viewBox="0 0 676 260" role="img" aria-label="Efficiency for small-pillar diameter and pattern at 6.0 mm drift gap"><defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--plot)" stroke-width="2.2" opacity=".55"/></pattern></defs><text class="ttl" x="8" y="18">drift gap 6.0 mm (σt ≈ 30 ns at P2 angles)</text><text class="lab b" x="120.0" y="40" text-anchor="middle">□ 2.0 mm</text><text class="m" x="120.0" y="56" text-anchor="middle" style="font-size:11px">✓ CERN · c1-2</text><text class="lab b" x="204.0" y="40" text-anchor="middle">3.0 mm</text><text class="m" x="204.0" y="56" text-anchor="middle" style="font-size:11px">det2 lattice</text><text class="lab b" x="288.0" y="40" text-anchor="middle">3.47 mm</text><text class="m" x="288.0" y="56" text-anchor="middle" style="font-size:11px">✓ c3-4</text><text class="lab b" x="372.0" y="40" text-anchor="middle">4.11 mm</text><text class="m" x="372.0" y="56" text-anchor="middle" style="font-size:11px">✓ c9-10</text><text class="lab b" x="456.0" y="40" text-anchor="middle">4.5 mm</text><text class="m" x="456.0" y="56" text-anchor="middle" style="font-size:11px">not tested</text><text class="lab b" x="540.0" y="40" text-anchor="middle">4.91 mm</text><text class="m" x="540.0" y="56" text-anchor="middle" style="font-size:11px">✗ c7-8</text><text class="lab b" x="624.0" y="40" text-anchor="middle">5.93 mm</text><text class="m" x="624.0" y="56" text-anchor="middle" style="font-size:11px">✗ c5-6</text><text class="m" x="372.0" y="252" text-anchor="middle">pitch [mm] (hexagonal unless □ = square) · ✓ / ✗ = mesh held / detached on the V3B_final test board</text><text class="lab" x="68" y="99.0" text-anchor="end">Ø 0.5 mm</text><rect class="q2" x="79" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), square 2.00 mm, gap 6.0 mm
+efficiency at P2 angles: 94.1 % (dead ring of fixed width)
 with the dead radius ∝ D: 95.1 %
-range over model variants: 95.0–95.1 %
-pillar area 1.6 %</title></rect><text class="on-thr b" x="506.0" y="258.0" text-anchor="middle" style="font-size:14px">95.1</text></svg></div></figure>
+pillar area 5.9 %
+test board: held (CERN · c1-2)</title></rect><text class="on-thr b" x="120.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.1</text><rect class="q1" x="163" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 3.00 mm, gap 6.0 mm
+efficiency at P2 angles: 94.8 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.3 %
+pillar area 3.0 %</title></rect><text class="on-thr b" x="204.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.8</text><rect class="q1" x="247" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 3.47 mm, gap 6.0 mm
+efficiency at P2 angles: 95.0 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.4 %
+pillar area 2.3 %
+test board: held (c3-4)</title></rect><text class="on-thr b" x="288.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">95.0</text><rect class="q1" x="331" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 4.11 mm, gap 6.0 mm
+efficiency at P2 angles: 95.1 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.4 %
+pillar area 1.6 %
+test board: held (c9-10)</title></rect><text class="on-thr b" x="372.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">95.1</text><rect class="q1" x="415" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 4.50 mm, gap 6.0 mm
+efficiency at P2 angles: 95.2 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.5 %
+pillar area 1.4 %</title></rect><text class="on-thr b" x="456.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">95.2</text><rect class="q1" x="499" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 4.91 mm, gap 6.0 mm
+efficiency at P2 angles: 95.2 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.5 %
+pillar area 1.1 %
+test board: detached (c7-8)</title></rect><rect fill="url(#hx)" x="499" y="71" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="540.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">95.2</text><rect class="q1" x="583" y="71" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.5 mm drawn (0.55 after lamination), hexagonal 5.93 mm, gap 6.0 mm
+efficiency at P2 angles: 95.3 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.5 %
+pillar area 0.8 %
+test board: detached (c5-6)</title></rect><rect fill="url(#hx)" x="583" y="71" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="624.0" y="100.0" text-anchor="middle" style="font-size:14px" pointer-events="none">95.3</text><text class="lab" x="68" y="149.0" text-anchor="end">Ø 0.6 mm</text><rect class="q2" x="79" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), square 2.00 mm, gap 6.0 mm
+efficiency at P2 angles: 93.2 % (dead ring of fixed width)
+with the dead radius ∝ D: 94.4 %
+pillar area 8.3 %
+test board: held (CERN · c1-2)</title></rect><text class="on-thr b" x="120.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.2</text><rect class="q1" x="163" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 3.00 mm, gap 6.0 mm
+efficiency at P2 angles: 94.4 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.0 %
+pillar area 4.3 %</title></rect><text class="on-thr b" x="204.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.4</text><rect class="q1" x="247" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 3.47 mm, gap 6.0 mm
+efficiency at P2 angles: 94.7 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.1 %
+pillar area 3.2 %
+test board: held (c3-4)</title></rect><text class="on-thr b" x="288.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.7</text><rect class="q1" x="331" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 4.11 mm, gap 6.0 mm
+efficiency at P2 angles: 94.9 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.3 %
+pillar area 2.3 %
+test board: held (c9-10)</title></rect><text class="on-thr b" x="372.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.9</text><rect class="q1" x="415" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 4.50 mm, gap 6.0 mm
+efficiency at P2 angles: 95.0 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.3 %
+pillar area 1.9 %</title></rect><text class="on-thr b" x="456.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">95.0</text><rect class="q1" x="499" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 4.91 mm, gap 6.0 mm
+efficiency at P2 angles: 95.1 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.3 %
+pillar area 1.6 %
+test board: detached (c7-8)</title></rect><rect fill="url(#hx)" x="499" y="121" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="540.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">95.1</text><rect class="q1" x="583" y="121" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.6 mm drawn (0.65 after lamination), hexagonal 5.93 mm, gap 6.0 mm
+efficiency at P2 angles: 95.2 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.4 %
+pillar area 1.1 %
+test board: detached (c5-6)</title></rect><rect fill="url(#hx)" x="583" y="121" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="624.0" y="150.0" text-anchor="middle" style="font-size:14px" pointer-events="none">95.2</text><text class="lab" x="68" y="199.0" text-anchor="end">Ø 0.8 mm</text><rect class="q4" x="79" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), square 2.00 mm, gap 6.0 mm
+efficiency at P2 angles: 90.5 % (dead ring of fixed width)
+with the dead radius ∝ D: 90.6 %
+pillar area 14.2 %
+test board: held (CERN · c1-2)</title></rect><text class="on-cham b" x="120.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">90.5</text><rect class="q2" x="163" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 3.00 mm, gap 6.0 mm
+efficiency at P2 angles: 93.1 % (dead ring of fixed width)
+with the dead radius ∝ D: 93.2 %
+pillar area 7.3 %</title></rect><text class="on-thr b" x="204.0" y="195.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.1</text><text class="on-thr" x="204.0" y="210.0" text-anchor="middle" style="font-size:10.5px" pointer-events="none">det2</text><rect class="q2" x="247" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 3.47 mm, gap 6.0 mm
+efficiency at P2 angles: 93.8 % (dead ring of fixed width)
+with the dead radius ∝ D: 93.8 %
+pillar area 5.4 %
+test board: held (c3-4)</title></rect><text class="on-thr b" x="288.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">93.8</text><rect class="q1" x="331" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 4.11 mm, gap 6.0 mm
+efficiency at P2 angles: 94.2 % (dead ring of fixed width)
+with the dead radius ∝ D: 94.4 %
+pillar area 3.9 %
+test board: held (c9-10)</title></rect><text class="on-thr b" x="372.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.2</text><rect class="q1" x="415" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 4.50 mm, gap 6.0 mm
+efficiency at P2 angles: 94.5 % (dead ring of fixed width)
+with the dead radius ∝ D: 94.6 %
+pillar area 3.2 %</title></rect><text class="on-thr b" x="456.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.5</text><rect class="q1" x="499" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 4.91 mm, gap 6.0 mm
+efficiency at P2 angles: 94.6 % (dead ring of fixed width)
+with the dead radius ∝ D: 94.7 %
+pillar area 2.7 %
+test board: detached (c7-8)</title></rect><rect fill="url(#hx)" x="499" y="171" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="540.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.6</text><rect class="q1" x="583" y="171" width="82" height="48" rx="4" style="stroke:var(--plot)" stroke-width="2"><title>Ø 0.8 mm drawn (0.85 after lamination), hexagonal 5.93 mm, gap 6.0 mm
+efficiency at P2 angles: 94.9 % (dead ring of fixed width)
+with the dead radius ∝ D: 95.0 %
+pillar area 1.9 %
+test board: detached (c5-6)</title></rect><rect fill="url(#hx)" x="583" y="171" width="82" height="48" rx="4" pointer-events="none"/><text class="on-thr b" x="624.0" y="200.0" text-anchor="middle" style="font-size:14px" pointer-events="none">94.9</text></svg></div></figure>
 </div>
-<p class="muted small">Efficiency with the VMM [%] at P2 angles (10–20°), stand thresholds, bad channels fixed. Rows: drawn pillar
-diameter; columns: pitch of the triangular lattice. Darker = more muons lost. Printed: the conservative rule (dead radius = D/2 + 0.27 mm,
-the dead ring does not shrink with the pillar); hover for the optimistic rule (dead radius ∝ D) and the model range. det2 = the
-board as built (0.8 mm on the measured 3 mm lattice); CERN det5 = 0.5 mm on 2 mm.</p>
+<p class="muted small">Efficiency with the VMM [%] for the P2 signal electrons (median 13°), stand thresholds, bad channels fixed.
+Rows: drawn pillar diameter (+0.05 mm after lamination); columns: the V3B_final test patterns (all 0.5 mm there) plus det2's 3.0 mm
+lattice and an untested 4.5 mm. Hatched: the mesh detached on the test board. Darker = more muons lost. Printed: the conservative
+rule (the dead ring around a pillar keeps its width); hover for the optimistic rule (dead radius ∝ diameter) and the pillar area.</p>
 <div class="two">
 <div>
-<p><b>What the data say about one pillar.</b> On det2 a track that hits a small pillar loses on average most of its charge;
-the fitted model has every electron arriving within 0.67 mm of a pillar centre lost, and a further
-~40 % gain loss over the next 0.25 mm. That is much more than the drawn 0.4 mm radius, and it is why the VMM threshold sees a
-"soft edge" out to 1 mm. With the 3 mm lattice that ring covers 40 % of the area.</p>
-<p><b>Pitch versus diameter.</b> The dead zone around a pillar is set by the field and charge near it, not only by its drawn
-size, so a thinner pillar buys less than its area suggests. Spreading the pillars out reduces the number of rings: from 3 to
-4 mm halves the number of pillars per cm² (12.8 → 7.2). At 4.4 mm gap, 0.8 mm on 4 mm (91.7–91.9 %) is already
-better than 0.5 mm on 3 mm (92.7–94.3 %).</p>
+<p><b>The constraints.</b> 0.5 mm is the smallest pillar the shop makes. The V3B_final board tested five 0.5 mm patterns, one per
+connector pair: the CERN 2 mm square grid (c1-2), and hexagonal 3.47 (c3-4), 5.93 (c5-6), 4.91 (c7-8) and 4.11 mm (c9-10). The mesh
+came off on c5-6 and c7-8, so the sparse limit lies between 4.11 and 4.91 mm. All zones but c1-2 had the same closed resist wall
+(no venting during lamination), and c3-4 and c9-10 held, so the pitch is the likely cause.</p>
+<p><b>What the data say about one pillar.</b> On det2 the fitted model has every electron arriving within
+0.67 mm of a pillar centre lost, and a further ~40 % gain loss over the next 0.25 mm: much more than the
+pillar itself (0.4–0.43 mm radius). That is why the VMM threshold sees a "soft edge" out to 1 mm, and why the number of pillars
+per cm² matters more than their size.</p>
 </div>
 <div>
-<p><b>The mechanical limit.</b> Above ~4–5 mm pitch the extra gain is 1–2 points per step at 4.4 mm gap and under 1 point at 6 mm.
-So the board only needs to hold the mesh on a 4–5 mm pitch with ≤ 0.5 mm pillars to get most of the benefit; going to 6 mm is a
-small extra. The cost to watch is the mesh: if a sparser pattern lets the mesh move by a few µm between pillars, each µm changes
-the gain by 3–4 % (measured gain curve), which is a uniformity question (section 5) and a spark question.</p>
-<p><b>Check on another chamber.</b> The model was fitted on det2 only. det5 (CERN bulk, 0.5 mm on 2 mm, 6.4 mm gap) was not used:
-it loses 3.9 % at the VMM-like threshold on the bench, the model gives
-3.7–4.5 % (the two pillar rules).</p>
+<p><b>What the feasible patterns give</b> (4.4 mm gap / 6 mm gap, P2 angles): 0.5 mm on 4.11 mm 93.7–94.6 /
+95.1–95.4 %; on 3.47 mm 93.1–94.3 / 95.0–95.4 %; CERN 2 mm square
+90.0–92.7 / 94.1–95.1 %; today's 0.8 mm on 3 mm 88.7 /
+93.1–93.2 %. Going to 0.6 mm on 4.11 mm, if a larger pillar holds better, costs 0.5–0.6 points.</p>
+<p><b>What the detached patterns would have bought:</b> 5.93 mm 0.3–0.7 points over 4.11 mm at
+4.4 mm gap, 0.1–0.2 at 6 mm. An untested 4.5 mm would add 0.1–0.2.
+So it is not worth pushing the mechanics further; holding 4.11 mm reliably over a full board is what matters. Watch the mesh
+flatness between pillars: each µm of extra sag or lift changes the gain by 3–4 % (section 5).</p>
+<p><b>Check on another chamber.</b> The model was fitted on det2 only. det5 (CERN bulk, the c1-2 pattern: 0.5 mm on a 2 mm square
+grid, 6.4 mm gap) was not used: it loses 3.9 % at the VMM-like threshold on the bench,
+the model gives 3.8–4.6 % (the two pillar rules).</p>
 </div></div>
 </section>
 
@@ -585,24 +577,24 @@ it loses 3.9 % at the VMM-like threshold on the bench, the model gives
 <div class="two wide-left">
 <div><figure><div class="chart"><svg viewBox="0 0 560 330" role="img" aria-label="Change in efficiency against mesh voltage, model and bench data"><line class="s-grid" x1="52" x2="440" y1="284.0" y2="284.0"/><text x="45" y="288.0" text-anchor="end">−12</text><line class="s-grid" x1="52" x2="440" y1="239.0" y2="239.0"/><text x="45" y="243.0" text-anchor="end">−9</text><line class="s-grid" x1="52" x2="440" y1="194.0" y2="194.0"/><text x="45" y="198.0" text-anchor="end">−6</text><line class="s-grid" x1="52" x2="440" y1="149.0" y2="149.0"/><text x="45" y="153.0" text-anchor="end">−3</text><line class="s-grid" x1="52" x2="440" y1="104.0" y2="104.0"/><text x="45" y="108.0" text-anchor="end">0</text><line class="s-grid" x1="52" x2="440" y1="59.0" y2="59.0"/><text x="45" y="63.0" text-anchor="end">3</text><line class="s-grid" x1="52" x2="440" y1="14.0" y2="14.0"/><text x="45" y="18.0" text-anchor="end">6</text><text x="52.0" y="300" text-anchor="middle">−20</text><text x="129.6" y="300" text-anchor="middle">−10</text><text x="207.2" y="300" text-anchor="middle">0</text><text x="284.8" y="300" text-anchor="middle">10</text><text x="362.4" y="300" text-anchor="middle">20</text><text x="440.0" y="300" text-anchor="middle">30</text><line class="s-axis" x1="52" x2="440" y1="284" y2="284"/><text class="lab" x="246.0" y="322" text-anchor="middle">mesh voltage change from 430 V [V]</text><text class="lab" transform="rotate(-90 14 149.0)" x="14" y="149.0" text-anchor="middle">change in efficiency [points]</text><line class="s-muted" stroke-width="1.2" y1="104.0" y2="104.0" x1="52.0" x2="440.0"/><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="207.2" x2="207.2" y1="284.0" y2="14.0"/><line class="s-fg" stroke-width="1.2" x1="52.0" x2="52.0" y1="281.9" y2="251.1"/><rect x="48.4" y="262.9" width="7.2" height="7.2" class="s-fg" style="fill:var(--plot)" stroke-width="1.8"/><circle class="hit" cx="52.0" cy="266.5" r="12"><title>bench data, 24 Nov, mesh 410 V
 lost at a fixed VMM-like threshold: 19.0 % (430 V: 8.1 %)</title></circle><line class="s-fg" stroke-width="1.2" x1="129.6" x2="129.6" y1="173.4" y2="147.2"/><rect x="126.0" y="156.7" width="7.2" height="7.2" class="s-fg" style="fill:var(--plot)" stroke-width="1.8"/><circle class="hit" cx="129.6" cy="160.3" r="12"><title>bench data, 24 Nov, mesh 420 V
-lost at a fixed VMM-like threshold: 11.9 % (430 V: 8.1 %)</title></circle><path class="s-vmm f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M52.0,264.6L129.6,163.3L207.2,104.0L284.8,69.1L362.4,47.9L440.0,33.8"/><circle cx="52.0" cy="264.6" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="264.6" r="12"><title>model, det2
-mesh -20 V: −10.7 points (P2 angles)</title></circle><circle cx="129.6" cy="163.3" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="129.6" cy="163.3" r="12"><title>model, det2
-mesh -10 V: −4.0 points (P2 angles)</title></circle><circle cx="207.2" cy="104.0" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="207.2" cy="104.0" r="12"><title>model, det2
-mesh +0 V: 0.0 points (P2 angles)</title></circle><circle cx="284.8" cy="69.1" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="284.8" cy="69.1" r="12"><title>model, det2
-mesh +10 V: 2.3 points (P2 angles)</title></circle><circle cx="362.4" cy="47.9" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="362.4" cy="47.9" r="12"><title>model, det2
-mesh +20 V: 3.7 points (P2 angles)</title></circle><circle cx="440.0" cy="33.8" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="440.0" cy="33.8" r="12"><title>model, det2
-mesh +30 V: 4.7 points (P2 angles)</title></circle><text class="lab halo" x="446.0" y="37.8" text-anchor="start">det2 board</text><path class="s-dream f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M129.6,134.3L207.2,104.0L284.8,89.1L362.4,80.9"/><circle cx="129.6" cy="134.3" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="129.6" cy="134.3" r="12"><title>model, 0.5 on 4, 4.4 mm
-mesh -10 V: −2.0 points (P2 angles)</title></circle><circle cx="207.2" cy="104.0" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="207.2" cy="104.0" r="12"><title>model, 0.5 on 4, 4.4 mm
-mesh +0 V: 0.0 points (P2 angles)</title></circle><circle cx="284.8" cy="89.1" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="284.8" cy="89.1" r="12"><title>model, 0.5 on 4, 4.4 mm
-mesh +10 V: 1.0 points (P2 angles)</title></circle><circle cx="362.4" cy="80.9" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="362.4" cy="80.9" r="12"><title>model, 0.5 on 4, 4.4 mm
-mesh +20 V: 1.5 points (P2 angles)</title></circle><text class="lab halo" x="368.4" y="84.9" text-anchor="start">0.5 on 4 mm</text><path class="s-thr f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M129.6,116.0L207.2,104.0L284.8,98.0L362.4,94.6"/><circle cx="129.6" cy="116.0" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="129.6" cy="116.0" r="12"><title>model, 0.5 on 4, 6 mm
-mesh -10 V: −0.8 points (P2 angles)</title></circle><circle cx="207.2" cy="104.0" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="207.2" cy="104.0" r="12"><title>model, 0.5 on 4, 6 mm
-mesh +0 V: 0.0 points (P2 angles)</title></circle><circle cx="284.8" cy="98.0" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="284.8" cy="98.0" r="12"><title>model, 0.5 on 4, 6 mm
-mesh +10 V: 0.4 points (P2 angles)</title></circle><circle cx="362.4" cy="94.6" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="362.4" cy="94.6" r="12"><title>model, 0.5 on 4, 6 mm
-mesh +20 V: 0.6 points (P2 angles)</title></circle><text class="lab halo" x="368.4" y="98.6" text-anchor="start">0.5 on 4, 6 mm gap</text></svg><div class="legend"><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-vmm" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>model, today’s board</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-dream" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>model, 0.5 mm on 4 mm, 4.4 mm gap</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-thr" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>model, same with 6 mm gap</span><span><svg class="key" viewBox="0 0 14 12" aria-hidden="true" style="width:14px"><rect x="3.6" y="2.6" width="6.8" height="6.8" class="s-fg" style="fill:var(--plot)" stroke-width="1.8"/></svg>bench data (det2, fixed threshold)</span></div></div><figcaption>Change in efficiency against the mesh voltage at fixed VMM thresholds (P2 angles for the model). Squares: det2 on the bench (24 Nov mesh scan, loss at a fixed VMM-like threshold, relative to 430 V). Above 430 V the model assumes the measured gain slope (×1.5 per 10 V) continues.</figcaption></figure></div>
+lost at a fixed VMM-like threshold: 11.9 % (430 V: 8.1 %)</title></circle><path class="s-vmm f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M52.0,262.1L129.6,162.3L207.2,104.0L284.8,68.4L362.4,46.0L440.0,31.0"/><circle cx="52.0" cy="262.1" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="52.0" cy="262.1" r="12"><title>model, det2
+mesh -20 V: −10.5 points (P2 angles)</title></circle><circle cx="129.6" cy="162.3" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="129.6" cy="162.3" r="12"><title>model, det2
+mesh -10 V: −3.9 points (P2 angles)</title></circle><circle cx="207.2" cy="104.0" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="207.2" cy="104.0" r="12"><title>model, det2
+mesh +0 V: 0.0 points (P2 angles)</title></circle><circle cx="284.8" cy="68.4" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="284.8" cy="68.4" r="12"><title>model, det2
+mesh +10 V: 2.4 points (P2 angles)</title></circle><circle cx="362.4" cy="46.0" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="362.4" cy="46.0" r="12"><title>model, det2
+mesh +20 V: 3.9 points (P2 angles)</title></circle><circle cx="440.0" cy="31.0" r="3.2" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="440.0" cy="31.0" r="12"><title>model, det2
+mesh +30 V: 4.9 points (P2 angles)</title></circle><text class="lab halo" x="446.0" y="35.0" text-anchor="start">det2 board</text><path class="s-dream f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M129.6,135.0L207.2,104.0L284.8,88.3L362.4,80.4"/><circle cx="129.6" cy="135.0" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="129.6" cy="135.0" r="12"><title>model, 0.5 hex 4.11, 4.4 mm
+mesh -10 V: −2.1 points (P2 angles)</title></circle><circle cx="207.2" cy="104.0" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="207.2" cy="104.0" r="12"><title>model, 0.5 hex 4.11, 4.4 mm
+mesh +0 V: 0.0 points (P2 angles)</title></circle><circle cx="284.8" cy="88.3" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="284.8" cy="88.3" r="12"><title>model, 0.5 hex 4.11, 4.4 mm
+mesh +10 V: 1.0 points (P2 angles)</title></circle><circle cx="362.4" cy="80.4" r="3.2" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="362.4" cy="80.4" r="12"><title>model, 0.5 hex 4.11, 4.4 mm
+mesh +20 V: 1.6 points (P2 angles)</title></circle><text class="lab halo" x="368.4" y="84.4" text-anchor="start">0.5 on 4.11 mm</text><path class="s-thr f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M129.6,117.1L207.2,104.0L284.8,98.0L362.4,94.8"/><circle cx="129.6" cy="117.1" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="129.6" cy="117.1" r="12"><title>model, 0.5 hex 4.11, 6 mm
+mesh -10 V: −0.9 points (P2 angles)</title></circle><circle cx="207.2" cy="104.0" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="207.2" cy="104.0" r="12"><title>model, 0.5 hex 4.11, 6 mm
+mesh +0 V: 0.0 points (P2 angles)</title></circle><circle cx="284.8" cy="98.0" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="284.8" cy="98.0" r="12"><title>model, 0.5 hex 4.11, 6 mm
+mesh +10 V: 0.4 points (P2 angles)</title></circle><circle cx="362.4" cy="94.8" r="3.2" class="f-thr" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="362.4" cy="94.8" r="12"><title>model, 0.5 hex 4.11, 6 mm
+mesh +20 V: 0.6 points (P2 angles)</title></circle><text class="lab halo" x="368.4" y="98.8" text-anchor="start">+ 6 mm gap</text></svg><div class="legend"><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-vmm" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>model, today’s board</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-dream" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>model, 0.5 mm on 4.11 mm, 4.4 mm gap</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-thr" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>model, same with 6 mm gap</span><span><svg class="key" viewBox="0 0 14 12" aria-hidden="true" style="width:14px"><rect x="3.6" y="2.6" width="6.8" height="6.8" class="s-fg" style="fill:var(--plot)" stroke-width="1.8"/></svg>bench data (det2, fixed threshold)</span></div></div><figcaption>Change in efficiency against the mesh voltage at fixed VMM thresholds (P2 angles for the model). Squares: det2 on the bench (24 Nov mesh scan, loss at a fixed VMM-like threshold, relative to 430 V). Above 430 V the model assumes the measured gain slope (×1.5 per 10 V) continues.</figcaption></figure></div>
 <div>
 <p><b>Mesh voltage.</b> The VMM thresholds are fixed in charge (set by the noise), so more gain pushes the whole spectrum away
-from them: +10 V is +2.0–2.3 points on today's board, and the bench data below 430 V follow the same slope (−10 V
+from them: +10 V is +1.9–2.4 points on today's board, and the bench data below 430 V follow the same slope (−10 V
 costs 3–4 points). On a good board the spectrum is already clear of the threshold: +10 V gives only 0.2–0.4.
 det2 runs at 430 V, at the top of what it has held (the 25 Nov long run ended on a mesh trip).</p>
 <p><b>Gain uniformity.</b> det2's intrinsic gain varies by 0.29 in ln G (±34 %) across the board; about half of it is the
@@ -611,7 +603,7 @@ points (<i>data</i>: 0.5 points when each pad is cut at its own median). Low-gai
 pads less, and the two nearly cancel.</p>
 <p><b>Why planarity still matters.</b> The voltage you can run is set by the worst spot: sparks start where the gap is thinnest and
 the gain highest. det2's top 1 % of the area runs at ~2.3× the median intrinsic gain. If a flatter mesh lets the average go up by 10 V before the
-same spot sparks, that is the 2.0–2.3 points above. The drift gap matters too: the thin 3.7 mm centre of det2 loses
+same spot sparks, that is the 1.9–2.4 points above. The drift gap matters too: the thin 3.7 mm centre of det2 loses
 12.0 % against 10.3 % in the nominal zone. Planarity is worth most on a weak board; on a good board both
 effects shrink below a point.</p>
 </div></div>
@@ -621,21 +613,21 @@ effects shrink below a point.</p>
 <section class="sec" id="vmm"><p class="kicker">6 · The VMM side</p>
 <h2>The thresholds are where they should be; what is left is small and mostly hardware</h2>
 <div class="two wide-left">
-<div><figure><div class="chart"><svg viewBox="0 0 600 340" role="img" aria-label="Efficiency against the VMM threshold scale for today’s board and a new design"><line class="s-grid" x1="52" x2="480" y1="294.0" y2="294.0"/><text x="45" y="298.0" text-anchor="end">84</text><line class="s-grid" x1="52" x2="480" y1="238.0" y2="238.0"/><text x="45" y="242.0" text-anchor="end">87</text><line class="s-grid" x1="52" x2="480" y1="182.0" y2="182.0"/><text x="45" y="186.0" text-anchor="end">90</text><line class="s-grid" x1="52" x2="480" y1="126.0" y2="126.0"/><text x="45" y="130.0" text-anchor="end">93</text><line class="s-grid" x1="52" x2="480" y1="70.0" y2="70.0"/><text x="45" y="74.0" text-anchor="end">96</text><line class="s-grid" x1="52" x2="480" y1="14.0" y2="14.0"/><text x="45" y="18.0" text-anchor="end">99</text><text x="82.6" y="310" text-anchor="middle">0.5</text><text x="143.7" y="310" text-anchor="middle">0.6</text><text x="204.9" y="310" text-anchor="middle">0.7</text><text x="266.0" y="310" text-anchor="middle">0.8</text><text x="327.1" y="310" text-anchor="middle">0.9</text><text x="388.3" y="310" text-anchor="middle">1.0</text><text x="449.4" y="310" text-anchor="middle">1.1</text><line class="s-axis" x1="52" x2="480" y1="294" y2="294"/><text class="lab" x="266.0" y="332" text-anchor="middle">VMM threshold relative to today’s (same noise rate = 1.0)</text><text class="lab" transform="rotate(-90 14 154.0)" x="14" y="154.0" text-anchor="middle">efficiency with the VMM [%]</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="302.7" x2="302.7" y1="294.0" y2="14.0"/><text class="m halo" x="306.7" y="217.5">Samtec 2 m → 0.5 m</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="266.0" x2="266.0" y1="294.0" y2="14.0"/><text class="m halo" x="270.0" y="238.0">noise rate 10 Hz → 1 kHz</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="204.9" x2="204.9" y1="294.0" y2="14.0"/><text class="m halo" x="208.9" y="258.5">10 kHz</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="82.6" x2="82.6" y1="294.0" y2="14.0"/><text class="m halo" x="86.6" y="279.1">noise σ halved</text><path class="s-vmm f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M82.6,137.6L143.7,149.3L204.9,161.5L266.0,174.0L327.1,187.0L388.3,200.4L480.0,221.1"/><circle cx="82.6" cy="137.6" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="82.6" cy="137.6" r="12"><title>today’s board
-threshold × 0.50: 92.4 % (P2 angles, bad channels fixed)</title></circle><circle cx="143.7" cy="149.3" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.7" cy="149.3" r="12"><title>today’s board
-threshold × 0.60: 91.7 % (P2 angles, bad channels fixed)</title></circle><circle cx="204.9" cy="161.5" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="204.9" cy="161.5" r="12"><title>today’s board
-threshold × 0.70: 91.1 % (P2 angles, bad channels fixed)</title></circle><circle cx="266.0" cy="174.0" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="266.0" cy="174.0" r="12"><title>today’s board
-threshold × 0.80: 90.4 % (P2 angles, bad channels fixed)</title></circle><circle cx="327.1" cy="187.0" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="327.1" cy="187.0" r="12"><title>today’s board
-threshold × 0.90: 89.7 % (P2 angles, bad channels fixed)</title></circle><circle cx="388.3" cy="200.4" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="388.3" cy="200.4" r="12"><title>today’s board
-threshold × 1.00: 89.0 % (P2 angles, bad channels fixed)</title></circle><circle cx="480.0" cy="221.1" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="480.0" cy="221.1" r="12"><title>today’s board
-threshold × 1.15: 87.9 % (P2 angles, bad channels fixed)</title></circle><text class="lab halo" x="486.0" y="225.1" text-anchor="start">today’s board</text><path class="s-dream f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M82.6,73.9L143.7,75.8L204.9,77.8L266.0,79.9L327.1,82.2L388.3,84.6L480.0,88.4"/><circle cx="82.6" cy="73.9" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="82.6" cy="73.9" r="12"><title>new board, 6 mm gap
-threshold × 0.50: 95.8 % (P2 angles, bad channels fixed)</title></circle><circle cx="143.7" cy="75.8" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.7" cy="75.8" r="12"><title>new board, 6 mm gap
-threshold × 0.60: 95.7 % (P2 angles, bad channels fixed)</title></circle><circle cx="204.9" cy="77.8" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="204.9" cy="77.8" r="12"><title>new board, 6 mm gap
-threshold × 0.70: 95.6 % (P2 angles, bad channels fixed)</title></circle><circle cx="266.0" cy="79.9" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="266.0" cy="79.9" r="12"><title>new board, 6 mm gap
-threshold × 0.80: 95.5 % (P2 angles, bad channels fixed)</title></circle><circle cx="327.1" cy="82.2" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="327.1" cy="82.2" r="12"><title>new board, 6 mm gap
-threshold × 0.90: 95.3 % (P2 angles, bad channels fixed)</title></circle><circle cx="388.3" cy="84.6" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="388.3" cy="84.6" r="12"><title>new board, 6 mm gap
-threshold × 1.00: 95.2 % (P2 angles, bad channels fixed)</title></circle><circle cx="480.0" cy="88.4" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="480.0" cy="88.4" r="12"><title>new board, 6 mm gap
-threshold × 1.15: 95.0 % (P2 angles, bad channels fixed)</title></circle><text class="lab halo" x="486.0" y="92.4" text-anchor="start">new board, 6 mm gap</text></svg><div class="legend"><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-vmm" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>today’s board (det2)</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-dream" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>0.5 mm pillars on 4 mm, 6 mm gap</span></div></div><figcaption>Model, P2 angles, bad channels fixed. Dashed: what each option would do to the threshold. Samtec: the signal falls ~10 % per metre of cable (pulser and Fe55 data, Oct 2026). Noise rate: from the stand's R2 / R10 / R50 ladder (threshold −10 % for ×25 in rate), extrapolated with the Gaussian (Rice) rate formula; 1 kHz gives 0.78–0.85, 10 kHz 0.62–0.78.</figcaption></figure></div>
+<div><figure><div class="chart"><svg viewBox="0 0 600 340" role="img" aria-label="Efficiency against the VMM threshold scale for today’s board and a new design"><line class="s-grid" x1="52" x2="480" y1="294.0" y2="294.0"/><text x="45" y="298.0" text-anchor="end">84</text><line class="s-grid" x1="52" x2="480" y1="238.0" y2="238.0"/><text x="45" y="242.0" text-anchor="end">87</text><line class="s-grid" x1="52" x2="480" y1="182.0" y2="182.0"/><text x="45" y="186.0" text-anchor="end">90</text><line class="s-grid" x1="52" x2="480" y1="126.0" y2="126.0"/><text x="45" y="130.0" text-anchor="end">93</text><line class="s-grid" x1="52" x2="480" y1="70.0" y2="70.0"/><text x="45" y="74.0" text-anchor="end">96</text><line class="s-grid" x1="52" x2="480" y1="14.0" y2="14.0"/><text x="45" y="18.0" text-anchor="end">99</text><text x="82.6" y="310" text-anchor="middle">0.5</text><text x="143.7" y="310" text-anchor="middle">0.6</text><text x="204.9" y="310" text-anchor="middle">0.7</text><text x="266.0" y="310" text-anchor="middle">0.8</text><text x="327.1" y="310" text-anchor="middle">0.9</text><text x="388.3" y="310" text-anchor="middle">1.0</text><text x="449.4" y="310" text-anchor="middle">1.1</text><line class="s-axis" x1="52" x2="480" y1="294" y2="294"/><text class="lab" x="266.0" y="332" text-anchor="middle">VMM threshold relative to today’s (same noise rate = 1.0)</text><text class="lab" transform="rotate(-90 14 154.0)" x="14" y="154.0" text-anchor="middle">efficiency with the VMM [%]</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="302.7" x2="302.7" y1="294.0" y2="14.0"/><text class="m halo" x="306.7" y="112.9">Samtec 2 m → 0.5 m</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="266.0" x2="266.0" y1="294.0" y2="14.0"/><text class="m halo" x="270.0" y="129.7">noise rate 10 Hz → 1 kHz</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="204.9" x2="204.9" y1="294.0" y2="14.0"/><text class="m halo" x="208.9" y="112.9">10 kHz</text><line class="s-muted" stroke-width="1.2" stroke-dasharray="3 3" x1="82.6" x2="82.6" y1="294.0" y2="14.0"/><text class="m halo" x="86.6" y="129.7">noise σ halved</text><path class="s-vmm f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M82.6,144.8L143.7,157.2L204.9,169.8L266.0,182.8L327.1,196.0L388.3,209.5L480.0,230.2"/><circle cx="82.6" cy="144.8" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="82.6" cy="144.8" r="12"><title>today’s board
+threshold × 0.50: 92.0 % (P2 angles, bad channels fixed)</title></circle><circle cx="143.7" cy="157.2" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.7" cy="157.2" r="12"><title>today’s board
+threshold × 0.60: 91.3 % (P2 angles, bad channels fixed)</title></circle><circle cx="204.9" cy="169.8" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="204.9" cy="169.8" r="12"><title>today’s board
+threshold × 0.70: 90.7 % (P2 angles, bad channels fixed)</title></circle><circle cx="266.0" cy="182.8" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="266.0" cy="182.8" r="12"><title>today’s board
+threshold × 0.80: 90.0 % (P2 angles, bad channels fixed)</title></circle><circle cx="327.1" cy="196.0" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="327.1" cy="196.0" r="12"><title>today’s board
+threshold × 0.90: 89.2 % (P2 angles, bad channels fixed)</title></circle><circle cx="388.3" cy="209.5" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="388.3" cy="209.5" r="12"><title>today’s board
+threshold × 1.00: 88.5 % (P2 angles, bad channels fixed)</title></circle><circle cx="480.0" cy="230.2" r="3.3" class="f-vmm" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="480.0" cy="230.2" r="12"><title>today’s board
+threshold × 1.15: 87.4 % (P2 angles, bad channels fixed)</title></circle><text class="lab halo" x="486.0" y="234.2" text-anchor="start">today’s board</text><path class="s-dream f-none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M82.6,75.5L143.7,77.3L204.9,79.2L266.0,81.2L327.1,83.5L388.3,86.0L480.0,90.2"/><circle cx="82.6" cy="75.5" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="82.6" cy="75.5" r="12"><title>new board, 6 mm gap
+threshold × 0.50: 95.7 % (P2 angles, bad channels fixed)</title></circle><circle cx="143.7" cy="77.3" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="143.7" cy="77.3" r="12"><title>new board, 6 mm gap
+threshold × 0.60: 95.6 % (P2 angles, bad channels fixed)</title></circle><circle cx="204.9" cy="79.2" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="204.9" cy="79.2" r="12"><title>new board, 6 mm gap
+threshold × 0.70: 95.5 % (P2 angles, bad channels fixed)</title></circle><circle cx="266.0" cy="81.2" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="266.0" cy="81.2" r="12"><title>new board, 6 mm gap
+threshold × 0.80: 95.4 % (P2 angles, bad channels fixed)</title></circle><circle cx="327.1" cy="83.5" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="327.1" cy="83.5" r="12"><title>new board, 6 mm gap
+threshold × 0.90: 95.3 % (P2 angles, bad channels fixed)</title></circle><circle cx="388.3" cy="86.0" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="388.3" cy="86.0" r="12"><title>new board, 6 mm gap
+threshold × 1.00: 95.1 % (P2 angles, bad channels fixed)</title></circle><circle cx="480.0" cy="90.2" r="3.3" class="f-dream" style="stroke:var(--plot)" stroke-width="1.5"/><circle class="hit" cx="480.0" cy="90.2" r="12"><title>new board, 6 mm gap
+threshold × 1.15: 94.9 % (P2 angles, bad channels fixed)</title></circle><text class="lab halo" x="486.0" y="94.2" text-anchor="start">new board, 6 mm gap</text></svg><div class="legend"><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-vmm" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>today’s board (det2)</span><span><svg class="key" viewBox="0 0 22 12" aria-hidden="true"><line class="s-dream" stroke-width="2.4" x1="1" x2="21" y1="6" y2="6"/></svg>0.5 mm pillars on 4.11 mm, 6 mm gap</span></div></div><figcaption>Model, P2 angles, bad channels fixed. Dashed: what each option would do to the threshold. Samtec: the signal falls ~10 % per metre of cable (pulser and Fe55 data, Oct 2026). Noise rate: from the stand's R2 / R10 / R50 ladder (threshold −10 % for ×25 in rate), extrapolated with the Gaussian (Rice) rate formula; 1 kHz gives 0.78–0.85, 10 kHz 0.62–0.78.</figcaption></figure></div>
 <div>
 <p>The stand runs every channel at its own threshold for a fixed noise rate (10 Hz), with a 200 ns peaking time. Measured on
 P2_MID, that threshold sits at 0.15–0.17 of the median muon signal at gain 3, 4.5 and 6: the noise grows with the gain setting as
@@ -644,7 +636,7 @@ fast as the signal, so the gain setting cannot help (gain 9 is worse, 0.25).</p>
 170 ns), even 1 kHz of noise per channel adds a 0.07 % chance of a fake hit. The stand's limit was the read-out bandwidth (100 Hz
 was too much data on 17 Nov), not physics. If the P2 DAQ can take 1–10 kHz per channel, that is +1–2.5 points on today's board.</p>
 </div></div>
-<div class="tw"><table class="t num"><tr><th class="l">VMM item</th><th>points now</th><th class="l">what can be done</th><th>gain</th></tr><tr><td class="l">six bad channels (chip 10: 29, 43, 59, 60, 62; 11:48)</td><td>0.9</td><td class="l">hybrid / adaptation card of H5; they followed the electronics to det5</td><td>+0.9</td></tr><tr><td class="l">hits outside the 140–310 ns window</td><td>0.5</td><td class="l">widen the window (accidentals are negligible within a track road)</td><td>≈ +0.3</td></tr><tr><td class="l">dead time, lost in the read-out chain</td><td>0.2</td><td class="l">measured with test pulses and logic pulses</td><td>—</td></tr><tr><td class="l">threshold 25 % lower</td><td>—</td><td class="l">looser noise rate (1–10 kHz), shorter cable, less noise</td><td>+1.4–2.1 today, +0.2–0.4 new board</td></tr><tr><td class="l">threshold halved</td><td>—</td><td class="l">noise σ halved (source not identified yet)</td><td>+3.3 today, +0.3–0.6 new board</td></tr><tr><td class="l">not attributed</td><td>0.7</td><td class="l">pedestal run of chips 8–13 (closes it to ±0.3)</td><td>?</td></tr></table></div><p class="muted small">Not useful: the gain setting, a shorter peaking time (the pulse is ~250 ns long: drift + ion tail), neighbour triggering (no charge sharing on 12 mm pads: 0.05 sub-threshold neighbours per track).</p>
+<div class="tw"><table class="t num"><tr><th class="l">VMM item</th><th>points now</th><th class="l">what can be done</th><th>gain</th></tr><tr><td class="l">six bad channels (chip 10: 29, 43, 59, 60, 62; 11:48)</td><td>0.9</td><td class="l">hybrid / adaptation card of H5; they followed the electronics to det5</td><td>+0.9</td></tr><tr><td class="l">hits outside the 140–310 ns window</td><td>0.5</td><td class="l">widen the window (accidentals are negligible within a track road)</td><td>≈ +0.3</td></tr><tr><td class="l">dead time, lost in the read-out chain</td><td>0.2</td><td class="l">measured with test pulses and logic pulses</td><td>—</td></tr><tr><td class="l">threshold 25 % lower</td><td>—</td><td class="l">looser noise rate (1–10 kHz), shorter cable, less noise</td><td>+1.4–2.1 today, +0.2–0.4 new board</td></tr><tr><td class="l">threshold halved</td><td>—</td><td class="l">noise σ halved (source not identified yet)</td><td>+3.3–3.5 today, +0.3–0.6 new board</td></tr><tr><td class="l">not attributed</td><td>0.7</td><td class="l">pedestal run of chips 8–13 (closes it to ±0.3)</td><td>?</td></tr></table></div><p class="muted small">Not useful: the gain setting, a shorter peaking time (the pulse is ~250 ns long: drift + ion tail), neighbour triggering (no charge sharing on 12 mm pads: 0.05 sub-threshold neighbours per track).</p>
 </section>
 
 
@@ -682,10 +674,11 @@ water, charging). Hygrometer on the exhaust and a run after a long flush would s
 <ul>
 <li><b>Microscope on a det1–det4 board</b>: the real pillar diameter on the 3 mm lattice (the model assumes the drawn 0.8 mm). It
 decides between the two pillar-scaling rules (spread of the pillar map above).</li>
-<li><b>A test board with pillar zones</b> (e.g. 0.8/3, 0.5/4, 0.4/5 mm on one board) on the cosmic bench: the shadow per zone
-measures the dead radius against diameter directly, and Fe55 maps measure the mesh flatness between pillars.</li>
+<li><b>The V3B_final board itself on the cosmic bench</b> (once bulked on a working chamber, or a full board with the 4.11 mm
+pattern): five patterns on one board, so the shadow per zone measures the dead radius against the pattern directly and picks the
+pillar-scaling rule; Fe55 maps per zone measure how flat the mesh is between pillars at 3.47 and 4.11 mm.</li>
 <li><b>det5 on the stand at det2's signal</b>: det5 already has a 6–6.75 mm gap but ran at half det2's VMM signal (x = 0.35); at a
-higher mesh voltage it is the direct test of the thick-gap prediction (model: 95.4–95.7 % needs both gap and pillars).</li>
+higher mesh voltage it is the direct test of the thick-gap prediction (model: 95.5–95.6 % needs both gap and pillars).</li>
 </ul>
 <h3>The ceiling</h3>
 <ul>
@@ -694,12 +687,12 @@ activity) and at the stand's equivalent with scintillator-tagged muons. If it is
 <li><b>Pedestal run of VMM 8–13</b> (10 min, HV off): fixes the threshold scale to ±0.3 point and closes the 0.7 unattributed.</li>
 <li><b>Noise source.</b> The noise threshold grows faster than the gain setting (S/T 9.6 / 8.0 / 6.2 at gain 3 / 6 / 9), which a
 preamplifier-limited noise would not do. A noise-σ scan with the cable unplugged at the detector side, and one at gain 1, would say
-whether halving σ (+3.3 points on today's board) is possible.</li>
+whether halving σ (+3.3–3.5 points on today's board) is possible.</li>
 </ul>
 </div></div>
-<p>Signal electrons: P2's 155 MeV electrons sit on the relativistic plateau and ionise ~15 % more than cosmic muons (~+1.2–1.5
-points on today's board, +0.2 on a good one), and they arrive at 10–20°, where the pillar shadow is already weaker than
-for the vertical cosmics. Both help; neither is in the stand numbers.</p>
+<p>Signal electrons: P2's 155 MeV electrons sit on the relativistic plateau and ionise ~15 % more than cosmic muons (~+1.2–1.7
+points on today's board, +0.2 on a good one). The P2 angles are already in every "P2" number above; they are
+gentler on the pillars than the near-vertical part of the cosmics. The ionisation gain is in none of the numbers.</p>
 </section>
 
 <section class="sec" id="details"><p class="kicker">8 · How the numbers were made</p><h2>Method, checks and limits</h2>
@@ -710,13 +703,14 @@ for the vertical cosmics. Both help; neither is in the stand numbers.</p>
 <details><summary>Checks of the model on det2 (gap zones, gain terciles, angles) and on det5</summary>
 <p>Lost [%], bench data / model (variant part), at the DREAM threshold (0.026), the VMM-like threshold (0.166) and 0.25 of the median. The gap zones, gain terciles and the overall curve were not fitted as such (the fit uses pillar distance × angle).</p>
 <div class="tw"><table class="t num"><tr><th>class</th><th>DREAM rule</th><th>x = 0.166</th><th>x = 0.25</th><th>median / chamber median</th></tr><tr><td>3.7 mm</td><td>4.4 / 5.3</td><td>11.7 / 12.3</td><td>16.6 / 16.8</td><td>0.79 / 0.80</td></tr><tr><td>4.4 mm</td><td>4.0 / 4.2</td><td>10.1 / 10.0</td><td>14.2 / 13.7</td><td>0.92 / 0.91</td></tr><tr><td>5.3 mm</td><td>3.2 / 3.0</td><td>7.7 / 6.8</td><td>10.4 / 9.2</td><td>1.19 / 1.24</td></tr><tr><td>7.1 mm</td><td>1.8 / 2.6</td><td>4.2 / 4.0</td><td>6.1 / 5.2</td><td>1.54 / 1.60</td></tr><tr><td>gain low</td><td>4.7 / 4.6</td><td>12.4 / 11.8</td><td>17.9 / 16.9</td><td></td></tr><tr><td>gain mid</td><td>3.7 / 4.1</td><td>9.7 / 9.8</td><td>13.5 / 13.3</td><td></td></tr><tr><td>gain high</td><td>3.1 / 3.8</td><td>7.0 / 7.4</td><td>9.6 / 9.5</td><td></td></tr><tr><td>0–5°</td><td>5.6 / 5.2</td><td>11.6 / 11.7</td><td>15.5 / 15.2</td><td></td></tr><tr><td>5–10°</td><td>4.8 / 4.9</td><td>11.5 / 11.0</td><td>15.5 / 14.9</td><td></td></tr><tr><td>10–15°</td><td>3.2 / 3.9</td><td>9.3 / 9.5</td><td>13.3 / 13.0</td><td></td></tr><tr><td>15–20°</td><td>2.5 / 3.2</td><td>7.3 / 7.8</td><td>11.3 / 11.2</td><td></td></tr><tr><td>> 20°</td><td>2.6 / 2.4</td><td>5.9 / 5.1</td><td>9.5 / 7.9</td><td></td></tr><tr><td>all</td><td>3.8 / 4.2</td><td>9.7 / 9.7</td><td>13.7 / 13.2</td><td></td></tr></table></div>
-<p><b>det5</b> (not used in the fit; CERN bulk, 0.5 mm pillars on 2 mm as drawn, 6.4 mm gap, gain spread 0.22, bench run of 9 Sep): lost at 0.11 / 0.166 / 0.25 / 0.35 of the median: data 2.9 / 3.9 / 6.1 / 10.0; model, dead radius D/2 + δ: 3.4 / 4.5 / 7.1 / 11.4; dead radius ∝ D: 2.9 / 3.7 / 5.5 / 9.3.</p>
+<p><b>det5</b> (not used in the fit; CERN bulk, 0.5 mm pillars on 2 mm as drawn, 6.4 mm gap, gain spread 0.22, bench run of 9 Sep): lost at 0.11 / 0.166 / 0.25 / 0.35 of the median: data 2.9 / 3.9 / 6.1 / 10.0; model, dead radius D/2 + δ: 3.4 / 4.6 / 7.1 / 11.2; dead radius ∝ D: 2.9 / 3.8 / 5.8 / 9.5.</p>
 <p>Known misfit: far from the pillars the model's spectrum is a little narrower than the data between 20 and 50 % of the median (10 % quantile 0.37 against 0.31). It is absorbed in the stand calibration below and makes the threshold lever slightly conservative.</p></details>
 <details><summary>From the model to a stand efficiency</summary>
 <p>Every det2 stand muon (gain ≤ 6, good channels, 48,442 muons) carries its channel's threshold in units of det2's
 median signal (median 0.173, 16–84 %: 0.141–0.207). A design is
 scored by the share of simulated tracks below those thresholds, per angle class, weighted like the stand muons (all angles, or only
-10–20° for "P2 angles"). The DREAM "distant" class (0.9 point: a pad above threshold elsewhere in the event) is subtracted and the
+for the stand's angle mix; for "P2 angles" the simulated tracks take their angles from the weighted P2 kinematics sample, radial
+at a random orientation to the pillar lattice, against the thresholds of all stand muons). The DREAM "distant" class (0.9 point: a pad above threshold elsewhere in the event) is subtracted and the
 big pillars (0.5 point) added. The model gives det2 a little less than the audit's data-driven prediction (11.30 %); that
 difference (0.92 points, variant part) is added to every design. The stand total adds the VMM terms of the
 audit: today 1.1 (pads) + 0.12 + 0.11 + 0.5 + 0.7; "fixed" = 0.2 + 0.12 + 0.11 + 0.2 + 0.7.</p>
