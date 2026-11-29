@@ -1,7 +1,30 @@
 {
-  "latest_update": "2026-11-28",
-  "count": 25,
+  "latest_update": "2026-11-29",
+  "count": 26,
   "notes": [
+    {
+      "title": "P2 with the VMM: what efficiency to expect, and what would raise it",
+      "description": "det2 loses 13.8 % of the muons on the VMM stand, but 11 of those points are the chamber's own pulse-height spectrum read at the VMM threshold. Drift gap, small-pillar layout, gain and the VMM settings, each measured or modelled: about 90 % with what we have, 94–96 % with a new board.",
+      "category": "Analysis",
+      "tags": [
+        "P2",
+        "VMM",
+        "efficiency",
+        "design",
+        "pillars",
+        "drift gap",
+        "gain",
+        "micromegas",
+        "analysis"
+      ],
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "unlisted": false,
+      "path": "2026-11-29-p2-with-the-vmm-what-efficiency-to-expect-and-what-would-raise-it.html",
+      "url": "/notes/2026-11-29-p2-with-the-vmm-what-efficiency-to-expect-and-what-would-raise-it.html",
+      "size": 107651,
+      "size_h": "105.1 kB"
+    },
     {
       "title": "A more open mesh does not lower the P2 photon background",
       "description": "Geant4 with the P2Sim photon spectrum (energy and angle): going from an 18/50 to an 18/60 mesh leaves the photon hit rate unchanged (1.004 ± 0.004 in MM0). Less steel means fewer electrons from the mesh, but the bigger holes let more electrons from the copper pads into the drift gas.",
