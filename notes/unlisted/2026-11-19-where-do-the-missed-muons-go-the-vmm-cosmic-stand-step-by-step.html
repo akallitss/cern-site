@@ -196,7 +196,7 @@
 <p class="faint">Caveats: the threshold in fC uses the nominal gains and the DAC-vs-baseline distance, not a measured transfer function (the muon pulse height confirms the nominal gains, section 8). The bscan settings show up to 45 % FAR (probe fired, but far from the prediction) although random hits are below 1 %: the tag positions are wrong there for a reason still to find; their silent share is normal and is used.</p>
 <h2>8. Checking that nothing is mixed up: four tests</h2>
 <!-- det2audit:c8 -->
-<div class="callout warn"><b>Correction, 29 Nov.</b> The signal-to-threshold ratios below use a pdo pedestal of 40 ADC and 1.07 ADC/mV. Measured (threshold edge of every channel, pulser-triggered pedestals): the P2_MID threshold is at 0.17 of the median muon signal at gain 3, 4.5 and 6 (S/T = 6, not 9) and 0.25-0.29 at gain 9. See section 11.</div>
+<div class="callout warn"><b>Correction, 29 Nov.</b> The signal-to-threshold ratios below take the threshold edge as 40 + 1.07 x dist_mV ADC. Measured (edge of every channel, pulser-triggered pedestals), the edge is about 5 ADC higher (REF: 63.5 ADC, not 58) on a pedestal that varies from 37 to 48 ADC by chip: the P2_MID threshold is at 0.17 of the median muon signal at gain 3, 4.5 and 6 (S/T = 6, not 9) and 0.25-0.29 at gain 9. See section 11.</div>
 <!-- det2audit:c8end -->
 <p>Before concluding that more electronics gain cannot help, four checks (code in <code>cosmic_vmm_analysis/</code>, products in <code>$W/analysis/gain_scan/out/</code>, see References). The figures are the ones of the weekly-meeting deck of 20 Nov.</p>
 <!-- snr:begin -->
