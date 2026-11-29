@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>DREAM cosmic bench</title>
+<meta name="description" content="Read-out channel health of the DREAM cosmic bench"><meta name="category" content="Detector R&amp;D">
+<meta name="keywords" content="p2,micromegas,detector database,qa,cosmic bench"><meta name="visibility" content="subpage">
+<meta name="date" content="2026-11-29"><meta name="updated" content="2026-11-29">
+<style>
+:root{--bg:#fbfaf7;--bg-elev:#fff;--fg:#1d1f24;--fg-muted:#5f6570;--fg-faint:#9aa0aa;--accent:#0b5cad;
+--accent-soft:#e6f0fb;--border:#e3e0d8;--code-bg:#f1efe9;--radius:10px;
+--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -8px rgba(0,0,0,.10);
+--ok:#1f7a3a;--ok-bg:#e3f3e7;--warn:#8a5a00;--warn-bg:#fbefd5;--bad:#a32020;--bad-bg:#f8e1e1;--grey-bg:#eceae4;
+--c-prod:#6b4fa0;--c-hv:#a85d00;--c-bench:#0b5cad;--c-qa:#1f7a3a;--c-beam:#b0306a;--c-bad:#a32020;--c-status:#5f6570;--c-ana:#00788a;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--bg-elev:#1c1f25;--fg:#e8e8e4;--fg-muted:#a5a9b1;--fg-faint:#6c717a;
+--accent:#6fb0ff;--accent-soft:#1b2a3f;--border:#2b2f37;--code-bg:#22262e;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px -8px rgba(0,0,0,.6);
+--ok:#7fd69a;--ok-bg:#183323;--warn:#f2c46b;--warn-bg:#3a2f14;--bad:#ff9a9a;--bad-bg:#3d1c1c;--grey-bg:#2a2d33;
+--c-prod:#b9a2ea;--c-hv:#f0a656;--c-bench:#6fb0ff;--c-qa:#7fd69a;--c-beam:#f08cb9;--c-bad:#ff9a9a;--c-status:#a5a9b1;--c-ana:#5fd0de}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--font)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+code{font-family:var(--mono);font-size:.9em;background:var(--code-bg);padding:.05em .35em;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-bottom:1px solid var(--border);
+padding-bottom:12px;margin-bottom:20px}
+header.top h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+header.top nav{display:flex;gap:14px;font-size:.95rem}
+header.top .crumb{color:var(--fg-muted);font-size:.9rem}
+h2{font-size:1.15rem;margin:28px 0 10px}h3{font-size:1rem;margin:18px 0 8px}
+.muted{color:var(--fg-muted)}.faint{color:var(--fg-faint)}.small{font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+.card h3{margin:0 0 2px;font-size:1.05rem}.card .sub{color:var(--fg-muted);font-size:.85rem;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.88rem}.kv dt{color:var(--fg-muted)}.kv dd{margin:0}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.08em .55em;border-radius:999px;white-space:nowrap;
+border:1px solid transparent}
+.v-ok{color:var(--ok);background:var(--ok-bg)}.v-attention{color:var(--warn);background:var(--warn-bg)}
+.v-incomplete,.v-none{color:var(--fg-muted);background:var(--grey-bg)}.v-bad{color:var(--bad);background:var(--bad-bg)}
+.t{border-color:currentColor;background:transparent}
+.t-prod{color:var(--c-prod)}.t-hv{color:var(--c-hv)}.t-bench{color:var(--c-bench)}.t-qa{color:var(--c-qa)}
+.t-beam{color:var(--c-beam)}.t-bad{color:var(--c-bad)}.t-status{color:var(--c-status)}.t-ana{color:var(--c-ana)}
+.big{font-size:1.6rem;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 4px}.stats div{min-width:110px}
+.stats .lab{color:var(--fg-muted);font-size:.8rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-elev)}
+th,td{border-bottom:1px solid var(--border);padding:.42em .6em;text-align:left;vertical-align:top}
+th{color:var(--fg-muted);font-weight:600;font-size:.82rem;background:var(--bg-elev);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--border)}
+.feed .date{color:var(--fg-muted);font-variant-numeric:tabular-nums;font-size:.88rem;white-space:nowrap}
+.feed .title{font-weight:550}.feed .meta{font-size:.82rem;color:var(--fg-muted);margin-top:2px}
+.feed .det{font-weight:650;margin-right:6px}
+.month{margin:22px 0 2px;font-size:.8rem;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.06em}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.filters button{font:inherit;font-size:.8rem;padding:.15em .7em;border-radius:999px;border:1px solid var(--border);
+background:var(--bg-elev);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed=false]{opacity:.45}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.figs figure{margin:0}.figs figcaption{font-size:.8rem;color:var(--fg-muted);margin-top:4px}
+.figs img{border:1px solid var(--border);border-radius:6px;background:#fff}
+.warnbox{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:.9rem}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:.9rem}
+ul.tight{margin:4px 0;padding-left:20px}ul.tight li{margin:2px 0}
+pre.cmd{font-family:var(--mono);font-size:.8rem;background:var(--code-bg);padding:6px 8px;border-radius:6px;
+white-space:pre-wrap;margin:6px 0 0;position:relative}
+button.copy{font:inherit;font-size:.75rem;margin-left:8px;padding:.05em .6em;border-radius:6px;border:1px solid var(--border);
+background:var(--bg-elev);color:var(--fg);cursor:pointer}
+.lvl-ok{color:var(--ok)}.lvl-watch{color:var(--warn)}.lvl-attention{color:var(--bad);font-weight:650}
+footer{margin-top:40px;font-size:.8rem;color:var(--fg-faint);border-top:1px solid var(--border);padding-top:10px}
+@media (max-width:600px){.feed li{grid-template-columns:1fr}.big{font-size:1.35rem}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>DREAM cosmic bench</h1><nav><a href="index.html">Chambers</a><a href="feed.html">Activity</a><a href="bench.html">DREAM bench</a><a href="vmm.html">VMM stand</a><a href="questions.html">Open questions</a></nav><span class="crumb">the bench itself</span></header>
+<p class="muted">M3 telescope (4 planes) + 2 slots (P1 z~232, far slot z~702) read by DREAM FEUs; P2 chambers read by two FEUs = 8 of their 10 connectors per run.</p>
+<div class="note">A defect seen through an electronics channel can be in the chamber or in the bench (FEU, DREAM connector, ribbon,
+adapter). The bench read-out is shared by every chamber, so the two separate across runs: a FEU channel that is bad on two
+different chambers is the bench. Made by <code>std_bench_channels.py</code> (2026-11-29 14:39).</div>
+<h2>Timeline</h2><ul class="feed"><li data-det="bench" data-type="defect_found"><div class="date">2026-09-08</div><div><div><a class="det" href="bench.html">bench</a><span class="chip t t-bad">defect</span> <span class="title">FEU 6 DREAM conn 7: every even channel 384-446 dead (det5 c4 bot; det2 c5 bot in Nov)</span></div><div class="meta">Broke between 19 Jul and 8 Sep. Was booked as a det2 connector-5 pin row on 26 Nov.<br><span class="faint">source: std_bench_channels.py 2026-11-29</span></div></div></li><li data-det="bench" data-type="defect_found"><div class="date">2026-09-08</div><div><div><a class="det" href="bench.html">bench</a><span class="chip t t-bad">defect</span> <span class="title">FEU 7 DREAM conn 8 read in linear order (det5 &quot;c8 top&quot;, det2 &quot;c9 top&quot;)</span></div><div class="meta">Declared order OK in all four July runs; flipped on every run since 8 Sep: a ribbon / adapter, not a chamber.<br><span class="faint">source: std_bench_channels.py 2026-11-29</span></div></div></li><li data-det="bench" data-type="other"><div class="date">2026-07-19</div><div><div><a class="det" href="bench.html">bench</a><span class="chip t t-status">other</span> <span class="title">FEU 6 DREAM conn 7 even pins and FEU 7 conn 8 order healthy (det1_long5, det4_long2)</span></div><div class="meta"><span class="faint">source: std_bench_channels.py 2026-11-29</span></div></div></li></ul>
+<h2>Channels bad on two or more chambers</h2><div class="tbl"><table><thead><tr><th class="num">FEU</th><th class="num">DREAM conn</th><th class="num">n</th><th>channels</th><th>chambers</th><th>first seen</th></tr></thead><tbody><tr><td class="num">6</td><td class="num">4</td><td class="num">13</td><td class="small">209, 211, 217, 219, 221, 223, 225, 227, 236, 238, 248, 252, 254</td><td>det1 det2 det5</td><td style="white-space:nowrap">2026-07-19</td></tr><tr><td class="num">6</td><td class="num">6</td><td class="num">1</td><td class="small">321</td><td>det1 det3 det4</td><td style="white-space:nowrap">2026-07-16</td></tr><tr><td class="num">6</td><td class="num">7</td><td class="num">32</td><td class="small">384, 386, 388, 390, 392, 394, 396, 398, 400, 402, 404, 406, 408, 410, 412, 414, 416, 418, 420, 422, 424, 426, 428, 430, 432, 434, 436, 438, 440, 442, 444, 446</td><td>det2 det5</td><td style="white-space:nowrap">2026-09-08</td></tr><tr><td class="num">6</td><td class="num">8</td><td class="num">3</td><td class="small">452, 456, 510</td><td>det1 det2 det4</td><td style="white-space:nowrap">2026-07-09</td></tr><tr><td class="num">7</td><td class="num">4</td><td class="num">1</td><td class="small">254</td><td>det2 det5</td><td style="white-space:nowrap">2026-09-08</td></tr><tr><td class="num">7</td><td class="num">5</td><td class="num">2</td><td class="small">261, 281</td><td>det1 det2 det5</td><td style="white-space:nowrap">2026-07-19</td></tr><tr><td class="num">7</td><td class="num">7</td><td class="num">1</td><td class="small">385</td><td>det1 det4</td><td style="white-space:nowrap">2026-07-19</td></tr><tr><td class="num">7</td><td class="num">8</td><td class="num">1</td><td class="small">510</td><td>det1 det2 det4</td><td style="white-space:nowrap">2026-07-09</td></tr></tbody></table></div>
+<h2>Connector halves read in another order</h2><div class="tbl"><table><thead><tr><th>DREAM</th><th>chamber half</th><th>date</th><th>verdict</th><th>attribution</th><th>declared order OK on</th></tr></thead><tbody><tr><td>FEU 3 conn 6</td><td>det1 c3_top</td><td>2026-06-30</td><td>order_linear</td><td>open</td><td class="small"></td></tr><tr><td>FEU 3 conn 6</td><td>det1 c3_top</td><td>2026-07-07</td><td>order_linear</td><td>open</td><td class="small"></td></tr><tr><td>FEU 7 conn 8</td><td>det2 c9_top</td><td>2026-11-24</td><td>order_linear</td><td>bench</td><td class="small">det1_initial1 det1_long5 det2_long1 det4_long2</td></tr><tr><td>FEU 7 conn 8</td><td>det2 c9_top</td><td>2026-11-25</td><td>order_linear</td><td>bench</td><td class="small">det1_initial1 det1_long5 det2_long1 det4_long2</td></tr><tr><td>FEU 7 conn 8</td><td>det5 c8_top</td><td>2026-09-08</td><td>order_linear</td><td>bench</td><td class="small">det1_initial1 det1_long5 det2_long1 det4_long2</td></tr><tr><td>FEU 7 conn 8</td><td>det5 c8_top</td><td>2026-09-09</td><td>order_linear</td><td>bench</td><td class="small">det1_initial1 det1_long5 det2_long1 det4_long2</td></tr></tbody></table></div>
+<h2>Shorted groups</h2><div class="tbl"><table><thead><tr><th>members (FEU:channel)</th><th>chambers</th><th>verdict</th></tr></thead><tbody><tr><td><code>4:203 4:205</code></td><td>det1</td><td>chamber</td></tr><tr><td><code>4:448 4:450</code></td><td>det1</td><td>chamber</td></tr><tr><td><code>6:151 6:153</code></td><td>det5</td><td>open</td></tr><tr><td><code>6:167 6:169</code></td><td>det5</td><td>open</td></tr><tr><td><code>6:176 6:178</code></td><td>det5</td><td>open</td></tr><tr><td><code>6:193 6:195</code></td><td>det5</td><td>open</td></tr><tr><td><code>6:209 6:211</code></td><td>det2, det5</td><td>bench</td></tr><tr><td><code>6:236 6:238</code></td><td>det2, det5</td><td>bench</td></tr><tr><td><code>6:240 6:242</code></td><td>det5</td><td>open</td></tr><tr><td><code>6:241 6:243</code></td><td>det2</td><td>chamber</td></tr><tr><td><code>6:304 6:305 6:306 6:307</code></td><td>det2</td><td>chamber</td></tr><tr><td><code>6:48 6:49 6:50 6:51</code></td><td>det2</td><td>chamber</td></tr><tr><td><code>6:497 6:499</code></td><td>det2</td><td>chamber</td></tr><tr><td><code>7:271 7:272 7:273</code></td><td>det2</td><td>open</td></tr><tr><td><code>7:280 7:282</code></td><td>det5</td><td>open</td></tr><tr><td><code>7:320 7:322</code></td><td>det1</td><td>chamber</td></tr><tr><td><code>7:338 7:339 7:340</code></td><td>det2</td><td>open</td></tr><tr><td><code>7:351 7:352</code></td><td>det2</td><td>open</td></tr><tr><td><code>7:353 7:354 7:355</code></td><td>det2</td><td>open</td></tr><tr><td><code>7:75 7:77</code></td><td>det1</td><td>chamber</td></tr></tbody></table></div>
+<h2>Runs used</h2><div class="tbl"><table><thead><tr><th>run</th><th>chamber</th><th>date</th><th class="num">median half response</th><th></th></tr></thead><tbody><tr><td>det1_long</td><td>det1</td><td>2026-06-30</td><td class="num">0.62</td><td>ignored (chamber not responding)</td></tr><tr><td>det1_long2</td><td>det1</td><td>2026-07-04</td><td class="num">0.07</td><td>ignored (chamber not responding)</td></tr><tr><td>det1_long3</td><td>det1</td><td>2026-07-07</td><td class="num">0.23</td><td>ignored (chamber not responding)</td></tr><tr><td>det1_long4</td><td>det1</td><td>2026-07-09</td><td class="num">0.08</td><td>ignored (chamber not responding)</td></tr><tr><td>det2_long1</td><td>det2</td><td>2026-07-09</td><td class="num">0.90</td><td>votes</td></tr><tr><td>det4_long1</td><td>det4</td><td>2026-07-15</td><td class="num">–</td><td>ignored (chamber not responding)</td></tr><tr><td>det3_initial1</td><td>det3</td><td>2026-07-16</td><td class="num">0.85</td><td>votes</td></tr><tr><td>det3_final1</td><td>det3</td><td>2026-07-16</td><td class="num">–</td><td>ignored (chamber not responding)</td></tr><tr><td>det4_initial1</td><td>det4</td><td>2026-07-16</td><td class="num">0.06</td><td>ignored (chamber not responding)</td></tr><tr><td>det1_initial1</td><td>det1</td><td>2026-07-19</td><td class="num">0.95</td><td>votes</td></tr><tr><td>det1_long5</td><td>det1</td><td>2026-07-19</td><td class="num">0.94</td><td>votes</td></tr><tr><td>det4_long2</td><td>det4</td><td>2026-07-20</td><td class="num">0.91</td><td>votes</td></tr><tr><td>det5_initial1</td><td>det5</td><td>2026-09-08</td><td class="num">0.94</td><td>votes</td></tr><tr><td>det5_long1</td><td>det5</td><td>2026-09-09</td><td class="num">0.95</td><td>votes</td></tr><tr><td>det2_initial2</td><td>det2</td><td>2026-11-24</td><td class="num">0.96</td><td>votes</td></tr><tr><td>det2_long_repos</td><td>det2</td><td>2026-11-25</td><td class="num">0.95</td><td>votes</td></tr></tbody></table></div>
+<figure><a href="bench_channels.jpg"><img src="bench_channels.jpg" alt="channel class per run"></a><figcaption>channel class of every FEU channel in every run with a census (rows: runs in date order)</figcaption></figure>
+<footer>Generated 2026-11-29 15:34 by <code>detector_db/p2db.py build-site</code> from the JSON database in
+P2_basket_analysis. Edit the database with the CLI (see detector_db/README.md), never this page.</footer>
+</div></body></html>

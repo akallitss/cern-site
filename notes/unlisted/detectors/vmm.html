@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>VMM cosmic stand</title>
+<meta name="description" content="P2 chambers on the VMM cosmic stand"><meta name="category" content="Detector R&amp;D">
+<meta name="keywords" content="p2,micromegas,detector database,qa,cosmic bench"><meta name="visibility" content="subpage">
+<meta name="date" content="2026-11-29"><meta name="updated" content="2026-11-29">
+<style>
+:root{--bg:#fbfaf7;--bg-elev:#fff;--fg:#1d1f24;--fg-muted:#5f6570;--fg-faint:#9aa0aa;--accent:#0b5cad;
+--accent-soft:#e6f0fb;--border:#e3e0d8;--code-bg:#f1efe9;--radius:10px;
+--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -8px rgba(0,0,0,.10);
+--ok:#1f7a3a;--ok-bg:#e3f3e7;--warn:#8a5a00;--warn-bg:#fbefd5;--bad:#a32020;--bad-bg:#f8e1e1;--grey-bg:#eceae4;
+--c-prod:#6b4fa0;--c-hv:#a85d00;--c-bench:#0b5cad;--c-qa:#1f7a3a;--c-beam:#b0306a;--c-bad:#a32020;--c-status:#5f6570;--c-ana:#00788a;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--bg-elev:#1c1f25;--fg:#e8e8e4;--fg-muted:#a5a9b1;--fg-faint:#6c717a;
+--accent:#6fb0ff;--accent-soft:#1b2a3f;--border:#2b2f37;--code-bg:#22262e;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px -8px rgba(0,0,0,.6);
+--ok:#7fd69a;--ok-bg:#183323;--warn:#f2c46b;--warn-bg:#3a2f14;--bad:#ff9a9a;--bad-bg:#3d1c1c;--grey-bg:#2a2d33;
+--c-prod:#b9a2ea;--c-hv:#f0a656;--c-bench:#6fb0ff;--c-qa:#7fd69a;--c-beam:#f08cb9;--c-bad:#ff9a9a;--c-status:#a5a9b1;--c-ana:#5fd0de}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--font)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+code{font-family:var(--mono);font-size:.9em;background:var(--code-bg);padding:.05em .35em;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-bottom:1px solid var(--border);
+padding-bottom:12px;margin-bottom:20px}
+header.top h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+header.top nav{display:flex;gap:14px;font-size:.95rem}
+header.top .crumb{color:var(--fg-muted);font-size:.9rem}
+h2{font-size:1.15rem;margin:28px 0 10px}h3{font-size:1rem;margin:18px 0 8px}
+.muted{color:var(--fg-muted)}.faint{color:var(--fg-faint)}.small{font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+.card h3{margin:0 0 2px;font-size:1.05rem}.card .sub{color:var(--fg-muted);font-size:.85rem;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.88rem}.kv dt{color:var(--fg-muted)}.kv dd{margin:0}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.08em .55em;border-radius:999px;white-space:nowrap;
+border:1px solid transparent}
+.v-ok{color:var(--ok);background:var(--ok-bg)}.v-attention{color:var(--warn);background:var(--warn-bg)}
+.v-incomplete,.v-none{color:var(--fg-muted);background:var(--grey-bg)}.v-bad{color:var(--bad);background:var(--bad-bg)}
+.t{border-color:currentColor;background:transparent}
+.t-prod{color:var(--c-prod)}.t-hv{color:var(--c-hv)}.t-bench{color:var(--c-bench)}.t-qa{color:var(--c-qa)}
+.t-beam{color:var(--c-beam)}.t-bad{color:var(--c-bad)}.t-status{color:var(--c-status)}.t-ana{color:var(--c-ana)}
+.big{font-size:1.6rem;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 4px}.stats div{min-width:110px}
+.stats .lab{color:var(--fg-muted);font-size:.8rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-elev)}
+th,td{border-bottom:1px solid var(--border);padding:.42em .6em;text-align:left;vertical-align:top}
+th{color:var(--fg-muted);font-weight:600;font-size:.82rem;background:var(--bg-elev);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--border)}
+.feed .date{color:var(--fg-muted);font-variant-numeric:tabular-nums;font-size:.88rem;white-space:nowrap}
+.feed .title{font-weight:550}.feed .meta{font-size:.82rem;color:var(--fg-muted);margin-top:2px}
+.feed .det{font-weight:650;margin-right:6px}
+.month{margin:22px 0 2px;font-size:.8rem;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.06em}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.filters button{font:inherit;font-size:.8rem;padding:.15em .7em;border-radius:999px;border:1px solid var(--border);
+background:var(--bg-elev);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed=false]{opacity:.45}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.figs figure{margin:0}.figs figcaption{font-size:.8rem;color:var(--fg-muted);margin-top:4px}
+.figs img{border:1px solid var(--border);border-radius:6px;background:#fff}
+.warnbox{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:.9rem}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:.9rem}
+ul.tight{margin:4px 0;padding-left:20px}ul.tight li{margin:2px 0}
+pre.cmd{font-family:var(--mono);font-size:.8rem;background:var(--code-bg);padding:6px 8px;border-radius:6px;
+white-space:pre-wrap;margin:6px 0 0;position:relative}
+button.copy{font:inherit;font-size:.75rem;margin-left:8px;padding:.05em .6em;border-radius:6px;border:1px solid var(--border);
+background:var(--bg-elev);color:var(--fg);cursor:pointer}
+.lvl-ok{color:var(--ok)}.lvl-watch{color:var(--warn)}.lvl-attention{color:var(--bad);font-weight:650}
+footer{margin-top:40px;font-size:.8rem;color:var(--fg-faint);border-top:1px solid var(--border);padding-top:10px}
+@media (max-width:600px){.feed li{grid-template-columns:1fr}.big{font-size:1.35rem}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>VMM cosmic stand</h1><nav><a href="index.html">Chambers</a><a href="feed.html">Activity</a><a href="bench.html">DREAM bench</a><a href="vmm.html">VMM stand</a><a href="questions.html">Open questions</a></nav><span class="crumb">7 chamber-periods</span></header>
+<p class="muted">The Saclay VMM cosmic stand: three P2 chambers flat at the SPS spacing (P2_IN / P2_MID / P2_OUT,
+z = 320 / 630 / 940 mm), scintillator trigger, VMM3a read-out. Per chamber and period: the scintillator-tagged muons predicted
+on the chamber that are found / silent (no hit) / far / near but late (<code>muon_funnel.py</code> classes, REF electronics unless
+stated). A silent share compares between chambers only at the same threshold and on the same day (repo CLAUDE.md section 8).</p>
+<div class="tbl"><table><thead><tr><th>chamber</th><th>period</th><th>position</th><th>read-out</th><th class="num">mesh/drift V</th><th class="num">muons</th><th class="num">found</th><th class="num">silent</th><th class="num">far</th><th class="num">late</th><th>runs</th><th>blind channels, notes, source</th></tr></thead><tbody><tr><td><a href="det/det3.html">det3</a></td><td style="white-space:nowrap">2026-11-19<br>→ 2026-11-23</td><td>P2_IN</td><td class="small">VMM 2-7</td><td class="num">420/720</td><td class="num">11752</td><td class="num">85.0 %</td><td class="num">9.6 %</td><td class="num">5.0 %</td><td class="num">0.5 %</td><td class="small">268-388 (REF configuration runs)</td><td class="small"><br><span class="faint">data/Cosmic_Bench/Analysis/det2/vmm_stand_audit_20261129/breakdown/results.json classes.P2_IN</span></td></tr><tr><td><a href="det/det2.html">det2</a></td><td style="white-space:nowrap">2026-11-19<br>→ 2026-11-23</td><td>P2_MID</td><td class="small">VMM 8-13</td><td class="num">430/730</td><td class="num">14390</td><td class="num">80.2 %</td><td class="num">13.2 %</td><td class="num">5.9 %</td><td class="num">0.8 %</td><td class="small">268-388 (REF configuration runs)</td><td class="small">VMM 10 ch 29, 43, 59, 60, 62 and VMM 11 ch 48: bad on the read-out side (same with det5); VMM 9 ch 19-63 blind before the sl 1 bit of 13 Nov<br>silent 13.8 % (all configurations) = 4.1 chamber + 7.2 threshold tail + 1.1 pads + small (audit 29 Nov)<br><span class="faint">data/Cosmic_Bench/Analysis/det2/vmm_stand_audit_20261129/breakdown/results.json classes.P2_MID; cosmic_vmm_analysis/AUDIT_det2_vmm_missed_muons_20261129.md</span></td></tr><tr><td><a href="det/det1.html">det1</a></td><td style="white-space:nowrap">2026-11-19<br>→ 2026-11-23</td><td>P2_OUT</td><td class="small">VMM 14-19</td><td class="num">430/730</td><td class="num">10154</td><td class="num">87.8 %</td><td class="num">8.4 %</td><td class="num">3.4 %</td><td class="num">0.4 %</td><td class="small">268-388 (REF configuration runs)</td><td class="small"><br><span class="faint">data/Cosmic_Bench/Analysis/det2/vmm_stand_audit_20261129/breakdown/results.json classes.P2_OUT</span></td></tr><tr><td><a href="det/det5.html">det5</a></td><td style="white-space:nowrap">2026-11-23<br>→ 2026-11-24</td><td>P2_MID</td><td class="small">VMM 8-13</td><td class="num">430/730</td><td class="num">9162</td><td class="num">76.5 %</td><td class="num">17.3 %</td><td class="num">5.0 %</td><td class="num">1.2 %</td><td class="small">391-406</td><td class="small">Kapton on the c4 adaptation card: VMM 11 ch 27 and 23; VMM 9 ch 0 and 35, VMM 11 ch 52<br>funnel with current cuts: 17.3 +- 0.4 % silent<br><span class="faint">data/Cosmic_Bench/Analysis/det2/vmm_stand_audit_20261129/breakdown/results_det5.json (det5 g4.5 trimmed_Km18); cosmic_vmm_analysis/HANDOFF_swap_20261127.md sec. 2a</span></td></tr><tr><td><a href="det/det1.html">det1</a></td><td style="white-space:nowrap">2026-11-23<br>→ 2026-11-24</td><td>P2_OUT</td><td class="small">VMM 14-19</td><td class="num">430/730</td><td class="num">–</td><td class="num">–</td><td class="num">8.0 %</td><td class="num">–</td><td class="num">–</td><td class="small">391-406</td><td class="small"><br>8.0 +- 0.3 % silent; found share not tabulated<br><span class="faint">cosmic_vmm_analysis/HANDOFF_swap_20261127.md sec. 2a</span></td></tr><tr><td><a href="det/det5.html">det5</a></td><td style="white-space:nowrap">2026-11-24<br>→ 2026-11-25</td><td>P2_MID</td><td class="small">VMM 14-19 (after the swap)</td><td class="num">430/730</td><td class="num">–</td><td class="num">–</td><td class="num">17.0 %</td><td class="num">–</td><td class="num">–</td><td class="small">407, 410-424</td><td class="small">Kapton redone on card H8: VMM 17 ch 31 (c4 top strip 97) cut<br>17.0 +- 0.4 % silent: unchanged by the swap, so not the read-out; only MID is on the iseg NHR supply<br><span class="faint">cosmic_vmm_analysis/HANDOFF_swap_20261127.md sec. 0, 2a</span></td></tr><tr><td><a href="det/det1.html">det1</a></td><td style="white-space:nowrap">2026-11-24<br>→ 2026-11-25</td><td>P2_OUT</td><td class="small">VMM 8-13 (after the swap)</td><td class="num">430/730</td><td class="num">–</td><td class="num">–</td><td class="num">8.0 %</td><td class="num">–</td><td class="num">–</td><td class="small">407, 410-424</td><td class="small"><br>8.0 +- 0.3 % silent, unchanged<br><span class="faint">cosmic_vmm_analysis/HANDOFF_swap_20261127.md sec. 2a</span></td></tr></tbody></table></div>
+<p class="small muted">Add a period: <code>p2db.py ingest-vmm --funnel &lt;muon_funnel_summary.py OUT.json&gt; --map P2_IN=det3,P2_MID=det5,P2_OUT=det1
+--period &lt;id&gt; --from YYYY-MM-DD</code>, or by hand with <code>p2db.py add-vmm</code>.</p>
+<footer>Generated 2026-11-29 15:34 by <code>detector_db/p2db.py build-site</code> from the JSON database in
+P2_basket_analysis. Edit the database with the CLI (see detector_db/README.md), never this page.</footer>
+</div></body></html>

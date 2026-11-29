@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>det4 · P2_4</title>
+<meta name="description" content="P2 chamber det4"><meta name="category" content="Detector R&amp;D">
+<meta name="keywords" content="p2,micromegas,detector database,qa,cosmic bench"><meta name="visibility" content="subpage">
+<meta name="date" content="2026-11-29"><meta name="updated" content="2026-11-29">
+<style>
+:root{--bg:#fbfaf7;--bg-elev:#fff;--fg:#1d1f24;--fg-muted:#5f6570;--fg-faint:#9aa0aa;--accent:#0b5cad;
+--accent-soft:#e6f0fb;--border:#e3e0d8;--code-bg:#f1efe9;--radius:10px;
+--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -8px rgba(0,0,0,.10);
+--ok:#1f7a3a;--ok-bg:#e3f3e7;--warn:#8a5a00;--warn-bg:#fbefd5;--bad:#a32020;--bad-bg:#f8e1e1;--grey-bg:#eceae4;
+--c-prod:#6b4fa0;--c-hv:#a85d00;--c-bench:#0b5cad;--c-qa:#1f7a3a;--c-beam:#b0306a;--c-bad:#a32020;--c-status:#5f6570;--c-ana:#00788a;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--bg-elev:#1c1f25;--fg:#e8e8e4;--fg-muted:#a5a9b1;--fg-faint:#6c717a;
+--accent:#6fb0ff;--accent-soft:#1b2a3f;--border:#2b2f37;--code-bg:#22262e;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px -8px rgba(0,0,0,.6);
+--ok:#7fd69a;--ok-bg:#183323;--warn:#f2c46b;--warn-bg:#3a2f14;--bad:#ff9a9a;--bad-bg:#3d1c1c;--grey-bg:#2a2d33;
+--c-prod:#b9a2ea;--c-hv:#f0a656;--c-bench:#6fb0ff;--c-qa:#7fd69a;--c-beam:#f08cb9;--c-bad:#ff9a9a;--c-status:#a5a9b1;--c-ana:#5fd0de}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--font)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+code{font-family:var(--mono);font-size:.9em;background:var(--code-bg);padding:.05em .35em;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-bottom:1px solid var(--border);
+padding-bottom:12px;margin-bottom:20px}
+header.top h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+header.top nav{display:flex;gap:14px;font-size:.95rem}
+header.top .crumb{color:var(--fg-muted);font-size:.9rem}
+h2{font-size:1.15rem;margin:28px 0 10px}h3{font-size:1rem;margin:18px 0 8px}
+.muted{color:var(--fg-muted)}.faint{color:var(--fg-faint)}.small{font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+.card h3{margin:0 0 2px;font-size:1.05rem}.card .sub{color:var(--fg-muted);font-size:.85rem;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.88rem}.kv dt{color:var(--fg-muted)}.kv dd{margin:0}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.08em .55em;border-radius:999px;white-space:nowrap;
+border:1px solid transparent}
+.v-ok{color:var(--ok);background:var(--ok-bg)}.v-attention{color:var(--warn);background:var(--warn-bg)}
+.v-incomplete,.v-none{color:var(--fg-muted);background:var(--grey-bg)}.v-bad{color:var(--bad);background:var(--bad-bg)}
+.t{border-color:currentColor;background:transparent}
+.t-prod{color:var(--c-prod)}.t-hv{color:var(--c-hv)}.t-bench{color:var(--c-bench)}.t-qa{color:var(--c-qa)}
+.t-beam{color:var(--c-beam)}.t-bad{color:var(--c-bad)}.t-status{color:var(--c-status)}.t-ana{color:var(--c-ana)}
+.big{font-size:1.6rem;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 4px}.stats div{min-width:110px}
+.stats .lab{color:var(--fg-muted);font-size:.8rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-elev)}
+th,td{border-bottom:1px solid var(--border);padding:.42em .6em;text-align:left;vertical-align:top}
+th{color:var(--fg-muted);font-weight:600;font-size:.82rem;background:var(--bg-elev);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--border)}
+.feed .date{color:var(--fg-muted);font-variant-numeric:tabular-nums;font-size:.88rem;white-space:nowrap}
+.feed .title{font-weight:550}.feed .meta{font-size:.82rem;color:var(--fg-muted);margin-top:2px}
+.feed .det{font-weight:650;margin-right:6px}
+.month{margin:22px 0 2px;font-size:.8rem;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.06em}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.filters button{font:inherit;font-size:.8rem;padding:.15em .7em;border-radius:999px;border:1px solid var(--border);
+background:var(--bg-elev);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed=false]{opacity:.45}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.figs figure{margin:0}.figs figcaption{font-size:.8rem;color:var(--fg-muted);margin-top:4px}
+.figs img{border:1px solid var(--border);border-radius:6px;background:#fff}
+.warnbox{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:.9rem}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:.9rem}
+ul.tight{margin:4px 0;padding-left:20px}ul.tight li{margin:2px 0}
+pre.cmd{font-family:var(--mono);font-size:.8rem;background:var(--code-bg);padding:6px 8px;border-radius:6px;
+white-space:pre-wrap;margin:6px 0 0;position:relative}
+button.copy{font:inherit;font-size:.75rem;margin-left:8px;padding:.05em .6em;border-radius:6px;border:1px solid var(--border);
+background:var(--bg-elev);color:var(--fg);cursor:pointer}
+.lvl-ok{color:var(--ok)}.lvl-watch{color:var(--warn)}.lvl-attention{color:var(--bad);font-weight:650}
+footer{margin-top:40px;font-size:.8rem;color:var(--fg-faint);border-top:1px solid var(--border);padding-top:10px}
+@media (max-width:600px){.feed li{grid-template-columns:1fr}.big{font-size:1.35rem}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>det4 · P2_4</h1><nav><a href="../index.html">Chambers</a><a href="../feed.html">Activity</a><a href="../bench.html">DREAM bench</a><a href="../vmm.html">VMM stand</a><a href="../questions.html">Open questions</a></nav><span class="crumb"><a href="../index.html">chambers</a> / det4</span></header>
+<div class="grid"><div class="card"><h3>Production</h3><dl class="kv">
+<dt>bulk</dt><dd>Saclay · 2026-07-09</dd>
+<dt>people</dt><dd>Alex+Enzo</dd><dt>tension</dt><dd>12 N/cm</dd>
+<dt>mask</dt><dd>Saclay V1 (bulk sheet says Mask_M2_V2)</dd></dl>
+<p class="small">Paper accidentally glued on the back during frame gluing.</p>
+<div class="warnbox small">⚠ 7-15/7-16 run_configs and p2_qa_config say 8-7-26; RND says 8 Jul was the failed 5th board</div></div>
+<div class="card"><h3>Measured geometry</h3><dl class="kv"><dt>pillar lattice</dt><dd>not measured</dd><dt>drift gap</dt><dd>not measured</dd></dl></div>
+<div class="card"><h3>Now <span class="faint small">(as of 2026-11-29)</span></h3><dl class="kv">
+<dt>where</dt><dd>Saclay cosmic bench room, stored in a box</dd><dt>state</dt><dd>stored since July (after the SPS beam test), not powered</dd>
+<dt>aliases</dt><dd>sps: P2_IN (24-26 Jul), dream_bench: P2_4</dd></dl></div></div>
+<h2>Known issues</h2><ul class="tight"><li>leaky drift frame (SPS)</li><li>connector 4 caused overcurrent at SPS</li></ul>
+<h2>Standard DREAM-bench QA</h2><div class="card"><h3><a href="../qa/det4_long2.html">det4_long2</a> <span class="chip v-ok">ok</span></h3>
+<div class="sub">2026-07-20 21:56 · 410/610 V · Ar/Iso 95/5 · profile historical</div>
+<div class="stats"><div><div class="big">88.3 %</div><div class="lab">live-area efficiency</div></div>
+<div><div class="big">90.7 %</div><div class="lab">any pad</div></div>
+<div><div class="big">0/4/4</div><div class="lab">defects chamber / open / bench</div></div></div>
+
+<div class="small">vs the chambers so far: <span class="lvl-watch">eff live ◐</span> · <span class="lvl-watch">eff any pad ◐</span> · <span class="lvl-ok">readout defect fraction ✓</span> · <span class="lvl-ok">chamber defect fraction ✓</span> · <span class="lvl-ok">sparks per h ✓</span> · <span class="lvl-ok">pedestal rms median ✓</span> · <span class="lvl-ok">validation flags ✓</span></div>
+<div><img src="../qa/det4_long2/census.jpg" alt="census" loading="lazy" style="max-height:180px;width:auto;margin:4px 6px 0 0"><img src="../qa/det4_long2/efficiency_map.jpg" alt="efficiency_map" loading="lazy" style="max-height:180px;width:auto;margin:4px 6px 0 0"></div></div>
+<h2>VMM cosmic stand</h2><p class="muted">Never on the VMM stand.</p>
+<h2>Open questions</h2><div class="card" id="Q4" style="margin-bottom:10px"><h3>Q4 <span class="chip v-attention">open</span> <span class="muted small"><a href="../det/det4.html">det4</a> · bulk.date</span></h3><div>det4 bulk date: 8 or 9 Jul?</div><ul class="tight small"><li>9 Jul <span class="faint">— bulk-lab R&amp;D slides (8 Jul = the failed 5th board)</span></li><li>8 Jul <span class="faint">— 7-15 / 7-16 run_configs, p2_qa_config</span></li></ul><div class=small>event: Bulked at Saclay (Alex+Enzo), 12 N/cm</div><div class="small muted" style="margin-top:6px">resolve from the terminal <button class="copy" data-for="cmd-Q4">copy</button></div><pre class="cmd" id="cmd-Q4">cd P2_basket_analysis/detector_db
+../.venv/bin/python p2db.py question resolve Q4 --answer &quot;…&quot; --set bulk.date=… --event-date &quot;Bulked at Saclay=YYYY-MM-DD&quot; [--tentative]</pre></div><div class="card" id="Q8" style="margin-bottom:10px"><h3>Q8 <span class="chip v-attention">open</span> <span class="muted small"><a href="../det/det4.html">det4</a></span></h3><div>SPS 26 Jul: the Kapton at P2_IN, on det4 or det2? Which run (mesh_drift_scan_up_1) is which chamber?</div><ul class="tight small"><li>unconfirmed <span class="faint">— sps_beam_analysis/chamber_history.py:39-48</span></li></ul><div class="small muted" style="margin-top:6px">resolve from the terminal <button class="copy" data-for="cmd-Q8">copy</button></div><pre class="cmd" id="cmd-Q8">cd P2_basket_analysis/detector_db
+../.venv/bin/python p2db.py question resolve Q8 --answer &quot;…&quot; [--tentative]</pre></div>
+<h2>Timeline</h2><ul class="feed"><li data-det="det4" data-type="status_change"><div class="date">2026-07-26</div><div><div><span class="chip t t-status">status</span> <span class="title">Out of the beam; leaky drift frame</span></div><div class="meta"><span class="faint">source: sps_beam_analysis/logbook/P2_EIC Beam Test July 2026 Log Book.md:366, 459</span></div></div></li><li data-det="det4" data-type="beam_test"><div class="date">2026-07-25</div><div><div><span class="chip t t-beam">beam test</span> <span class="title">SPS highstat_eff_1 at 450/700: 96 %</span></div><div class="meta"><span class="faint">source: sps_beam_analysis/chamber_history.py; cern-site notes/unlisted/2026-09-14-p2-saclay-chambers-feedback.html</span></div></div></li><li data-det="det4" data-type="beam_test"><div class="date">2026-07-24</div><div><div><span class="chip t t-beam">beam test</span> <span class="title">SPS P2_IN; connector 4 overcurrent, disconnected (3 of 4 connectors read)</span></div><div class="meta">📍 CERN SPS H4<br><span class="faint">source: sps_beam_analysis/logbook/P2_EIC Beam Test July 2026 Log Book.md:242-243</span></div></div></li><li data-det="det4" data-type="cosmic_dream"><div class="date">2026-07-20</div><div><div><span class="chip t t-bench">DREAM bench</span> <span class="title">Far slot, connectors 3-6, 8, 9, 10.4 h at 410/610: charging-up 74.7 -&gt; 92.3 %</span></div><div class="meta">runs <a href="../qa/det4_long2.html">det4_long2</a><br><span class="faint">source: cosmic_bench_analysis/p2_qa_config.py:899; data/Cosmic_Bench/Analysis/DET4_EFFICIENCY.md</span></div></div></li><li data-det="det4" data-type="qa"><div class="date">2026-07-20</div><div><div><span class="chip t t-qa">standard QA</span> <span class="title">Standard QA det4_long2: 88.3% live area at 410/610 V [ok]</span></div><div class="meta">no flags<br>runs <a href="../qa/det4_long2.html">det4_long2</a><br><a href="../qa/det4_long2.html">QA page</a><br><span class="faint">source: std_qa/qa_summary.json of det4_long2 (2026-11-29 15:31)</span></div></div></li><li data-det="det4" data-type="cosmic_dream"><div class="date">2026-07-16</div><div><div><span class="chip t t-bench">DREAM bench</span> <span class="title">Drift scan (mesh 450) and initial run 430/830 at P1: no muon response (open drift-foil contact suspected)</span></div><div class="meta">runs <code>det4_driftscan1</code>, <code>det4_initial1</code><br><span class="faint">source: cosmic_bench_analysis/p2_qa_config.py:597, 921; data/Cosmic_Bench/Analysis/DET4_EFFICIENCY.md sec. 4</span></div></div></li><li data-det="det4" data-type="cosmic_dream"><div class="date">2026-07-15</div><div><div><span class="chip t t-bench">DREAM bench</span> <span class="title">P1 long run 480/700: mesh current rises from 2.2 h, trip at 5.72 h; stale pedestals</span></div><div class="meta">runs <code>det4_long1</code><br><span class="faint">source: cosmic_bench_analysis/p2_qa_config.py:476-498</span></div></div></li><li data-det="det4" data-type="bulked"><div class="date">2026-07-09</div><div><div><span class="chip t t-prod">bulked</span> <span class="title">Bulked at Saclay (Alex+Enzo), 12 N/cm</span></div><div class="meta"><span style="color:var(--warn)">⚠ sources disagree: 8 or 9 Jul</span> (<a href="../questions.html#Q4">Q4</a>)<br><span class="faint">source: cern-site notes/unlisted/2026-09-15-p2-bulk-lab-rnd.html; run_config 7-20</span></div></div></li><li data-det="det4" data-type="status_change"><div class="date">2026-07~</div><div><div><span class="chip t t-status">status</span> <span class="title">Stored in a box at the cosmic bench after the SPS test</span></div><div class="meta">📍 Saclay cosmic bench room<br><span class="faint">source: Alexandra (29 Nov 2026)</span></div></div></li></ul>
+<p class="small muted">Plus 14 campaign events shared by all chambers on the <a href="../feed.html">activity page</a>.</p>
+<h2>Bespoke analyses and notes</h2><ul class="tight"><li class="muted">none linked</li></ul><script>document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',()=>{
+const t=document.getElementById(b.dataset.for).innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='copied';
+setTimeout(()=>b.textContent='copy',1200)});}));</script>
+<footer>Generated 2026-11-29 15:34 by <code>detector_db/p2db.py build-site</code> from the JSON database in
+P2_basket_analysis. Edit the database with the CLI (see detector_db/README.md), never this page.</footer>
+</div></body></html>

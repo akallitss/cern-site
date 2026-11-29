@@ -129,8 +129,8 @@ def scan() -> list[dict]:
         rel_root = p.relative_to(ROOT).as_posix()
         text = read_head(p)
         meta = parse_meta(text)
-        if meta.get("visibility", "").lower() == "redirect":
-            continue  # "moved" stub left at an old URL
+        if meta.get("visibility", "").lower() in {"redirect", "subpage"}:
+            continue  # "moved" stub left at an old URL, or a sub-page of a multi-page note (e.g. the detector database)
         # for fallback title/description/category, ignore inline scripts & styles (huge in Plotly/JSROOT exports)
         prose = SCRIPT_RE.sub(" ", text)
         subdir = p.parent.relative_to(NOTES_DIR).as_posix()

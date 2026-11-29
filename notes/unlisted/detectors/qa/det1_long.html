@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>QA det1_long</title>
+<meta name="description" content="standard QA of det1_long"><meta name="category" content="Detector R&amp;D">
+<meta name="keywords" content="p2,micromegas,detector database,qa,cosmic bench"><meta name="visibility" content="subpage">
+<meta name="date" content="2026-11-29"><meta name="updated" content="2026-11-29">
+<style>
+:root{--bg:#fbfaf7;--bg-elev:#fff;--fg:#1d1f24;--fg-muted:#5f6570;--fg-faint:#9aa0aa;--accent:#0b5cad;
+--accent-soft:#e6f0fb;--border:#e3e0d8;--code-bg:#f1efe9;--radius:10px;
+--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -8px rgba(0,0,0,.10);
+--ok:#1f7a3a;--ok-bg:#e3f3e7;--warn:#8a5a00;--warn-bg:#fbefd5;--bad:#a32020;--bad-bg:#f8e1e1;--grey-bg:#eceae4;
+--c-prod:#6b4fa0;--c-hv:#a85d00;--c-bench:#0b5cad;--c-qa:#1f7a3a;--c-beam:#b0306a;--c-bad:#a32020;--c-status:#5f6570;--c-ana:#00788a;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--bg-elev:#1c1f25;--fg:#e8e8e4;--fg-muted:#a5a9b1;--fg-faint:#6c717a;
+--accent:#6fb0ff;--accent-soft:#1b2a3f;--border:#2b2f37;--code-bg:#22262e;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px -8px rgba(0,0,0,.6);
+--ok:#7fd69a;--ok-bg:#183323;--warn:#f2c46b;--warn-bg:#3a2f14;--bad:#ff9a9a;--bad-bg:#3d1c1c;--grey-bg:#2a2d33;
+--c-prod:#b9a2ea;--c-hv:#f0a656;--c-bench:#6fb0ff;--c-qa:#7fd69a;--c-beam:#f08cb9;--c-bad:#ff9a9a;--c-status:#a5a9b1;--c-ana:#5fd0de}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--font)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+code{font-family:var(--mono);font-size:.9em;background:var(--code-bg);padding:.05em .35em;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-bottom:1px solid var(--border);
+padding-bottom:12px;margin-bottom:20px}
+header.top h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+header.top nav{display:flex;gap:14px;font-size:.95rem}
+header.top .crumb{color:var(--fg-muted);font-size:.9rem}
+h2{font-size:1.15rem;margin:28px 0 10px}h3{font-size:1rem;margin:18px 0 8px}
+.muted{color:var(--fg-muted)}.faint{color:var(--fg-faint)}.small{font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+.card h3{margin:0 0 2px;font-size:1.05rem}.card .sub{color:var(--fg-muted);font-size:.85rem;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.88rem}.kv dt{color:var(--fg-muted)}.kv dd{margin:0}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:.08em .55em;border-radius:999px;white-space:nowrap;
+border:1px solid transparent}
+.v-ok{color:var(--ok);background:var(--ok-bg)}.v-attention{color:var(--warn);background:var(--warn-bg)}
+.v-incomplete,.v-none{color:var(--fg-muted);background:var(--grey-bg)}.v-bad{color:var(--bad);background:var(--bad-bg)}
+.t{border-color:currentColor;background:transparent}
+.t-prod{color:var(--c-prod)}.t-hv{color:var(--c-hv)}.t-bench{color:var(--c-bench)}.t-qa{color:var(--c-qa)}
+.t-beam{color:var(--c-beam)}.t-bad{color:var(--c-bad)}.t-status{color:var(--c-status)}.t-ana{color:var(--c-ana)}
+.big{font-size:1.6rem;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 4px}.stats div{min-width:110px}
+.stats .lab{color:var(--fg-muted);font-size:.8rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-elev)}
+th,td{border-bottom:1px solid var(--border);padding:.42em .6em;text-align:left;vertical-align:top}
+th{color:var(--fg-muted);font-weight:600;font-size:.82rem;background:var(--bg-elev);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--border)}
+.feed .date{color:var(--fg-muted);font-variant-numeric:tabular-nums;font-size:.88rem;white-space:nowrap}
+.feed .title{font-weight:550}.feed .meta{font-size:.82rem;color:var(--fg-muted);margin-top:2px}
+.feed .det{font-weight:650;margin-right:6px}
+.month{margin:22px 0 2px;font-size:.8rem;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.06em}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.filters button{font:inherit;font-size:.8rem;padding:.15em .7em;border-radius:999px;border:1px solid var(--border);
+background:var(--bg-elev);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed=false]{opacity:.45}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.figs figure{margin:0}.figs figcaption{font-size:.8rem;color:var(--fg-muted);margin-top:4px}
+.figs img{border:1px solid var(--border);border-radius:6px;background:#fff}
+.warnbox{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:.9rem}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:.9rem}
+ul.tight{margin:4px 0;padding-left:20px}ul.tight li{margin:2px 0}
+pre.cmd{font-family:var(--mono);font-size:.8rem;background:var(--code-bg);padding:6px 8px;border-radius:6px;
+white-space:pre-wrap;margin:6px 0 0;position:relative}
+button.copy{font:inherit;font-size:.75rem;margin-left:8px;padding:.05em .6em;border-radius:6px;border:1px solid var(--border);
+background:var(--bg-elev);color:var(--fg);cursor:pointer}
+.lvl-ok{color:var(--ok)}.lvl-watch{color:var(--warn)}.lvl-attention{color:var(--bad);font-weight:650}
+footer{margin-top:40px;font-size:.8rem;color:var(--fg-faint);border-top:1px solid var(--border);padding-top:10px}
+@media (max-width:600px){.feed li{grid-template-columns:1fr}.big{font-size:1.35rem}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>QA det1_long</h1><nav><a href="../index.html">Chambers</a><a href="../feed.html">Activity</a><a href="../bench.html">DREAM bench</a><a href="../vmm.html">VMM stand</a><a href="../questions.html">Open questions</a></nav><span class="crumb"><a href="../index.html">chambers</a> / <a href="../det/det1.html">det1</a> / det1_long</span></header>
+<p class="muted">det1 · P2_1 · run <code>p2_det1_long_run_6-30-26</code> / <code>efficiency_long_run_p2_det1</code>
+· made 2026-11-29 15:31 with code 66aedb2 (dirty) <span class="chip v-attention">attention</span></p>
+<div class="stats card"><div><div class="big">54.0 %</div><div class="lab">live-area efficiency (within 20.0 mm)</div></div>
+<div><div class="big">–</div><div class="lab">after accidentals (–)</div></div>
+<div><div class="big">64.5 %</div><div class="lab">any pad fired</div></div>
+<div><div class="big">1152</div><div class="lab">pads in the denominator (0 of 1152 read-out pads excluded; connectors read [1, 2, 3, 4, 5, 6, 7, 8, 9])</div></div>
+<div><div class="big">79777</div><div class="lab">tracks in the live area</div></div></div>
+<h2>Flags</h2><ul class="tight"><li>live-area efficiency: 0.54 worse than every reference chamber (worst 0.874, median 0.9085)</li><li>any pad fired: 0.645 worse than every reference chamber (worst 0.907, median 0.9465)</li><li>validation FLAGs: 3 worse than every reference chamber (worst 2, median 1)</li></ul><p class="small muted">Provisional thresholds: {&quot;source&quot;: &quot;/local/home/ak271430/Documents/PostDocSaclay/P2_basket_analysis/detector_db/acceptance.json&quot;, &quot;refs&quot;: [&quot;det1_long5&quot;, &quot;det2_long_repos&quot;, &quot;det4_long2&quot;, &quot;det5_long1&quot;]}</p>
+<div class="warnbox">Not available for this run: <ul class="tight"><li>34_clustering_matching (accidental subtraction, pointing)</li></ul></div>
+<h2>Against the chambers measured so far</h2><div class="tbl"><table><thead><tr><th>quantity</th><th class="num">this run</th><th class="num">reference median</th><th class="num">worst reference</th><th>level</th></tr></thead><tbody><tr><td>live-area efficiency</td><td class="num">0.54</td><td class="num">0.9085</td><td class="num">0.874</td><td class="lvl-attention">✗ attention</td></tr><tr><td>any pad fired</td><td class="num">0.645</td><td class="num">0.9465</td><td class="num">0.907</td><td class="lvl-attention">✗ attention</td></tr><tr><td>defective read-out pads (census, bench included)</td><td class="num">0.1109</td><td class="num">0.06885</td><td class="num">0.1328</td><td class="lvl-watch">◐ watch</td></tr><tr><td>defective pads not on the bench</td><td class="num">0</td><td class="num">0.01562</td><td class="num">0.02441</td><td class="lvl-ok">✓ ok</td></tr><tr><td>sparks per hour</td><td class="num">4.1</td><td class="num">3.4</td><td class="num">35.2</td><td class="lvl-ok">✓ ok</td></tr><tr><td>pedestal RMS median [ADC]</td><td class="num">5.7</td><td class="num">5.645</td><td class="num">5.67</td><td class="lvl-ok">✓ ok</td></tr><tr><td>validation FLAGs</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="lvl-attention">✗ attention</td></tr></tbody></table></div><p class="small muted">References: det1_long5, det2_long_repos, det4_long2, det5_long1. ok: at least as good as the reference median; watch: between the median and the worst reference; attention: worse than every reference chamber (each comparison with a small tolerance, TOLERANCE). References = the latest long run of each chamber measured so far (mixed settings profiles: historical and std-v1).</p>
+<h2>Figures</h2><div class="figs"><figure><a href="../qa/det1_long/census.jpg"><img src="../qa/det1_long/census.jpg" alt="census" loading="lazy"></a><figcaption>census</figcaption></figure><figure><a href="../qa/det1_long/efficiency_map.jpg"><img src="../qa/det1_long/efficiency_map.jpg" alt="efficiency_map" loading="lazy"></a><figcaption>efficiency map</figcaption></figure><figure><a href="../qa/det1_long/efficiency_pads.jpg"><img src="../qa/det1_long/efficiency_pads.jpg" alt="efficiency_pads" loading="lazy"></a><figcaption>efficiency pads</figcaption></figure><figure><a href="../qa/det1_long/efficiency_vs_time.jpg"><img src="../qa/det1_long/efficiency_vs_time.jpg" alt="efficiency_vs_time" loading="lazy"></a><figcaption>efficiency vs time</figcaption></figure><figure><a href="../qa/det1_long/hitmap.jpg"><img src="../qa/det1_long/hitmap.jpg" alt="hitmap" loading="lazy"></a><figcaption>hitmap</figcaption></figure><figure><a href="../qa/det1_long/map_validation_0.jpg"><img src="../qa/det1_long/map_validation_0.jpg" alt="map_validation_0" loading="lazy"></a><figcaption>map validation 0</figcaption></figure><figure><a href="../qa/det1_long/map_validation_1.jpg"><img src="../qa/det1_long/map_validation_1.jpg" alt="map_validation_1" loading="lazy"></a><figcaption>map validation 1</figcaption></figure><figure><a href="../qa/det1_long/map_validation_2.jpg"><img src="../qa/det1_long/map_validation_2.jpg" alt="map_validation_2" loading="lazy"></a><figcaption>map validation 2</figcaption></figure><figure><a href="../qa/det1_long/timing_map.jpg"><img src="../qa/det1_long/timing_map.jpg" alt="timing_map" loading="lazy"></a><figcaption>timing map</figcaption></figure><figure><a href="../qa/det1_long/sparks.jpg"><img src="../qa/det1_long/sparks.jpg" alt="sparks" loading="lazy"></a><figcaption>sparks</figcaption></figure><figure><a href="../qa/det1_long/pedestal.jpg"><img src="../qa/det1_long/pedestal.jpg" alt="pedestal" loading="lazy"></a><figcaption>pedestal</figcaption></figure><figure><a href="../qa/det1_long/validation.jpg"><img src="../qa/det1_long/validation.jpg" alt="validation" loading="lazy"></a><figcaption>validation</figcaption></figure></div>
+<h2>Read-out defects (std_census, no hand config)</h2>
+<p class="small">Classes {&quot;ok&quot;: 1034, &quot;silent&quot;: 113, &quot;ok_no_tracks&quot;: 104, &quot;dead_low_rate&quot;: 15, &quot;dead_noisy&quot;: 7, &quot;shorted&quot;: 4, &quot;weak&quot;: 3}. Proposed: 1 dead connectors, 7 dead channels,
+2 shorted groups, order overrides {&quot;3,top&quot;: &quot;linear&quot;}, hot pads [].
+Census alignment: z 244.0 mm, scale 0.99965, trimmed rms 4.96456 mm.</p>
+<h3>Cabling</h3><ul class="tight"><li>FEU 3 conn 6 = c3_top: order_linear → <b>open</b></li></ul>
+<h3>Shorted groups</h3><ul class="tight"><li><code>4:203 4:205</code> → <b>chamber</b></li><li><code>4:448 4:450</code> → <b>chamber</b></li></ul>
+<h3>Defective channels and their attribution</h3>
+<p class="small muted">bench = the same FEU channel is bad on another chamber; chamber = the same pad is bad through different electronics;
+open = only seen on this chamber through this electronics so far.</p>
+<div class="tbl" style="max-height:420px"><table><thead><tr><th class="num">FEU</th><th class="num">channel</th><th class="num">pad</th><th>class</th><th>attribution</th></tr></thead><tbody></tbody></table></div>
+<h2>Operating point</h2><div class="tbl"><table><tbody><tr><td class="muted">gas</td><td>Ar/Iso 95/5</td></tr><tr><td class="muted">start_time</td><td>2026-06-30 19:24:26</td></tr><tr><td class="muted">description</td><td>Bulked at 11-6-26  with footprint on the mesh from the frame gluing</td></tr><tr><td class="muted">bulked_from</td><td>Alex+Arnaud</td></tr><tr><td class="muted">slot_z_nominal</td><td>232</td></tr><tr><td class="muted">mesh_V</td><td>420</td></tr><tr><td class="muted">drift_V</td><td>600</td></tr><tr><td class="muted">run_time_min</td><td>1440</td></tr><tr><td class="muted">drift_field_V_per_cm_nominal_gap</td><td>450.0</td></tr></tbody></table></div>
+<h2>Settings that made these numbers</h2><div class="tbl"><table><tbody><tr><td class="muted">profile</td><td>historical</td></tr><tr><td class="muted">alignment_fit</td><td>plain least squares</td></tr><tr><td class="muted">plane_z_mm</td><td>232.0</td></tr><tr><td class="muted">match_r_mm</td><td>20.0</td></tr><tr><td class="muted">active_r_mm</td><td>8.4</td></tr><tr><td class="muted">dead_guard_mm</td><td>0.0</td></tr><tr><td class="muted">edge_guard_mm</td><td>None</td></tr><tr><td class="muted">cluster_link_mm</td><td>20.0</td></tr><tr><td class="muted">drift_gap_mm_assumed</td><td>4.0</td></tr><tr><td class="muted">mask_gerber</td><td>P2_BASKET-Mask_M2_V1.gbr</td></tr><tr><td class="muted">pillar_lattice</td><td>NOT measured -- pillar overlays use the Gerber</td></tr><tr><td class="muted">t_window_h</td><td>[null, null]</td></tr><tr><td class="muted">min_amp</td><td>0.0</td></tr><tr><td class="muted">hot_pad_ratio</td><td>5.0</td></tr><tr><td class="muted">dead_connectors</td><td>[10]</td></tr><tr><td class="muted">n_dead_channels</td><td>0</td></tr><tr><td class="muted">n_shorted_channels</td><td>0</td></tr><tr><td class="muted">strategy_overrides</td><td>{}</td></tr><tr><td class="muted">m3_cut</td><td>{&quot;chi2&quot;: 5.0, &quot;min_nclus&quot;: 3}</td></tr><tr><td class="muted">spark_channel</td><td>1:0</td></tr><tr><td class="muted">burst_npads</td><td>20</td></tr></tbody></table></div>
+<h2>Other standard numbers</h2><div class="tbl"><table><tbody><tr><td class="muted">efficiency</td><td>{&quot;source&quot;: &quot;/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/06_efficiency/efficiency_summary_without_connector_10_spark_vetoed.txt&quot;, &quot;match_r_mm&quot;: 20.0, &quot;eff_within&quot;: 0.54, &quot;eff_any_pad&quot;: 0.645, &quot;rays_total&quot;: 119687, &quot;rays_active&quot;: 79777, &quot;fired_not_reco&quot;: 0.106, &quot;no_hit&quot;: 0.355, &quot;rotation_deg&quot;: 88.85, &quot;scale&quot;: 0.937, &quot;fit_rmse_mm&quot;: 64.2, &quot;median_residual_mm&quot;: 11.7, &quot;eff_vs_time_range&quot;: [6.5, 80.9]}</td></tr><tr><td class="muted">validation</td><td>{&quot;source&quot;: &quot;/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/12_validation/validation_summary_without_connector_10_spark_vetoed.txt&quot;, &quot;n_flags&quot;: 3, &quot;n_tests&quot;: 7, &quot;core_sigma_mm&quot;: [10.2, 10.7], &quot;flags&quot;: [&quot;R-cut plateau&quot;, &quot;mapping vs dead&quot;]}</td></tr><tr><td class="muted">sparks</td><td>{&quot;source&quot;: &quot;/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/07_hv_spark_qa/spark_qa_summary_without_connector_10.txt&quot;, &quot;run_h&quot;: 14.05, &quot;n&quot;: 58, &quot;per_h&quot;: 4.1, &quot;vetoed_fraction&quot;: 0.0209, &quot;peak_imon_uA&quot;: 9.9}</td></tr><tr><td class="muted">pedestal</td><td>{&quot;source&quot;: &quot;/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/09_pedestal_qa/pedestal_qa_summary_without_connector_10.txt&quot;, &quot;rms_median&quot;: 5.7, &quot;rms_p90&quot;: 6.03, &quot;rms_max&quot;: 12.46, &quot;threshold_median&quot;: 28.5, &quot;n_noisy&quot;: 3, &quot;n_inflated&quot;: 7}</td></tr><tr><td class="muted">occupancy</td><td>{&quot;source&quot;: &quot;/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/05_detector_deep_qa/deep_qa_summary_without_connector_10_spark_vetoed.txt&quot;, &quot;hits_per_event&quot;: 2.47, &quot;frac_gt10_pads&quot;: 0.0121, &quot;dropouts&quot;: true}</td></tr><tr><td class="muted">pointing_sigma_mm</td><td>None</td></tr></tbody></table></div>
+<h2>Sources</h2><ul class="tight small"><li><code>/media/ak271430/LaCie/Extras/Physics/Post-Doc-Saclay/data/Cosmic_Bench/p2_det1_long_run_6-30-26/run_config.json</code></li><li><code>/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/06_efficiency/efficiency_summary_without_connector_10_spark_vetoed.txt</code></li><li><code>/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/12_validation/validation_summary_without_connector_10_spark_vetoed.txt</code></li><li><code>/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/07_hv_spark_qa/spark_qa_summary_without_connector_10.txt</code></li><li><code>/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/09_pedestal_qa/pedestal_qa_summary_without_connector_10.txt</code></li><li><code>/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/05_detector_deep_qa/deep_qa_summary_without_connector_10_spark_vetoed.txt</code></li><li><code>/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/std_census/summary.json</code></li><li><code>/local/home/ak271430/Documents/PostDocSaclay/data/Cosmic_Bench/Analysis/det1/p2_det1_long_run_6-30-26/efficiency_long_run_p2_det1/std_census/attribution.json</code></li><li><code>/local/home/ak271430/Documents/PostDocSaclay/P2_basket_analysis/detector_db/acceptance.json</code></li></ul>
+<footer>Generated 2026-11-29 15:34 by <code>detector_db/p2db.py build-site</code> from the JSON database in
+P2_basket_analysis. Edit the database with the CLI (see detector_db/README.md), never this page.</footer>
+</div></body></html>
