@@ -4,7 +4,7 @@
   "notes": [
     {
       "title": "P2 with the VMM: what efficiency to expect, and what would raise it",
-      "description": "det2 loses 13.8 % of the muons on the VMM stand, but 11 of those points are the chamber's own pulse-height spectrum read at the VMM threshold. Drift gap, small-pillar layout, gain and the VMM settings, each measured or modelled: about 90 % with what we have, 94–96 % with a new board.",
+      "description": "det2 loses 13.8 % of the muons on the VMM stand; most of it is the chamber's own pulse-height spectrum read at the VMM threshold. With the mesh at its limit and the thresholds at the noise baseline: about 88 % with read-out fixes, about 94–95 % with a new board (0.5 mm pillars on the 4.11 mm pattern that held, 6 mm drift gap).",
       "category": "Analysis",
       "tags": [
         "P2",
@@ -22,8 +22,8 @@
       "unlisted": false,
       "path": "2026-11-29-p2-with-the-vmm-what-efficiency-to-expect-and-what-would-raise-it.html",
       "url": "/notes/2026-11-29-p2-with-the-vmm-what-efficiency-to-expect-and-what-would-raise-it.html",
-      "size": 118463,
-      "size_h": "115.7 kB"
+      "size": 119058,
+      "size_h": "116.3 kB"
     },
     {
       "title": "A more open mesh does not lower the P2 photon background",
