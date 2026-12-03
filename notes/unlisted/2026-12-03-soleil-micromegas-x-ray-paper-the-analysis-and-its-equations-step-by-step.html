@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ===== hub metadata (read by scripts/build_hub.py) ===================== -->
+<title>SOLEIL Micromegas X-ray paper: the analysis and its equations, step by step</title>
+<meta name="description" content="Textbook walk-through of Gailliard et al. (SOLEIL hard X-rays in Micromegas, P2): measurement chain, every equation derived and explained, combination and Paule-Mandel beam term, fitting models, with worked numbers and the review findings">
+<meta name="category" content="Talks &amp; Papers">
+<meta name="keywords" content="P2,Micromegas,X-ray,SOLEIL,Geant4,statistics,review">
+<meta name="date" content="2026-12-03">
+<meta name="updated" content="2026-12-03">
+<meta name="visibility" content="unlisted">
+<!-- ======================================================================= -->
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* note-local styles */
+  .eq { display:block; margin:1em 0; padding:.7em 1em; background:var(--code-bg); border-radius:var(--radius);
+        font-family: "STIX Two Math","Cambria Math","Latin Modern Math",serif; font-size:1.05em; overflow-x:auto; line-height:2.2; }
+  .eq .num { float:right; color:var(--fg-muted); font-family:var(--mono); font-size:.85em; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .2em; line-height:1.3; }
+  .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 .25em; }
+  .frac > span:last-child { padding:0 .25em; }
+  .toc ol { columns: 2; column-gap: 2em; }
+  @media (max-width: 640px) { .toc ol { columns: 1; } }
+  .chapter { margin-top: 2.4em; }
+  svg text { font-family: var(--mono); font-size: 11px; fill: currentColor; }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../">Alexandra Kallitsopoulou</a>
+  <nav class="nav"><a href="../../">Home</a><a href="../../notes/">Notes</a></nav>
+</div></header>
+
+<main class="wrap">
+  <article>
+    <header class="note-header">
+      <h1>SOLEIL Micromegas X-ray paper: the analysis and its equations, step by step</h1>
+      <p class="muted">Textbook walk-through of Gailliard et al. (SOLEIL hard X-rays in Micromegas, P2): measurement chain, every equation derived and explained, combination and Paule-Mandel beam term, fitting models, with worked numbers and the review findings</p>
+      <div class="meta-row">
+        <span class="pill">Talks &amp; Papers</span>
+        <time datetime="2026-12-03">2026-12-03</time>
+        <span class="faint">P2,Micromegas,X-ray,SOLEIL,Geant4,statistics,review</span>
+      </div>
+    </header>
+
+    <div class="note-body">
+
+<div class="callout warn">
+  <p><strong>Source.</strong> This page works through the manuscript <em>“Measurement and Simulation of Photon-Induced
+  background in Micromegas Detectors for P2 experiment”</em> (M. Gailliard, M. Boonekamp, L. Chevalier,
+  I. Mandjavidze, B. Rapp, M. Vandenbroucke, IRFU/CEA Saclay), submitted to NIM A and under revision (Dec. 2026).
+  It is unpublished work by colleagues: this page is unlisted, for my own study of the method. Equation
+  numbers follow the manuscript. Comments marked <span class="pill">review</span> are from my own check of
+  the paper, not the authors’ text.</p>
+</div>
+
+<nav class="toc">
+<h2>Contents</h2>
+<ol>
+  <li><a href="#q">The question and the observable</a></li>
+  <li><a href="#setup">The set-up</a></li>
+  <li><a href="#chain">The measurement chain: Eqs. 1–4</a></li>
+  <li><a href="#sim">What the simulation provides</a></li>
+  <li><a href="#mmrate">From DREAM samples to a Micromegas rate</a></li>
+  <li><a href="#pileup">Pile-up: is one photon per event safe?</a></li>
+  <li><a href="#combine">Combining runs: weighted mean and χ² scaling</a></li>
+  <li><a href="#ssd">Reference detectors: peak models and yields</a></li>
+  <li><a href="#validate">Testing transmission and efficiency with ratios</a></li>
+  <li><a href="#appA">Appendix A: the combined probability (A.1–A.4)</a></li>
+  <li><a href="#pm">Beam fluctuations: Paule–Mandel (A.5–A.6)</a></li>
+  <li><a href="#drift">Drift-gap thickness systematic</a></li>
+  <li><a href="#results">Results and how to read them</a></li>
+  <li><a href="#review">What the review check found</a></li>
+  <li><a href="#symbols">Symbol sheet</a></li>
+</ol>
+</nav>
+
+<!-- ================================================================== -->
+<section class="chapter" id="q">
+<h2>1. The question and the observable</h2>
+
+<p><strong>Physics motivation.</strong> P2 (MESA, Mainz) measures the parity-violating asymmetry in elastic e–p
+scattering with a 155 MeV polarised beam on liquid hydrogen. The backward-angle measurement uses three Micromegas
+planes as a tracker. Electromagnetic interactions of the beam in the target produce X-rays, and even behind the lead
+shielding about <strong>45 GHz</strong> of photons reach the first plane, against a <strong>140 MHz</strong> signal rate.</p>
+
+<p>A photon only matters if it <em>interacts</em> in the detector and sends an electron into the gas. So the key
+number is the <strong>interaction probability</strong> per incident photon, <em>P</em>(E). The requirement quoted in
+the abstract is <em>P</em> &lt; 0.2 %: 45 GHz × 0.2 % ≈ 90 MHz of background hits, still below the 140 MHz signal.</p>
+
+<p><strong>The observable.</strong> For Micromegas <em>i</em>,</p>
+<div class="eq">P<sub>MM<sub>i</sub></sub> = <span class="frac"><span>f<sub>MM<sub>i</sub></sub></span><span>f<sub>tot<sub>i</sub></sub></span></span>
+  &nbsp; = &nbsp;<span class="frac"><span>rate measured by the Micromegas</span><span>photon rate arriving at its surface</span></span></div>
+
+<p>The numerator is counted directly. The denominator cannot be: nothing sits at the Micromegas surface to count the
+beam. It is reconstructed from a solid-state reference detector (HPGe or SDD) placed further downstream, corrected for
+everything between the two (air, other detectors) and for the reference detector’s own efficiency. That
+reconstruction is the whole analysis.</p>
+
+<p><strong>What counts as an “interaction”</strong> (simulation definition, Sect. 2.2): the photon produces at least
+one electron with energy above the mean ionisation energy of the gas (W ≈ 26 eV for Ar/iC<sub>4</sub>H<sub>10</sub>
+95/5), and that electron <em>reaches the drift gap</em>. The electron can be produced anywhere (drift electrode, gas,
+mesh, PCB), so this is not just “absorption in the gas”.</p>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="setup">
+<h2>2. The set-up</h2>
+
+<figure>
+<svg viewBox="0 0 760 170" width="100%" role="img" aria-label="Beam line layout">
+  <line x1="20" y1="80" x2="740" y2="80" stroke="currentColor" stroke-dasharray="4 3"/>
+  <text x="22" y="70">beam exit window</text>
+  <rect x="18" y="60" width="4" height="40" fill="currentColor"/>
+  <rect x="190" y="50" width="10" height="60" fill="#4a7fc1"/><text x="180" y="42">MM1</text>
+  <rect x="262" y="50" width="10" height="60" fill="#4a7fc1"/><text x="252" y="42">MM2</text>
+  <rect x="292" y="50" width="10" height="60" fill="#d9822b"/><text x="285" y="42">MM3</text>
+  <rect x="560" y="62" width="26" height="36" fill="#2e9e5b"/><text x="548" y="54">HPGe (alt.)</text>
+  <rect x="690" y="66" width="20" height="28" fill="#8a5cc2"/><text x="690" y="58">SDD</text>
+  <text x="90" y="128">35.5 cm</text><line x1="22" y1="118" x2="190" y2="118" stroke="currentColor"/>
+  <text x="212" y="128">13.5</text><line x1="200" y1="118" x2="262" y2="118" stroke="currentColor"/>
+  <text x="272" y="146">5.5</text>
+  <text x="400" y="128">102.5 cm to HPGe</text><line x1="302" y1="118" x2="560" y2="118" stroke="currentColor"/>
+  <text x="430" y="160">129.5 cm to SDD (on axis, alternating with HPGe)</text>
+  <line x1="302" y1="150" x2="700" y2="150" stroke="currentColor"/>
+</svg>
+<figcaption>Fig. 1 of the paper, redrawn. Blue: mylar drift electrode (MM1, MM2). Orange: mesh drift electrode
+(MM3). HPGe and SDD take turns on the beam axis.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Beam:</strong> SOLEIL Metrology beamline, monochromatic 15, 20, 30, 40 keV (spread &lt; 1 keV) and a
+  “white” beam with mean ≈ 100 keV (≈ 10 keV half width).</li>
+  <li><strong>Micromegas:</strong> three 10 × 10 cm² prototypes, Ar/iC<sub>4</sub>H<sub>10</sub> 95/5, stainless
+  mesh as amplification electrode (pitch 68 µm, wire radius 9 µm). Drift electrode: 10 µm aluminised mylar for
+  MM1/MM2, an 18 µm mesh identical to the amplification mesh for MM3. Nominal drift gap 3.25 mm.</li>
+  <li><strong>Readout:</strong> DREAM chips (CLAS12) on an FEU card, self-trigger. One event = 32 samples × 48 ns =
+  1536 ns. Only the upper chip (pads 14–63) was read. The beam hits pad 18; the rate uses pad 18 plus neighbours
+  17, 19, 27, 28, 29.</li>
+  <li><strong>References:</strong> coaxial HPGe (Mirion/Canberra, 70 mm × 70 mm, 77 K) and a KETEK SDD.</li>
+  <li><strong>Two configurations:</strong> <em>In</em> = Micromegas in the beam in front of the reference;
+  <em>Out</em> = Micromegas removed, so the reference sees the beam through air only.</li>
+</ul>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="chain">
+<h2>3. The measurement chain: Eqs. 1–4</h2>
+
+<p>Write <em>f</em><sub>0</sub> for the photon rate leaving the beam window and use the transmissions
+(probability that a photon crosses a stretch of material without interacting):</p>
+<ul>
+  <li>Tr(MM<sub>i</sub>): window → entrance of MM<sub>i</sub> (air, plus MM1 and MM2 for MM3);</li>
+  <li>Tr(MM<sub>i</sub> → D): entrance of MM<sub>i</sub> → entrance of reference detector D (MM<sub>i</sub> itself,
+  the downstream MMs, air);</li>
+  <li>Tr(D)<sub>Air</sub>: window → D through air only;</li>
+  <li>ε<sub>D</sub>: absolute efficiency of D (fraction of photons arriving that land in the counted peak).</li>
+</ul>
+
+<h3>3.1 In configuration</h3>
+<p>The photons that reach D have crossed MM<sub>i</sub> and everything after it, so the reference rate is</p>
+<div class="eq">f<sub>D</sub><sup>In</sup> = f<sub>tot<sub>i</sub></sub> · Tr(MM<sub>i</sub> → D) · ε<sub>D</sub></div>
+<p>Solving for the rate at MM<sub>i</sub>:</p>
+<div class="eq">f<sub>tot<sub>i</sub></sub> = <span class="frac"><span>f<sub>D</sub><sup>In</sup></span><span>ε<sub>D</sub> · Tr(MM<sub>i</sub> → D)</span></span><span class="num">(1)</span></div>
+
+<h3>3.2 Out configuration</h3>
+<p>With the Micromegas removed, f<sub>D</sub><sup>Out</sup> = f<sub>0</sub> · Tr(D)<sub>Air</sub> · ε<sub>D</sub>,
+and when the MMs are put back the rate at MM<sub>i</sub> is f<sub>tot<sub>i</sub></sub> = f<sub>0</sub> ·
+Tr(MM<sub>i</sub>). Eliminating f<sub>0</sub>:</p>
+<div class="eq">f<sub>tot<sub>i</sub></sub> = <span class="frac"><span>f<sub>D</sub><sup>Out</sup> · Tr(MM<sub>i</sub>)</span><span>ε<sub>D</sub> · Tr(D)<sub>Air</sub></span></span><span class="num">(2)</span></div>
+
+<h3>3.3 The interaction probabilities</h3>
+<p>Divide the Micromegas rate by Eq. 1 or Eq. 2:</p>
+<div class="eq">P<sub>MM<sub>i</sub></sub><sup>In</sup> = <span class="frac"><span>f<sub>MM<sub>i</sub></sub> · Tr(MM<sub>i</sub> → D) · ε<sub>D</sub></span><span>f<sub>D</sub><sup>In</sup></span></span><span class="num">(3)</span></div>
+<div class="eq">P<sub>MM<sub>i</sub></sub><sup>Out</sup> = <span class="frac"><span>f<sub>MM<sub>i</sub></sub> · Tr(D)<sub>Air</sub> · ε<sub>D</sub></span><span>f<sub>D</sub><sup>Out</sup> · Tr(MM<sub>i</sub>)</span></span><span class="num">(4)</span></div>
+
+<p><strong>Why measure both?</strong> The two routes use <em>different</em> simulated transmissions: In leans on the
+transmission through the Micromegas stack, Out only on air. If both give the same <em>P</em>, the material model of the
+detectors is confirmed. That is also why there are up to four estimates per energy and detector:
+{HPGe, SDD} × {In, Out}.</p>
+
+<p><strong>Assumptions built in:</strong></p>
+<ol>
+  <li>100 % geometrical acceptance: the whole beam spot is inside the selected pads and the reference crystal.</li>
+  <li>The beam rate f<sub>0</sub> is the <em>same</em> when the MM and the reference are counted. The runs were in
+  fact sequential (see <a href="#review">§14</a>), so beam drift between them enters directly.</li>
+  <li>Transmissions and efficiencies come from Geant4 and are taken as independent of the physics list (&lt; 1 % above
+  10 keV, per the authors).</li>
+</ol>
+
+<div class="callout">
+<p><strong>Worked sense check (40 keV, MM1, Out, HPGe).</strong> Table 1 gives f<sub>MM1</sub> = 60.39 Hz and Table 2
+f<sub>Ge</sub><sup>Out</sup> = 18 839 Hz. The raw ratio is 3.21 × 10⁻³. Eq. 4 multiplies this by
+ε<sub>Ge</sub>·Tr(Ge)<sub>Air</sub>/Tr(MM1), which brings it to the few-per-mille level of Fig. 9. Everything other than
+the two rates is a simulation number, so the measurement is really a <em>ratio of two count rates</em>.</p>
+</div>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="sim">
+<h2>4. What the simulation provides</h2>
+
+<p>Geant4 11.1.2 is used for three things:</p>
+<ol>
+  <li><strong>Transmissions</strong> Tr(·): full beam-line model (air, the three MMs, the reference detector).</li>
+  <li><strong>Reference efficiencies</strong> ε<sub>D</sub>(E) (Fig. 2). HPGe: photopeak <em>plus</em> escape peak,
+  matching how its data are integrated; plateau from ≈ 20 keV, slow decrease above 60 keV. SDD: photopeak only;
+  maximum at 9 keV, below 5 % at 40 keV (thin silicon becomes transparent).</li>
+  <li><strong>The prediction</strong> P<sub>sim</sub>(E): a pencil beam directly on one Micromegas, counting photons
+  that send ≥ 1 electron above 26 eV into the drift gap (Fig. 3).</li>
+</ol>
+
+<h3>4.1 Physics lists</h3>
+<table>
+<thead><tr><th>List</th><th>Photon processes</th><th>Electron multiple scattering</th></tr></thead>
+<tbody>
+<tr><td>EmStandard (opt0)</td><td>Livermore Rayleigh + photoelectric, Klein–Nishina Compton</td><td>Urban</td></tr>
+<tr><td>EmLivermore (baseline)</td><td>Livermore for all three</td><td>Goudsmit–Saunderson</td></tr>
+<tr><td>EmPenelope</td><td>Penelope</td><td>Goudsmit–Saunderson</td></tr>
+</tbody></table>
+<p>Production and tracking cut: 100 eV, with fluorescence and Auger on. Below ≈ 20 keV the photoelectric cross-section
+of argon dominates and electrons are made in the gas itself. At higher energy the gas becomes transparent and the
+electrons come mainly from the electrodes (Fig. D.4), so electron transport (escape from metal into gas) becomes the
+model-sensitive part.</p>
+
+<h3>4.2 The drift-gap-only rule</h3>
+<p>Electrons that reach <em>only</em> the amplification gap are not counted. The paper’s argument is that “an EM
+shower does not have time to form” before the readout.</p>
+<div class="callout warn"><p><span class="pill">review</span> The limiting factor is distance, not time. The charge
+from an electron entering the 128 µm amplification gap is a Townsend avalanche, G(x) = e<sup>αx</sup>, with x the
+distance still to travel to the anode. An electron leaving the underside of the mesh starts where drift electrons
+start, so it gets the full gain. Rough scale: an 8 keV conversion in the drift gap gives 8000/26 ≈ 300 primary
+electrons, so at G = 5 × 10³–10⁴ that is 1.5–3 × 10⁶ e ≈ <strong>250–500 fC</strong>. A few-keV electron crossing
+part of the amplification gap leaves only a few primaries, about <strong>1–10 fC</strong>. That is 1–2 orders of
+magnitude smaller but comparable to a typical threshold, so the efficiency for these events depends on HV and
+threshold. Fig. D.4 shows this population equals the drift population above ≈ 25 keV. Counting it fully would double
+the prediction, which the data do not show, so in these conditions its effective efficiency must be small.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="mmrate">
+<h2>5. From DREAM samples to a Micromegas rate</h2>
+<ol>
+  <li><strong>Pedestal run</strong> (beam off, same conditions). For each channel, take the median over the 32
+  samples and average over events. This gives the channel baseline, which differs strip to strip and chip to chip
+  (Fig. B.1).</li>
+  <li><strong>Common-mode correction.</strong> Per event and per sample, subtract the median over all strips (the
+  common noise) and the channel baseline. Applied to pedestal data, this leaves a Gaussian at 0 ADC with an RMS of a
+  few ADC (Fig. B.2: 4.8 and 4.6 ADC for strips 18 and 19).</li>
+  <li><strong>Zero suppression at 5σ</strong> of each channel’s noise.</li>
+  <li><strong>Cross-talk filter, “+1 max per event”:</strong> keep only the strip with the largest amplitude in each
+  event. This is justified by the one-photon-per-event argument of §6. Neighbouring strips otherwise show a
+  low-amplitude Gaussian bump that is mostly cross-talk (Fig. B.3).</li>
+  <li><strong>Count</strong> the events on pads {17, 18, 19, 27, 28, 29}, subtract the noise-trigger rate from the
+  pedestal run, and divide by the live time:</li>
+</ol>
+<div class="eq">f<sub>MM</sub> = <span class="frac"><span>N<sub>sel</sub> − N<sub>noise</sub></span><span>T<sub>live</sub></span></span>,
+ &nbsp;&nbsp; σ<sub>f</sub> = <span class="frac"><span>√N<sub>sel</sub></span><span>T<sub>live</sub></span></span> &nbsp; (Poisson; the 48 ns timing error is neglected)</div>
+<p>Example: MM1 at 30 keV, 2021 events in 70.6 s, gives 28.6 Hz.</p>
+<p><em>Rates_Time.pdf</em> (supplementary) also shows a “saturation cut” variant (stars), which removes saturated
+events and lowers the rates by ≈ 7–17 %. Table 1 uses the uncut rates.</p>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="pileup">
+<h2>6. Pile-up: is one photon per event safe?</h2>
+<p>Photon arrivals are Poisson with rate <em>f</em>. In a window τ = 1536 ns the mean is λ = fτ. Given that the
+event triggered (≥ 1 photon), the probability that it holds ≥ 2 is</p>
+<div class="eq">P(≥2 | ≥1) = <span class="frac"><span>1 − (1+λ)e<sup>−λ</sup></span><span>1 − e<sup>−λ</sup></span></span> ≈ <span class="frac"><span>λ</span><span>2</span></span> &nbsp; (λ ≪ 1)</div>
+<p><em>Derivation of the limit:</em> numerator ≈ 1 − (1+λ)(1−λ+λ²/2) = λ²/2; denominator ≈ λ; ratio ≈ λ/2.</p>
+<table>
+<thead><tr><th>Case</th><th>f</th><th>λ = fτ</th><th>P(≥2|≥1)</th></tr></thead>
+<tbody>
+<tr><td>30 keV MM1</td><td>28.6 Hz</td><td>4.39 × 10⁻⁵</td><td>2.2 × 10⁻⁵</td></tr>
+<tr><td>15 keV MM1 (highest)</td><td>≈ 3 kHz</td><td>4.6 × 10⁻³</td><td>2.3 × 10⁻³</td></tr>
+</tbody></table>
+<p>Counting one photon per event therefore underestimates the rate by at most ≈ 0.2–0.3 %, which is negligible. The
+paper says “more than 1”; the formula is for “at least two”.</p>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="combine">
+<h2>7. Combining runs: weighted mean and χ² scaling</h2>
+<p>Several runs <em>j</em> with rates f<sup>j</sup> ± σ<sub>j</sub> are combined with inverse-variance weights:</p>
+<div class="eq">μ̂ = Σ<sub>j</sub> w<sub>j</sub> f<sup>j</sup>, &nbsp; w<sub>j</sub> = <span class="frac"><span>1/σ<sub>j</sub>²</span><span>Σ<sub>i</sub> 1/σ<sub>i</sub>²</span></span>, &nbsp; Var(μ̂) = <span class="frac"><span>1</span><span>Σ<sub>j</sub> 1/σ<sub>j</sub>²</span></span><span class="num">(A.1)</span></div>
+<p>This is the minimum-variance unbiased combination if all runs measure the <em>same</em> true rate. The consistency
+test is the reduced chi-square of the deviations from the mean:</p>
+<div class="eq">χ²<sub>red</sub> = <span class="frac"><span>1</span><span>N<sub>runs</sub> − 1</span></span> Σ<sub>j</sub> <span class="frac"><span>(f<sup>j</sup> − μ̂)²</span><span>σ<sub>j</sub>²</span></span></div>
+<p>If χ²<sub>red</sub> is large, the runs scatter more than Poisson statistics allow (here: the beam changed). The
+standard (PDG) fix is to inflate the error: σ<sub>μ̂</sub> → σ<sub>μ̂</sub>·√χ²<sub>red</sub>, applied when
+χ²<sub>red</sub> &gt; 2 in this paper.</p>
+
+<div class="callout"><p><strong>Worked example: 40 keV, MM1</strong> (Table 1: 56.98 ± 1.28, 81.39 ± 1.81,
+54.06 ± 1.21 Hz).</p>
+<ul>
+  <li>weights ∝ 1/σ²: 0.610, 0.305, 0.683 → μ̂ = 60.39 Hz, σ = 0.79 Hz;</li>
+  <li>χ²<sub>red</sub> = 84.5 (the 81 Hz run is ~13σ away);</li>
+  <li>σ·√χ²<sub>red</sub> = 0.79 × 9.19 = <strong>7.27 Hz</strong>, exactly the table value.</li>
+</ul>
+<p>Similarly, 20 keV MM2 (6.36 ± 0.15, 6.12 ± 0.14) gives 6.23 ± 0.10 with χ²<sub>red</sub> = 1.4 &lt; 2, so no
+inflation.</p></div>
+
+<div class="callout warn"><p><span class="pill">review</span> The manuscript prints the χ² as
+Σ(f<sup>j</sup>/σ<sup>k</sup>)² (no mean subtracted; mismatched indices), and says the error is “multiplied by the
+χ² value”. The tables were really made with the formula above and the √χ² scaling. Only the text is wrong.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="ssd">
+<h2>8. Reference detectors: peak models and yields</h2>
+<p>Below the Ge K-edge region, an HPGe spectrum of a mono-energetic line has a <strong>photopeak</strong> and an
+<strong>escape peak</strong> ≈ 10 keV lower (Ge Kα 9.88 keV, Kβ 11.04 keV fluorescence leaving the crystal). The HPGe
+rate counts both, consistently with its simulated efficiency. Silicon has a much lower fluorescence yield, so for the
+SDD the escape peak is ignored and only a Gaussian photopeak on a constant background is fitted.</p>
+
+<h3>8.1 Hypermet (HPGe, 15–30 keV)</h3>
+<div class="eq">f<sub>Hyp</sub>(x) = H<sub>G</sub> exp[−(x−μ)²/2σ²]
+ + <span class="frac"><span>r<sub>S</sub>H<sub>G</sub></span><span>2</span></span> erfc[(x−μ)/σ√2]
+ + <span class="frac"><span>r<sub>D</sub>H<sub>G</sub></span><span>2</span></span> exp[(x−μ)/β] · erfc[(x−μ)/σ√2 + σ/β√2]<span class="num">(C.1)</span></div>
+<ul>
+  <li><em>G</em>: Gaussian core (full charge collection, resolution σ).</li>
+  <li><em>S</em>: step (“shelf”) from partial deposits such as Compton. It never converged and Compton in Ge is
+  negligible below 40 keV, so r<sub>S</sub> = 0 in all fits.</li>
+  <li><em>D</em>: low-energy exponential tail (incomplete charge collection, ICC), slope 1/β, convolved with the
+  Gaussian. The erfc is the closed form of that convolution.</li>
+</ul>
+
+<h3>8.2 Gauss + LET + HET (HPGe, 40 keV main peak)</h3>
+<div class="eq">f<sub>GLH</sub> = H<sub>G</sub>e<sup>−(x−μ)²/2σ²</sup> + LET(x) + HET(x),&nbsp;
+LET = <span class="frac"><span>T<sub>1</sub>A</span><span>2</span></span> e<sup>(x−μ)τ<sub>1</sub> + σ²τ<sub>1</sub>²/2</sup> erfc[<span class="frac"><span>x−μ</span><span>σ√2</span></span> + <span class="frac"><span>στ<sub>1</sub></span><span>√2</span></span>],&nbsp;
+HET(x) = LET(2μ−x; T<sub>2</sub>, τ<sub>2</sub>)<span class="num">(C.2)</span></div>
+<p>A = H<sub>G</sub>σ√(2π) is the Gaussian area. The high-energy tail is the low-energy one mirrored about μ.</p>
+
+<h3>8.3 Skewed Gaussian (100 keV white beam)</h3>
+<div class="eq">f<sub>skew</sub> = H<sub>G</sub> exp[−(x−μ)²/2σ²] · (1 + erf[λ(x−μ)/σ√2])<span class="num">(C.3)</span></div>
+<p>λ sets the asymmetry (the broad, skewed beam spectrum).</p>
+
+<h3>8.4 From fit to rate</h3>
+<p>The fits often have a poor χ². The yield is therefore not the fitted area but the <strong>data integral minus the
+fitted (linear) background</strong>, over a window that contains ≥ 99.9 % of the model’s analytic integral (5σ on a
+Gaussian side, 7β on an exponential side), divided by live time. The model only defines the window and the
+background. A shelf seen at 15 keV SDD Out (beam artefact) is left unfitted.</p>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="validate">
+<h2>9. Testing transmission and efficiency with ratios</h2>
+<p>The trick is to form ratios in which the unknown beam rate cancels:</p>
+<ul>
+  <li><strong>In/Out, same detector</strong> (Fig. 7): f<sub>D</sub><sup>In</sup>/f<sub>D</sub><sup>Out</sup> =
+  Tr(MMs + air)/Tr(air), where ε<sub>D</sub> and f<sub>0</sub> cancel. This tests the material model of the Micromegas
+  stack. Agreement is good except ≈ 25 % at 15 keV (SDD) and ≈ 20 % at 20 keV (HPGe), where small layer-thickness
+  errors matter most.</li>
+  <li><strong>HPGe/SDD, same configuration</strong> (Fig. 8): ε<sub>Ge</sub>Tr<sub>Ge</sub>/ε<sub>SDD</sub>Tr<sub>SDD</sub>.
+  This tests the efficiency curves and the 29 cm of extra air. Agreement is better than 10 %.</li>
+  <li><strong>MM2/MM1</strong> (Fig. D.3): the expected ratio is Tr(MM2)/Tr(MM1), assuming identical detectors.</li>
+</ul>
+<div class="callout warn"><p><span class="pill">review</span> These ratios cancel the beam only if the two rates
+were recorded <em>at the same time</em>. The detectors were read in sequence, so slow beam drift enters every ratio
+unless the runs are paired in time (§14).</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="appA">
+<h2>10. Appendix A: the combined probability (A.1–A.4)</h2>
+
+<h3>10.1 One formula for all four reference configurations</h3>
+<p>Each reference run <em>r</em> (HPGe/SDD × In/Out) has N<sub>r</sub> counts in live time T<sub>r</sub>, so
+R<sub>r</sub> = N<sub>r</sub>/T<sub>r</sub>. Comparing Eqs. 3 and 4, every configuration has the same structure,
+P = f<sub>MM</sub> · a<sub>r</sub> / R<sub>r</sub>, with a simulation factor</p>
+<div class="eq">a<sub>r</sub> = Π<sub>m</sub> X<sub>m</sub><sup>p<sub>r,m</sub></sup></div>
+<p>where X<sub>m</sub> runs over {ε<sub>SDD</sub>, ε<sub>Ge</sub>, Tr(MM<sub>i</sub>→D), Tr(D)<sub>Air</sub>,
+Tr(MM<sub>i</sub>)} and the exponent p<sub>r,m</sub> ∈ {+1, −1, 0} switches each factor on or off:</p>
+<table>
+<thead><tr><th>run r</th><th>a<sub>r</sub></th><th>non-zero exponents</th></tr></thead>
+<tbody>
+<tr><td>D In</td><td>ε<sub>D</sub>·Tr(MM<sub>i</sub>→D)</td><td>p = +1, +1</td></tr>
+<tr><td>D Out</td><td>ε<sub>D</sub>·Tr(D)<sub>Air</sub> / Tr(MM<sub>i</sub>)</td><td>p = +1, +1, −1</td></tr>
+</tbody></table>
+
+<h3>10.2 Combining the runs (A.2)</h3>
+<p>For a constant beam, each run gives an estimate of the incident rate R<sub>r</sub>/a<sub>r</sub>. The
+maximum-likelihood estimate from Poisson counts N<sub>r</sub> ~ Pois(Φ a<sub>r</sub> T<sub>r</sub>) is
+Φ̂ = Σ N<sub>r</sub> / Σ a<sub>r</sub>T<sub>r</sub>. Then P = f̂/Φ̂:</p>
+<div class="eq">P̂ = <span class="frac"><span>A</span><span>N</span></span> = <span class="frac"><span>f̂ · Σ<sub>r</sub> a<sub>r</sub>T<sub>r</sub></span><span>Σ<sub>r</sub> T<sub>r</sub>R<sub>r</sub></span></span><span class="num">(A.2)</span></div>
+<p>So the runs are weighted by their exposure a<sub>r</sub>T<sub>r</sub>, not by 1/σ² of each P. f̂ is the combined MM
+rate from A.1 (or its Paule–Mandel version, §11).</p>
+
+<h3>10.3 Error propagation (A.3)</h3>
+<p>P̂ is a product/ratio of three independent groups, so relative variances add:</p>
+<div class="eq">(σ<sub>P̂</sub>/P̂)² = <span class="frac"><span>Σ<sub>r</sub> T<sub>r</sub>²σ<sub>R<sub>r</sub></sub>²</span><span>N²</span></span>
+ + <span class="frac"><span>Var(μ̂)</span><span>μ̂²</span></span>
+ + Σ<sub>m</sub> S<sub>m</sub>² (σ(X<sub>m</sub>)/X<sub>m</sub>)²<span class="num">(A.3)</span></div>
+<ul>
+  <li><strong>Reference statistics.</strong> N = ΣN<sub>r</sub> and σ<sub>R<sub>r</sub></sub> = √N<sub>r</sub>/T<sub>r</sub>,
+  so the first term is ΣN<sub>r</sub>/N² = <strong>1/N</strong>: just the total reference counts. Large, so this term
+  is tiny.</li>
+  <li><strong>MM statistics.</strong> The relative variance of the combined MM rate.</li>
+  <li><strong>MC statistics.</strong> The finite simulation statistics of each X<sub>m</sub>, weighted by its
+  sensitivity (A.4).</li>
+</ul>
+
+<h3>10.4 Sensitivity (A.4)</h3>
+<p>Since A = f̂ Σ a<sub>r</sub>T<sub>r</sub> and ∂a<sub>r</sub>/∂ln X<sub>m</sub> = p<sub>r,m</sub>a<sub>r</sub>:</p>
+<div class="eq">S<sub>m</sub> = <span class="frac"><span>∂ ln A</span><span>∂ ln X<sub>m</sub></span></span> = <span class="frac"><span>Σ<sub>r</sub> p<sub>r,m</sub> a<sub>r</sub>T<sub>r</sub></span><span>Σ<sub>r</sub> a<sub>r</sub>T<sub>r</sub></span></span><span class="num">(A.4)</span></div>
+<p>S<sub>m</sub> is the exposure-weighted fraction of runs that use X<sub>m</sub> (with sign). A factor used by every
+run has |S| = 1; one used by a quarter of the exposure has S ≈ 0.25, so its uncertainty is diluted by the
+others.</p>
+
+<div class="callout warn"><p><span class="pill">review</span> A.3 contains statistics only. There is no
+systematic on the simulated transmissions or efficiencies, although Fig. 7 shows 20–25 % In/Out deviations at low
+energy and Tr(MM→D) enters P<sup>In</sup> directly. Also missing: the Ge/SDD efficiency model, the integration window,
+the background model and the pedestal/cross-talk subtraction.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="pm">
+<h2>11. Beam fluctuations: Paule–Mandel (A.5–A.6)</h2>
+<p>If the beam varies from run to run by a relative amount <em>c</em>, each run’s true variance is
+σ<sub>j</sub>² + c²μ². The Paule–Mandel “consensus” method (NBS 1982) chooses <em>c</em> so that the chi-square with
+these augmented variances equals its expectation, the number of degrees of freedom. Here the three detectors
+<em>d</em> share one <em>c</em> (the beam is common), each with its own mean μ̂<sub>d</sub> and n<sub>d</sub> runs:</p>
+<div class="eq">Σ<sub>d=1</sub><sup>3</sup> Σ<sub>j∈d</sub> <span class="frac"><span>(f<sub>d,j</sub> − μ̂<sub>d</sub>)²</span><span>σ<sub>d,j</sub>² + c²μ̂<sub>d</sub>²</span></span> = Σ<sub>d</sub> (n<sub>d</sub> − 1)<span class="num">(A.5)</span></div>
+<p>The left side decreases monotonically in c, so it is solved by bisection from c = 0. If c = 0 already gives LHS ≤
+dof, the runs are consistent and c = 0. In standard PM, μ̂<sub>d</sub> is recomputed at each step with the
+c-dependent weights:</p>
+<div class="eq">w<sub>j</sub> = <span class="frac"><span>1/(σ<sub>j</sub>² + c²μ̂²)</span><span>Σ<sub>i</sub> 1/(σ<sub>i</sub>² + c²μ̂²)</span></span>, &nbsp; Var(f̂) = <span class="frac"><span>1</span><span>Σ<sub>j</sub> 1/(σ<sub>j</sub>² + c²μ̂²)</span></span></div>
+<p>With large c the weights become almost equal, so the combined value tends to the <em>plain</em> average rather than
+the one dominated by the most precise run.</p>
+
+<p>The same <em>c</em> applied to the reference runs adds a beam term to A.3. If each reference rate has relative
+spread c, then N<sub>r</sub> ≈ Φa<sub>r</sub>T<sub>r</sub>(1 ± c) and</p>
+<div class="eq">(σ<sub>P̂</sub>/P̂)²<sub>beam</sub> = c² <span class="frac"><span>Σ<sub>r</sub>(a<sub>r</sub>T<sub>r</sub>)²</span><span>(Σ<sub>r</sub> a<sub>r</sub>T<sub>r</sub>)²</span></span><span class="num">(A.6)</span></div>
+<p>The ratio is 1 for a single run and 1/n for n equal runs: averaging over independent runs reduces the beam error as
+1/√n.</p>
+
+<div class="callout"><p><strong>Values of c</strong> (re-computed with the corrected Table 1, see §14):</p>
+<table>
+<thead><tr><th>E [keV]</th><th>15</th><th>20</th><th>30</th><th>40</th><th>100</th></tr></thead>
+<tbody><tr><td>c</td><td>53 %</td><td>1.8 %</td><td>0</td><td>20 %</td><td>undefined (one run per MM)</td></tr></tbody></table>
+<p>At 15 keV, c is driven by a single MM1 run (840 Hz against 2.9 kHz, taken 3 min after the other two). That looks
+more like an anomalous run than a 53 % beam fluctuation. At 100 keV, c is <em>unknown</em>, not zero. A reasonable
+choice is to borrow it from 40 keV (~20 %).</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="drift">
+<h2>12. Drift-gap thickness systematic</h2>
+<p>The drift gap (nominal 3.25 mm) is taken as uncertain by ±1 mm at 1σ (the paper says 67 %; it should be 68 %). It
+is propagated by re-running Geant4 at 2.25 and 4.25 mm. It changes the predicted P most below ≈ 20 keV, where the gas
+itself is the converter (P scales roughly with gas thickness × absorption). It is shown as a grey band on the
+<em>simulation</em> curve, not added to the data error bars. Fig. D.1/D.2 also show drift × 2 and × 0.5 variants.</p>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="results">
+<h2>13. Results and how to read them</h2>
+<ul>
+  <li><strong>Fig. 9 (mylar drift, MM1 and MM2):</strong> data versus EmLivermore. The same prediction applies to both
+  detectors, but the measured points differ even after the transmission correction: MM2/MM1 is 15–30 % below the expected transmission ratio.</li>
+  <li><strong>Fig. 10 (mesh drift, MM3):</strong> the low-energy peak is lower than with mylar. Above 30 keV, however,
+  the mesh detector gives a <em>higher</em> probability (≈ 1.5×), because the steel mesh is itself a converter whose
+  electrons escape into the gas.</li>
+  <li><strong>Claim:</strong> data and EmLivermore agree within ≈ 20 % above 20 keV; below that the error bars are
+  large.</li>
+  <li><strong>Fig. D.4:</strong> where the counted electrons are born. Gas dominates at low E; electrodes dominate at
+  high E.</li>
+</ul>
+<div class="callout warn"><p><span class="pill">review</span> The highlight “a mesh drift electrode roughly halves
+the low-energy peak” is a simulation statement (≈ −30 %, 9 % → 6.4 %) below 15 keV, where nothing was measured. At
+15–20 keV the two types are equal, and at 30–100 keV the mesh is higher. The ratio panels also cut off the MM1 points
+at 15 and 20 keV.</p></div>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="review">
+<h2>14. What the review check found</h2>
+
+<h3>14.1 Timing: the runs were sequential</h3>
+<p>Matthieu’s rate-versus-time plots show that the MMs were read one after another (MM1 → MM2 → MM3, 1–3 min apart),
+and the Ge/SDD runs 10–40 min away. The beam drifts slowly but a lot. Example at 40 keV:</p>
+<pre><code>12:13 MM1  57.0 Hz  ┐ block 1
+12:15 MM2  45.4 Hz  │
+12:16 MM3  79.4 Hz  ┘
+12:28 Ge OUT 16.0 kHz
+12:33 Ge IN  13.0 kHz
+12:52 MM1  81.4 Hz  ┐ block 2      (+43 % on MM1 in 39 min)
+12:54 MM2  64.0 Hz  │
+12:55 MM3 104.3 Hz  ┘
+13:03 Ge OUT 25.2 kHz              (+57 % on Ge OUT in 35 min)
+13:08 Ge IN  18.2 kHz
+14:46 MM1  54.1 Hz  ┐ block 3 — no reference within ~1.5 h
+14:47 MM2  40.7 Hz  │
+14:48 MM3  70.3 Hz  ┘</code></pre>
+<ul>
+  <li><strong>MM2/MM1 per block:</strong> 0.80, 0.79, 0.75, stable while the rates move by 45 %. So the MM2 deficit
+  (expected ≈ 0.9) is a detector difference, not beam.</li>
+  <li><strong>Normalisation cross-check:</strong> P per block with the nearest reference gives 3.57 and
+  3.23 × 10⁻³ (mean 3.40) against 3.21 × 10⁻³ from averaged/averaged. That is ≈ 6 %, inside the ≈ 25 % error, so it is
+  “covered”.</li>
+</ul>
+
+<h3>14.2 Table 1 and the combination</h3>
+<ul>
+  <li>The combined column is right; three run entries are typos. 30 keV MM2 run 2 should be 17.2 (printed 14.21);
+  30 keV MM3 run 3 should be 25.6 (26.60); 40 keV MM3 is missing a 5th run of ≈ 70.3 Hz. With these, every combined
+  value is reproduced exactly.</li>
+  <li>The Table 1 central values are plain 1/σ² means, not the Paule–Mandel ones that App. A describes. 15 keV MM1:
+  1163 ± 525 (table) against 2190 ± 675 (PM). 40 keV MM1/2/3: 60.4/46.7/85.5 against 64.1/50.0/89.3.</li>
+  <li>The table errors are √χ² inflated <em>and</em> A.5/A.6 add c. If both feed A.3, the beam spread is counted
+  twice.</li>
+  <li>The Ge/SDD errors in Tables 2/3 are not inflated consistently. Ge 30 keV In uses σ·χ² (should be σ·√χ²); the
+  SDD values are ≈ 1.42× the σ·√χ² values.</li>
+  <li>MM1/2/3 runs in one block share the beam, so their errors are correlated. Comparisons between detectors should
+  use per-block ratios.</li>
+</ul>
+
+<h3>14.3 Method summary, as a recipe</h3>
+<ol>
+  <li>Per MM run: pedestal + common mode → 5σ → one max per event → count on 6 pads → subtract noise → / live time.</li>
+  <li>Per reference run: fit the peak model → data integral − background in the 99.9 % window → / live time.</li>
+  <li>Simulate Tr(·), ε<sub>D</sub>(E) and P<sub>sim</sub>(E) with Geant4 (EmLivermore), plus drift ± 1 mm.</li>
+  <li>Combine MM runs (A.1, or PM with c from A.5).</li>
+  <li>Combine the reference runs into P̂ with exposure weights a<sub>r</sub>T<sub>r</sub> (A.2).</li>
+  <li>Errors: reference stats + MM stats + MC stats (A.3–A.4), plus the beam term (A.6).</li>
+  <li>Cross-checks: In/Out and HPGe/SDD ratios; per-block MM2/MM1; per-block P with the nearest reference.</li>
+</ol>
+</section>
+
+<!-- ================================================================== -->
+<section class="chapter" id="symbols">
+<h2>15. Symbol sheet</h2>
+<table class="sym">
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>f<sub>MM<sub>i</sub></sub></td><td>Measured rate in Micromegas i (6 selected pads)</td></tr>
+<tr><td>f<sub>tot<sub>i</sub></sub></td><td>Photon rate incident on MM<sub>i</sub></td></tr>
+<tr><td>f<sub>D</sub><sup>In/Out</sup></td><td>Reference-detector peak rate, MMs in / out of the beam</td></tr>
+<tr><td>ε<sub>D</sub></td><td>Absolute efficiency of reference D (HPGe: photo + escape; SDD: photo)</td></tr>
+<tr><td>Tr(MM<sub>i</sub>), Tr(MM<sub>i</sub>→D), Tr(D)<sub>Air</sub></td><td>Simulated transmissions (see §3)</td></tr>
+<tr><td>P<sub>MM<sub>i</sub></sub></td><td>Interaction probability (≥ 1 e⁻ above 26 eV reaching the drift gap)</td></tr>
+<tr><td>μ̂, w<sub>j</sub>, σ<sub>j</sub></td><td>Combined MM rate, run weights, run errors</td></tr>
+<tr><td>χ²<sub>red</sub></td><td>Reduced chi-square of the runs about their mean</td></tr>
+<tr><td>N<sub>r</sub>, T<sub>r</sub>, R<sub>r</sub></td><td>Counts, live time, rate of reference run r</td></tr>
+<tr><td>X<sub>m</sub>, p<sub>r,m</sub>, a<sub>r</sub></td><td>Simulation factors, their exponents per run, product per run</td></tr>
+<tr><td>A, N</td><td>A = f̂ Σa<sub>r</sub>T<sub>r</sub>; N = ΣN<sub>r</sub>; P̂ = A/N</td></tr>
+<tr><td>S<sub>m</sub></td><td>Relative sensitivity ∂lnA/∂lnX<sub>m</sub></td></tr>
+<tr><td>c</td><td>Relative run-to-run beam fluctuation (Paule–Mandel)</td></tr>
+<tr><td>λ, τ</td><td>Poisson mean per event, event window 1536 ns</td></tr>
+<tr><td>H<sub>G</sub>, μ, σ, r<sub>S</sub>, r<sub>D</sub>, β</td><td>Hypermet: height, centre, width, step and tail ratios, tail slope</td></tr>
+<tr><td>T<sub>1,2</sub>, τ<sub>1,2</sub></td><td>Low/high-energy tail amplitude and slope (GLH)</td></tr>
+</tbody></table>
+</section>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>Alexandra Kallitsopoulou</span>
+  <span><a href="../../notes/">← all notes</a></span>
+</div></footer>
+</body>
+</html>
