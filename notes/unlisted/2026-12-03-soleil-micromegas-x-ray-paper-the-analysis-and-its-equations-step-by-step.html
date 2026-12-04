@@ -9,7 +9,7 @@
 <meta name="category" content="Talks &amp; Papers">
 <meta name="keywords" content="P2,Micromegas,X-ray,SOLEIL,Geant4,statistics,review">
 <meta name="date" content="2026-12-03">
-<meta name="updated" content="2026-12-03">
+<meta name="updated" content="2026-12-04">
 <meta name="visibility" content="unlisted">
 <!-- ======================================================================= -->
 <link rel="stylesheet" href="../../assets/site.css">
@@ -159,27 +159,82 @@ mesh, PCB), so this is not just “absorption in the gas”.</p>
   <li>ε<sub>D</sub>: absolute efficiency of D (fraction of photons arriving that land in the counted peak).</li>
 </ul>
 
+
+<h3>3.0 The idea in one picture: follow the photons</h3>
+<p>Every equation in this chapter is bookkeeping of <strong>where photons get lost</strong> between the beam window and
+the counter. A transmission is a survival probability, and survival probabilities along a path <em>multiply</em>:
+if 95 % survive the first stretch and 60 % of those survive the second, 0.95 × 0.60 = 57 % survive both. An efficiency
+is the same kind of factor for the last step, being counted in the peak. So a counted rate is always</p>
+<div class="eq">(rate counted) = (rate at the start) × (product of survival probabilities on the way) × (efficiency at the end)</div>
+<p>To solve for the start, divide by the product. That is all Eqs. 1–4 do.</p>
+
+<div class="callout ok">
+<p><strong>Toy beam line used throughout this page.</strong> The numbers are invented and round, chosen only so that
+you can redo each step by hand. They are <em>not</em> the paper’s simulated values.</p>
+<table>
+<thead><tr><th>Quantity</th><th>Toy value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>f<sub>0</sub></td><td>10 000 Hz</td><td>photons leaving the beam window</td></tr>
+<tr><td>Tr(MM1)</td><td>0.95</td><td>window → MM1, 35 cm of air</td></tr>
+<tr><td>Tr(MM1 → D)</td><td>0.60</td><td>MM1 entrance → reference: MM1, MM2, MM3, air</td></tr>
+<tr><td>Tr(D)<sub>Air</sub></td><td>0.85</td><td>window → reference with the MMs removed</td></tr>
+<tr><td>ε<sub>D</sub></td><td>0.90</td><td>reference efficiency</td></tr>
+<tr><td>P<sub>true</sub></td><td>0.40 %</td><td>what we want to measure</td></tr>
+</tbody></table>
+<p>What the detectors would then count:</p>
+<ul>
+  <li>Photons reaching MM1: f<sub>tot,1</sub> = 10 000 × 0.95 = 9 500 Hz.</li>
+  <li>MM1 rate: f<sub>MM1</sub> = 9 500 × 0.004 = <strong>38 Hz</strong>.</li>
+  <li>Reference, In: f<sub>D</sub><sup>In</sup> = 9 500 × 0.60 × 0.90 = <strong>5 130 Hz</strong>.</li>
+  <li>Reference, Out: f<sub>D</sub><sup>Out</sup> = 10 000 × 0.85 × 0.90 = <strong>7 650 Hz</strong>.</li>
+</ul>
+<p>The analysis only ever sees the three bold numbers. The job is to get 0.40 % back from them.</p>
+</div>
 <h3>3.1 In configuration</h3>
 <p>The photons that reach D have crossed MM<sub>i</sub> and everything after it, so the reference rate is</p>
 <div class="eq">f<sub>D</sub><sup>In</sup> = f<sub>tot<sub>i</sub></sub> · Tr(MM<sub>i</sub> → D) · ε<sub>D</sub></div>
 <p>Solving for the rate at MM<sub>i</sub>:</p>
 <div class="eq">f<sub>tot<sub>i</sub></sub> = <span class="frac"><span>f<sub>D</sub><sup>In</sup></span><span>ε<sub>D</sub> · Tr(MM<sub>i</sub> → D)</span></span><span class="num">(1)</span></div>
+<p><strong>In words:</strong> “what the reference counted, divided by the chance a photon at MM<sub>i</sub> had of being
+counted there”. <strong>Toy check:</strong> 5 130 / (0.90 × 0.60) = 9 500 Hz ✓.</p>
 
 <h3>3.2 Out configuration</h3>
 <p>With the Micromegas removed, f<sub>D</sub><sup>Out</sup> = f<sub>0</sub> · Tr(D)<sub>Air</sub> · ε<sub>D</sub>,
 and when the MMs are put back the rate at MM<sub>i</sub> is f<sub>tot<sub>i</sub></sub> = f<sub>0</sub> ·
 Tr(MM<sub>i</sub>). Eliminating f<sub>0</sub>:</p>
 <div class="eq">f<sub>tot<sub>i</sub></sub> = <span class="frac"><span>f<sub>D</sub><sup>Out</sup> · Tr(MM<sub>i</sub>)</span><span>ε<sub>D</sub> · Tr(D)<sub>Air</sub></span></span><span class="num">(2)</span></div>
+<p><strong>In words:</strong> first go <em>back</em> from the reference to the window (divide by
+ε<sub>D</sub>·Tr(D)<sub>Air</sub>), then go <em>forward</em> from the window to MM<sub>i</sub> (multiply by
+Tr(MM<sub>i</sub>)). <strong>Toy check:</strong> 7 650 × 0.95 / (0.90 × 0.85) = 9 500 Hz ✓. The two routes agree, as
+they must when the simulation is right.</p>
 
 <h3>3.3 The interaction probabilities</h3>
 <p>Divide the Micromegas rate by Eq. 1 or Eq. 2:</p>
 <div class="eq">P<sub>MM<sub>i</sub></sub><sup>In</sup> = <span class="frac"><span>f<sub>MM<sub>i</sub></sub> · Tr(MM<sub>i</sub> → D) · ε<sub>D</sub></span><span>f<sub>D</sub><sup>In</sup></span></span><span class="num">(3)</span></div>
 <div class="eq">P<sub>MM<sub>i</sub></sub><sup>Out</sup> = <span class="frac"><span>f<sub>MM<sub>i</sub></sub> · Tr(D)<sub>Air</sub> · ε<sub>D</sub></span><span>f<sub>D</sub><sup>Out</sup> · Tr(MM<sub>i</sub>)</span></span><span class="num">(4)</span></div>
 
+<p><strong>Toy check:</strong> In: 38 × 0.60 × 0.90 / 5 130 = 0.40 % ✓. Out: 38 × 0.85 × 0.90 / (7 650 × 0.95)
+= 0.40 % ✓.</p>
 <p><strong>Why measure both?</strong> The two routes use <em>different</em> simulated transmissions: In leans on the
 transmission through the Micromegas stack, Out only on air. If both give the same <em>P</em>, the material model of the
 detectors is confirmed. That is also why there are up to four estimates per energy and detector:
 {HPGe, SDD} × {In, Out}.</p>
+
+<div class="callout">
+<p><strong>What happens when the simulation is wrong.</strong> Suppose Geant4 overestimates the Micromegas material
+transparency: it says Tr(MM1 → D) = 0.66 instead of the true 0.60 (+10 %).</p>
+<ul>
+  <li>Eq. 3 (In) uses that factor in the numerator: P<sup>In</sup> = 38 × 0.66 × 0.90 / 5 130 = 0.44 %, which is
+  <strong>+10 % wrong</strong>.</li>
+  <li>Eq. 4 (Out) does not use it: P<sup>Out</sup> = 0.40 %, still right.</li>
+  <li>The reference rates alone already show it. The measured In/Out ratio is 5 130/7 650 = 0.671, while the simulation
+  predicts Tr(MM1)·Tr(MM1→D)/Tr(D)<sub>Air</sub> = 0.95 × 0.66 / 0.85 = 0.738. That 10 % mismatch is exactly what
+  Fig. 7 tests (§9).</li>
+</ul>
+<p>Rule of thumb: <em>each simulated factor enters P with power +1 or −1, so a 10 % error on a factor gives a 10 %
+error on P from the configurations that use it.</em> Appendix A turns this rule into the sensitivity S<sub>m</sub>
+(§10.4).</p>
+</div>
 
 <p><strong>Assumptions built in:</strong></p>
 <ol>
@@ -270,6 +325,19 @@ events and lowers the rates by ≈ 7–17 %. Table 1 uses the uncut rates.</p>
 event triggered (≥ 1 photon), the probability that it holds ≥ 2 is</p>
 <div class="eq">P(≥2 | ≥1) = <span class="frac"><span>1 − (1+λ)e<sup>−λ</sup></span><span>1 − e<sup>−λ</sup></span></span> ≈ <span class="frac"><span>λ</span><span>2</span></span> &nbsp; (λ ≪ 1)</div>
 <p><em>Derivation of the limit:</em> numerator ≈ 1 − (1+λ)(1−λ+λ²/2) = λ²/2; denominator ≈ λ; ratio ≈ λ/2.</p>
+<details><summary>Where the formula comes from, step by step</summary>
+<ol>
+  <li>Poisson probabilities for k photons in one window: P(0) = e<sup>−λ</sup>, P(1) = λe<sup>−λ</sup>.</li>
+  <li>An event is only recorded if something arrived: P(≥1) = 1 − P(0) = 1 − e<sup>−λ</sup>. This is the
+  denominator.</li>
+  <li>“Two or more” is everything except 0 and 1: P(≥2) = 1 − e<sup>−λ</sup> − λe<sup>−λ</sup> = 1 − (1+λ)e<sup>−λ</sup>.
+  This is the numerator.</li>
+  <li>Conditional probability = P(≥2 and ≥1)/P(≥1) = P(≥2)/P(≥1).</li>
+</ol>
+<p><strong>Intuition for λ/2:</strong> the chance of one photon is ≈ λ and of two is ≈ λ²/2. Given that one came,
+the chance that a second also came is (λ²/2)/λ = λ/2. Example at 3 kHz: λ = 3000 × 1.536 × 10⁻⁶ = 4.6 × 10⁻³, so about
+2 events in 1000 hold two photons and are counted as one.</p>
+</details>
 <table>
 <thead><tr><th>Case</th><th>f</th><th>λ = fτ</th><th>P(≥2|≥1)</th></tr></thead>
 <tbody>
@@ -287,7 +355,20 @@ paper says “more than 1”; the formula is for “at least two”.</p>
 <div class="eq">μ̂ = Σ<sub>j</sub> w<sub>j</sub> f<sup>j</sup>, &nbsp; w<sub>j</sub> = <span class="frac"><span>1/σ<sub>j</sub>²</span><span>Σ<sub>i</sub> 1/σ<sub>i</sub>²</span></span>, &nbsp; Var(μ̂) = <span class="frac"><span>1</span><span>Σ<sub>j</sub> 1/σ<sub>j</sub>²</span></span><span class="num">(A.1)</span></div>
 <p>This is the minimum-variance unbiased combination if all runs measure the <em>same</em> true rate. The consistency
 test is the reduced chi-square of the deviations from the mean:</p>
+<details><summary>Why the weights are 1/σ² (three-line derivation)</summary>
+<p>Take any weighted average μ̂ = Σw<sub>j</sub>f<sup>j</sup> with Σw<sub>j</sub> = 1, so it stays unbiased. For
+independent runs Var(μ̂) = Σw<sub>j</sub>²σ<sub>j</sub>². Minimise this under the constraint (Lagrange multiplier λ):
+∂/∂w<sub>j</sub> [Σw²σ² − λ(Σw − 1)] = 2w<sub>j</sub>σ<sub>j</sub>² − λ = 0, so w<sub>j</sub> ∝ 1/σ<sub>j</sub>².
+Putting it back gives Var(μ̂) = 1/Σ(1/σ<sub>j</sub>²).</p>
+<p><strong>Intuition:</strong> a run twice as precise (σ halved) counts four times as much. For Poisson counts
+σ² ∝ N/T², so in practice the longest, highest-statistics run dominates.</p>
+</details>
 <div class="eq">χ²<sub>red</sub> = <span class="frac"><span>1</span><span>N<sub>runs</sub> − 1</span></span> Σ<sub>j</sub> <span class="frac"><span>(f<sup>j</sup> − μ̂)²</span><span>σ<sub>j</sub>²</span></span></div>
+<p><strong>How to read it:</strong> each term is (distance of a run from the mean, in units of its own error)². If the
+errors are right, each term is about 1 on average. There are N − 1 of them that are free, because μ̂ was itself
+fitted to the same runs, which removes one degree of freedom. So χ²<sub>red</sub> ≈ 1 means “the runs agree within
+their errors”. χ²<sub>red</sub> = 25 means “the real scatter is about √25 = 5 times larger than the errors claim”.
+That is the logic of the √χ² scaling: it stretches the error bar by exactly that factor.</p>
 <p>If χ²<sub>red</sub> is large, the runs scatter more than Poisson statistics allow (here: the beam changed). The
 standard (PDG) fix is to inflate the error: σ<sub>μ̂</sub> → σ<sub>μ̂</sub>·√χ²<sub>red</sub>, applied when
 χ²<sub>red</sub> &gt; 2 in this paper.</p>
@@ -330,6 +411,20 @@ SDD the escape peak is ignored and only a Gaussian photopeak on a constant backg
   <li><em>D</em>: low-energy exponential tail (incomplete charge collection, ICC), slope 1/β, convolved with the
   Gaussian. The erfc is the closed form of that convolution.</li>
 </ul>
+
+<details><summary>Why the erfc keeps appearing</summary>
+<p>Each term is an ideal shape <em>blurred by the detector resolution</em>, i.e. convolved with a Gaussian of width
+σ:</p>
+<ul>
+  <li>a sharp line (delta function) ⊗ Gaussian = the Gaussian core;</li>
+  <li>a sharp step (constant below μ, zero above) ⊗ Gaussian = ½ erfc[(x−μ)/σ√2], a smooth step. That is the shelf
+  term;</li>
+  <li>an exponential tail below μ (e<sup>(x−μ)/β</sup> for x &lt; μ) ⊗ Gaussian = the exponential times an erfc. That is
+  the D term, and the extra σ/β√2 inside the erfc is what the convolution leaves.</li>
+</ul>
+<p>So reading a fit result is reading physics: σ is the resolution, r<sub>D</sub> and β tell how much charge is lost
+(trapping or dead layers), and r<sub>S</sub> tells how many photons deposit only part of their energy.</p>
+</details>
 
 <h3>8.2 Gauss + LET + HET (HPGe, 40 keV main peak)</h3>
 <div class="eq">f<sub>GLH</sub> = H<sub>G</sub>e<sup>−(x−μ)²/2σ²</sup> + LET(x) + HET(x),&nbsp;
@@ -384,6 +479,12 @@ Tr(MM<sub>i</sub>)} and the exponent p<sub>r,m</sub> ∈ {+1, −1, 0} switches 
 <tr><td>D Out</td><td>ε<sub>D</sub>·Tr(D)<sub>Air</sub> / Tr(MM<sub>i</sub>)</td><td>p = +1, +1, −1</td></tr>
 </tbody></table>
 
+<p><strong>Why bother with exponents?</strong> It lets one formula cover every run. To know how a run depends on a
+simulated factor, read off its exponent: +1 means “multiplies P”, −1 means “divides P”, 0 means “not used”. The
+sensitivity S<sub>m</sub> in §10.4 is simply these exponents, averaged over the runs.</p>
+<p><strong>Toy:</strong> a<sub>In</sub> = 0.90 × 0.60 = 0.54; a<sub>Out</sub> = 0.90 × 0.85 / 0.95 = 0.805.
+Check: P = f<sub>MM</sub>·a<sub>r</sub>/R<sub>r</sub> gives 38 × 0.54 / 5 130 = 0.40 % and 38 × 0.805 / 7 650 = 0.40 % ✓.</p>
+
 <h3>10.2 Combining the runs (A.2)</h3>
 <p>For a constant beam, each run gives an estimate of the incident rate R<sub>r</sub>/a<sub>r</sub>. The
 maximum-likelihood estimate from Poisson counts N<sub>r</sub> ~ Pois(Φ a<sub>r</sub> T<sub>r</sub>) is
@@ -391,9 +492,35 @@ maximum-likelihood estimate from Poisson counts N<sub>r</sub> ~ Pois(Φ a<sub>r<
 <div class="eq">P̂ = <span class="frac"><span>A</span><span>N</span></span> = <span class="frac"><span>f̂ · Σ<sub>r</sub> a<sub>r</sub>T<sub>r</sub></span><span>Σ<sub>r</sub> T<sub>r</sub>R<sub>r</sub></span></span><span class="num">(A.2)</span></div>
 <p>So the runs are weighted by their exposure a<sub>r</sub>T<sub>r</sub>, not by 1/σ² of each P. f̂ is the combined MM
 rate from A.1 (or its Paule–Mandel version, §11).</p>
+<details><summary>The likelihood derivation, step by step</summary>
+<ol>
+  <li>Model: if the beam delivers Φ photons/s at MM<sub>i</sub>, run r expects Φ·a<sub>r</sub>·T<sub>r</sub> counts, so
+  N<sub>r</sub> ~ Poisson(Φa<sub>r</sub>T<sub>r</sub>).</li>
+  <li>Log-likelihood: ln L(Φ) = Σ<sub>r</sub>[N<sub>r</sub> ln(Φa<sub>r</sub>T<sub>r</sub>) − Φa<sub>r</sub>T<sub>r</sub>] + const.</li>
+  <li>Set the derivative to zero: Σ N<sub>r</sub>/Φ − Σ a<sub>r</sub>T<sub>r</sub> = 0, so
+  Φ̂ = ΣN<sub>r</sub> / Σa<sub>r</sub>T<sub>r</sub>.</li>
+  <li>Divide: P̂ = f̂/Φ̂ = f̂ Σa<sub>r</sub>T<sub>r</sub> / ΣN<sub>r</sub>, which is A.2 with ΣT<sub>r</sub>R<sub>r</sub> = ΣN<sub>r</sub>.</li>
+</ol>
+<p><strong>Another way to see it:</strong> Φ̂ = Σ (a<sub>r</sub>T<sub>r</sub>) · (R<sub>r</sub>/a<sub>r</sub>) / Σ a<sub>r</sub>T<sub>r</sub>.
+That is a weighted average of the per-run flux estimates R<sub>r</sub>/a<sub>r</sub>, with weight
+a<sub>r</sub>T<sub>r</sub> = the number of counts the run is expected to collect per unit flux. A long run, or a
+detector that catches many of the photons, weighs more.</p>
+</details>
+
+<div class="callout ok"><p><strong>Toy:</strong> an In run of 100 s (N = 513 000) and an Out run of 50 s
+(N = 382 500).</p>
+<ul>
+  <li>Σa<sub>r</sub>T<sub>r</sub> = 0.54 × 100 + 0.805 × 50 = 54.0 + 40.3 = 94.3 s.</li>
+  <li>Φ̂ = 895 500 / 94.3 = 9 500 Hz ✓, so P̂ = 38 / 9 500 = 0.40 % ✓.</li>
+  <li>Run weights: In 54.0/94.3 = <strong>0.573</strong>, Out 40.3/94.3 = <strong>0.427</strong>. These two numbers
+  come back in A.4 and A.6.</li>
+</ul></div>
 
 <h3>10.3 Error propagation (A.3)</h3>
 <p>P̂ is a product/ratio of three independent groups, so relative variances add:</p>
+<p><strong>The tool:</strong> for a product or ratio, work with logarithms. ln P̂ = ln f̂ + ln(Σa<sub>r</sub>T<sub>r</sub>)
+− ln N, and a small change gives δP̂/P̂ = δf̂/f̂ + δ(Σa<sub>r</sub>T<sub>r</sub>)/Σa<sub>r</sub>T<sub>r</sub> − δN/N.
+For independent pieces the squared relative errors add. Each term of A.3 is one of these three pieces:</p>
 <div class="eq">(σ<sub>P̂</sub>/P̂)² = <span class="frac"><span>Σ<sub>r</sub> T<sub>r</sub>²σ<sub>R<sub>r</sub></sub>²</span><span>N²</span></span>
  + <span class="frac"><span>Var(μ̂)</span><span>μ̂²</span></span>
  + Σ<sub>m</sub> S<sub>m</sub>² (σ(X<sub>m</sub>)/X<sub>m</sub>)²<span class="num">(A.3)</span></div>
@@ -406,12 +533,30 @@ rate from A.1 (or its Paule–Mandel version, §11).</p>
   sensitivity (A.4).</li>
 </ul>
 
+<div class="callout ok"><p><strong>Toy sizes:</strong> reference statistics 1/N = 1/895 500, i.e. 0.11 % relative. If
+MM1 ran 600 s at 38 Hz (22 800 counts), its statistics give 1/√22 800 = 0.66 %. The MM term dominates the reference
+term by a factor of 6, and the beam term of §11 (10–20 %) dominates both. Statistics are never the limitation
+here; the beam and the simulation are.</p></div>
+
 <h3>10.4 Sensitivity (A.4)</h3>
 <p>Since A = f̂ Σ a<sub>r</sub>T<sub>r</sub> and ∂a<sub>r</sub>/∂ln X<sub>m</sub> = p<sub>r,m</sub>a<sub>r</sub>:</p>
 <div class="eq">S<sub>m</sub> = <span class="frac"><span>∂ ln A</span><span>∂ ln X<sub>m</sub></span></span> = <span class="frac"><span>Σ<sub>r</sub> p<sub>r,m</sub> a<sub>r</sub>T<sub>r</sub></span><span>Σ<sub>r</sub> a<sub>r</sub>T<sub>r</sub></span></span><span class="num">(A.4)</span></div>
 <p>S<sub>m</sub> is the exposure-weighted fraction of runs that use X<sub>m</sub> (with sign). A factor used by every
 run has |S| = 1; one used by a quarter of the exposure has S ≈ 0.25, so its uncertainty is diluted by the
 others.</p>
+<div class="callout ok"><p><strong>Toy</strong> (run weights 0.573 In, 0.427 Out):</p>
+<table>
+<thead><tr><th>Factor X<sub>m</sub></th><th>p (In, Out)</th><th>S<sub>m</sub></th><th>10 % error on X gives on P</th></tr></thead>
+<tbody>
+<tr><td>ε<sub>D</sub></td><td>+1, +1</td><td>+1.00</td><td>10 %</td></tr>
+<tr><td>Tr(MM1 → D)</td><td>+1, 0</td><td>+0.57</td><td>5.7 %</td></tr>
+<tr><td>Tr(D)<sub>Air</sub></td><td>0, +1</td><td>+0.43</td><td>4.3 %</td></tr>
+<tr><td>Tr(MM1)</td><td>0, −1</td><td>−0.43</td><td>−4.3 %</td></tr>
+</tbody></table>
+<p>Check directly: raise Tr(MM1→D) by 10 %, so a<sub>In</sub> = 0.594 and Σa<sub>r</sub>T<sub>r</sub> = 59.4 + 40.3 = 99.7,
+which is ×1.057, so P rises by 5.7 % ✓. Combining In and Out <em>halves</em> the damage from a wrong Micromegas
+transmission. The efficiency, used by every run, is never diluted. With two references (HPGe and SDD), ε<sub>Ge</sub>
+and ε<sub>SDD</sub> each get S ≈ their share of the exposure.</p></div>
 
 <div class="callout warn"><p><span class="pill">review</span> A.3 contains statistics only. There is no
 systematic on the simulated transmissions or efficiencies, although Fig. 7 shows 20–25 % In/Out deviations at low
@@ -430,6 +575,20 @@ these augmented variances equals its expectation, the number of degrees of freed
 <p>The left side decreases monotonically in c, so it is solved by bisection from c = 0. If c = 0 already gives LHS ≤
 dof, the runs are consistent and c = 0. In standard PM, μ̂<sub>d</sub> is recomputed at each step with the
 c-dependent weights:</p>
+<p><strong>The idea in words:</strong> the runs scatter more than their error bars say. Instead of stretching the
+error bar afterwards (the √χ² trick of §7), PM asks: <em>how much extra, beam-like scatter must I add to every run so
+that the χ² looks normal again?</em> “Normal” means χ² equal to its expected value, the number of degrees of freedom.
+The extra scatter is proportional to the rate (c·μ̂), because a beam that is 20 % brighter raises every rate by 20 %.
+Statisticians call this a method-of-moments estimate of the between-run variance.</p>
+
+<div class="callout ok"><p><strong>Bisection, done by hand at 40 keV</strong> (MM1: 3 runs, MM2: 3, MM3: 5 →
+dof = 2 + 2 + 4 = 8):</p>
+<table>
+<thead><tr><th>c</th><th>0</th><th>5 %</th><th>10 %</th><th>15 %</th><th>20 %</th><th>25 %</th><th>30 %</th></tr></thead>
+<tbody><tr><td>LHS of A.5</td><td>559</td><td>108</td><td>31.2</td><td>14.3</td><td><strong>8.1</strong></td><td>5.2</td><td>3.6</td></tr></tbody></table>
+<p>At c = 0 the χ² is 559 for 8 degrees of freedom, so the runs are wildly inconsistent. It falls as c grows and
+crosses 8 at <strong>c ≈ 20 %</strong>. Read it as: “the beam intensity varied by about 20 % (r.m.s.) from run to
+run”, which matches the +43 % to +57 % rises seen within 35–40 min on the time plots.</p></div>
 <div class="eq">w<sub>j</sub> = <span class="frac"><span>1/(σ<sub>j</sub>² + c²μ̂²)</span><span>Σ<sub>i</sub> 1/(σ<sub>i</sub>² + c²μ̂²)</span></span>, &nbsp; Var(f̂) = <span class="frac"><span>1</span><span>Σ<sub>j</sub> 1/(σ<sub>j</sub>² + c²μ̂²)</span></span></div>
 <p>With large c the weights become almost equal, so the combined value tends to the <em>plain</em> average rather than
 the one dominated by the most precise run. This PM-weighted f̂ is the one that enters A.2 and the figures, not the
@@ -441,6 +600,24 @@ spread c, then N<sub>r</sub> ≈ Φa<sub>r</sub>T<sub>r</sub>(1 ± c) and</p>
 <div class="eq">(σ<sub>P̂</sub>/P̂)²<sub>beam</sub> = c² <span class="frac"><span>Σ<sub>r</sub>(a<sub>r</sub>T<sub>r</sub>)²</span><span>(Σ<sub>r</sub> a<sub>r</sub>T<sub>r</sub>)²</span></span><span class="num">(A.6)</span></div>
 <p>The ratio is 1 for a single run and 1/n for n equal runs: averaging over independent runs reduces the beam error as
 1/√n.</p>
+<details><summary>Derivation of A.6, step by step</summary>
+<ol>
+  <li>Let run r see the beam at Φ(1 + δ<sub>r</sub>), with independent δ<sub>r</sub> of r.m.s. c. Its expected counts are
+  N<sub>r</sub> = Φa<sub>r</sub>T<sub>r</sub>(1 + δ<sub>r</sub>).</li>
+  <li>Total: N = ΣN<sub>r</sub> = Φ Σa<sub>r</sub>T<sub>r</sub> + Φ Σa<sub>r</sub>T<sub>r</sub>δ<sub>r</sub>.</li>
+  <li>Variance from the beam: Var(N) = Φ²c² Σ(a<sub>r</sub>T<sub>r</sub>)².</li>
+  <li>Relative: Var(N)/N² = c² Σ(a<sub>r</sub>T<sub>r</sub>)² / (Σa<sub>r</sub>T<sub>r</sub>)². Since P̂ ∝ 1/N, this is
+  P̂’s relative variance: A.6.</li>
+</ol>
+<p>The fraction is Σw<sub>r</sub>² with w<sub>r</sub> the run weights of §10.2. One run: w = 1, giving c. n equal runs:
+n × (1/n)² = 1/n, giving c/√n.</p>
+</details>
+<div class="callout ok"><p><strong>Toy</strong> (weights 0.573, 0.427; c = 20 %): Σw² = 0.328 + 0.182 = 0.510, so
+σ<sub>beam</sub> = 0.20 × √0.510 = <strong>14 %</strong>. With four equal runs it would be 0.20/2 = 10 %. This term,
+not counting statistics, sets the size of the 40 keV error bars.</p>
+<p><strong>Caveat:</strong> A.6 assumes the δ<sub>r</sub> are independent. A slow drift (rising for an hour) makes
+neighbouring runs correlated, and then averaging helps less than 1/√n. That is why the pairing-in-time check of §14
+matters.</p></div>
 
 <div class="callout"><p><strong>Values of c</strong> (re-computed with the corrected Table 1, see §14):</p>
 <table>
