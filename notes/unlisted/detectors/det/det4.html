@@ -81,7 +81,7 @@ footer{margin-top:40px;font-size:.8rem;color:var(--fg-faint);border-top:1px soli
 <div class="warnbox small">⚠ 7-15/7-16 run_configs and p2_qa_config say 8-7-26; RND says 8 Jul was the failed 5th board</div></div>
 <div class="card"><h3>Measured geometry</h3><dl class="kv"><dt>pillar lattice</dt><dd>not measured</dd><dt>drift gap</dt><dd>4.0 mm design; bench measurement 5.6 mm (5.0-6.5), drift-scan fit; mechanical check pending</dd></dl></div>
 <div class="card"><h3>Now <span class="faint small">(as of 2026-12-17)</span></h3><dl class="kv">
-<dt>where</dt><dd>VMM cosmic stand, P2_IN</dd><dt>state</dt><dd>mounted in det3&#x27;s place, connected to the same P2_IN electronics; HV / data-taking status not recorded yet</dd>
+<dt>where</dt><dd>VMM cosmic stand, P2_IN</dd><dt>state</dt><dd>in gas, HV off; in det3&#x27;s place, connected to the same P2_IN electronics</dd>
 <dt>aliases</dt><dd>sps: P2_IN (24-26 Jul), dream_bench: P2_4, vmm_stand: P2_IN (from Dec 2026)</dd></dl></div></div>
 <h2>Known issues</h2><ul class="tight"><li>leaky drift frame (SPS)</li><li>connector 4 caused overcurrent at SPS</li></ul>
 <h2>Standard DREAM-bench QA</h2><div class="card"><h3><a href="../qa/det4_long3.html">det4_long3</a> <span class="chip v-ok">ok</span></h3>
@@ -108,6 +108,6 @@ footer{margin-top:40px;font-size:.8rem;color:var(--fg-faint);border-top:1px soli
 <h2>Bespoke analyses and notes</h2><ul class="tight"><li class="muted">none linked</li></ul><script>document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',()=>{
 const t=document.getElementById(b.dataset.for).innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='copied';
 setTimeout(()=>b.textContent='copy',1200)});}));</script>
-<footer>Generated 2026-12-17 10:22 by <code>detector_db/p2db.py build-site</code> from the JSON database in
+<footer>Generated 2026-12-17 10:34 by <code>detector_db/p2db.py build-site</code> from the JSON database in
 P2_basket_analysis. Edit the database with the CLI (see detector_db/README.md), never this page.</footer>
 </div></body></html>
